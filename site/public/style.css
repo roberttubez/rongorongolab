@@ -274,6 +274,43 @@ input[type="search"] { font-family: var(--mono); min-width: 9rem; width: 9rem; }
   .ribbon-line { padding: 1rem; font-size: .95rem; }
 }
 
+/* H4: why the tablets repeat (forest plot) */
+.status { color: var(--ink-3); font-size: .92rem; max-width: var(--measure); margin: 1rem 0 0; }
+.answer .why a { color: inherit; }
+.forest { border-top: 2px solid var(--ink); padding-top: .25rem; }
+.frow { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) 3.5rem; gap: 1rem; align-items: center; min-height: 1.9rem; }
+.frow[data-i] { border-radius: 6px; outline-offset: 0; }
+.frow[data-i]:hover, .frow[data-i]:focus-visible { background: #F1F2EC; }
+.flab { display: flex; justify-content: space-between; gap: .75rem; font-size: .95rem; padding-left: .4rem; min-width: 0; }
+.fname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ftag { color: var(--ink-3); font-size: .85rem; white-space: nowrap; }
+.frow.tab .fname { font-weight: 800; }
+.ftrack {
+  position: relative; height: 1.9rem;
+  background-image: repeating-linear-gradient(to right, #DCDFD7 0 1px, transparent 1px calc(100% / var(--n, 4)));
+}
+.faxis .ftrack { background: none; height: 1.5rem; }
+.faxis .ftrack span { position: absolute; top: .2rem; transform: translateX(-50%); font-size: .8rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.fone { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--match-edge); }
+.fci { position: absolute; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--chance); }
+.fdot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #6B635C; box-shadow: 0 0 0 2px var(--ash); }
+.frow.tab .fci { background: #8D847C; }
+.frow.tab .fdot { background: var(--ink); width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+.fval { text-align: right; font-variant-numeric: tabular-nums; font-size: .95rem; padding-right: .4rem; }
+.frow.tab .fval { font-weight: 800; }
+.fhead { font-weight: 700; color: var(--ink-2); font-size: .9rem; padding: 1rem 0 .25rem .4rem; border-bottom: 1px solid var(--rule); margin-bottom: .2rem; }
+.fkey { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; font-size: .9rem; color: var(--ink-2); }
+.fkey span { display: inline-flex; align-items: center; gap: .5rem; }
+.fone-key { display: inline-block; width: 0; height: 16px; border-left: 2px dashed var(--match-edge); }
+.fci-key { display: inline-block; width: 28px; height: 6px; border-radius: 3px; background: var(--chance); }
+table.nums .dim { color: var(--ink-3); font-size: .85em; }
+table.nums tr.thead td { font-weight: 700; color: var(--ink-2); padding-top: 1rem; }
+@media (max-width: 760px) {
+  .frow { grid-template-columns: minmax(0, 1fr) 3rem; gap: .1rem .75rem; padding: .25rem 0; }
+  .frow .flab { grid-column: 1 / -1; padding-left: 0; }
+  .faxis > div:first-child, .faxis > div:last-child { display: none; }
+}
+
 /* Research reports */
 .mobile-reports, #reports-status:empty { display: none; }
 #reports { border-bottom: 1px solid var(--rule); }

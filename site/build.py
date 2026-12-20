@@ -136,6 +136,73 @@ def codex_deltas() -> dict:
     return out
 
 
+REP_KEYS = ("rep1", "rep2", "rep1_excess", "rep2_excess", "rep1_excess_shuffled", "rep2_excess_shuffled")
+
+
+def _iv(e: dict) -> dict:
+    return {"median": e["median"], "ci95": [e["lo"], e["hi"]]}
+
+
+def _flags(x, path=""):
+    """Every yes/no decision in a nested decision record, keyed by its path."""
+    if isinstance(x, bool):
+        return {path: x}
+    out = {}
+    if isinstance(x, dict):
+        for k, v in x.items():
+            out.update(_flags(v, f"{path}/{k}" if path else k))
+    return out
+
+
+def h4() -> dict | None:
+    """H4 (why the tablets repeat): numbers from the latest `rongolab repetition` run."""
+    run = latest("repetition")
+    if run is None:
+        return None
+    d = load(run / "repetition.json")
+    s = d["summary"]
+    pick = lambda e: {k: _iv(e[k]) for k in REP_KEYS if k in e}
+    tablets = {}
+    for v in ("raw", "clean", "simple"):
+        un = s[f"tablets/{v}/unmasked"]
+        loo = [s[k] for k in s if k.startswith(f"tablets/{v}/loo_")]
+        tablets[v] = {
+            "types": un["n_types_text"], "tokens": un["n_tokens_text"], **pick(un),
+            "masked": pick(s[f"tablets/{v}/calendar_masked"]),
+            "no_C": pick(s[f"tablets/{v}/no_C"]),
+            "loo_medians": {k: [min(x[k]["median"] for x in loo), max(x[k]["median"] for x in loo)]
+                            for k in ("rep1_excess", "rep2_excess")},
+        }
+    refs = [{"code": c, **info, **pick(s[f"ref/{c}/syllable"])}
+            for c, info in d["texts"].items() if f"ref/{c}/syllable" in s]
+
+    def compact(x):
+        if isinstance(x, dict) and "median" in x and "lo" in x:
+            return _iv(x)
+        if isinstance(x, dict):
+            return {k: compact(v) for k, v in x.items()}
+        return x
+
+    # The same experiment with other seeds: how many yes/no decisions come out the same.
+    mine = _flags(d["decisions"])
+    replication = []
+    for other in sorted(RESULTS.glob("*-repetition")):
+        if other == run or not (other / "repetition.json").exists():
+            continue
+        o = load(other / "repetition.json")
+        if o["config"].get("quick") or {k: v for k, v in o["config"].items() if k != "seed"} != \
+                {k: v for k, v in d["config"].items() if k != "seed"}:
+            continue
+        theirs = _flags(o["decisions"])
+        shared = [k for k in mine if k in theirs]
+        replication.append({"run": other.name, "seed": o["config"]["seed"], "compared": len(shared),
+                            "differ": sorted(k for k in shared if mine[k] != theirs[k])})
+    return {"run": run.name, "seed": d["config"]["seed"], "n_boot": d["config"]["n_boot"],
+            "calendar_lines": d["config"]["calendar"], "tablet_subset": d["config"]["tablets"],
+            "tablets": tablets, "refs": refs, "decisions": compact(d["decisions"]),
+            "replication": replication}
+
+
 def scoreboard() -> dict:
     sys.path.insert(0, str(ROOT))
     from orchestrator import pipeline
@@ -170,6 +237,7 @@ def main() -> None:
         "codex": codex_results(),
         "codex_deltas": codex_deltas(),
         "recurrence": {"run": rec.name, **recurrence},
+        "h4": h4(),
         "photos": load(ROOT / "site" / "commons.json"),
         "scoreboard": scoreboard(),
     }
