@@ -3,7 +3,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pct = (x) => `${Math.round(x * 100)}%`;
-const fmt = (x, d = 0) => Number(x).toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
+const fmt = (x, d = 0) => Number(x).toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d }).replace(/^-/, "−");
 const GAP = "<gap>";
 const SCOPE_TEXT = { "different tablets": "different tablets", "parallel texts": "copies of the same text", "same tablet": "the same tablet" };
 const SCOPE_NOTE = { "different tablets": ", not only on copies of one text", "parallel texts": ", which are copies of the same text", "same tablet": ", repeated within that tablet" };
@@ -99,7 +99,9 @@ function shortAnswer() {
   $("#short").innerHTML = `<b>Short answer so far: no sign of a South American language.</b> A Polynesian lean shows up in
     some versions of the transcription and disappears in others, so it is not reliable. The clearest fact is that the
     tablets repeat runs of signs far more often than chance. Copies of the same text share runs of up to
-    ${r.horizontal.longest} signs, and tablets that are not copies share runs of up to ${cross.n}.`;
+    ${r.horizontal.longest} signs, and tablets that are not copies share runs of up to ${cross.n}.${LAB.h4 ? ` Single signs
+    also come back close together far more than chance; test H4 traced that mostly to how the signs were catalogued,
+    not to a language.` : ""}`;
 }
 
 function answers() {
@@ -124,7 +126,9 @@ function answers() {
      `Claude's Test A votes Polynesian (${pct(A.raw.group_share.polynesian)}, ${pct(A.clean.group_share.polynesian)} and
       ${pct(A.simple.group_share.polynesian)} in the raw, clean and simple transcriptions). But the tablets look less like
       a language than any real language sample does, and without the repetition measures the vote changes from one
-      transcription to the next. Codex leans Polynesian in the clean and simple transcriptions, not in the raw one.`,
+      transcription to the next. Codex leans Polynesian in the clean and simple transcriptions, not in the raw one.${LAB.h4 ? `
+      Test H4 then found that the repetition measures behind Claude's vote do not point to any language family
+      (<a href="#why">see below</a>).` : ""}`,
      "Found by Claude and by Codex, separately. Both call it inconclusive."],
     ["Is it a mix of both?", "No evidence.",
      `Codex's mixture model fitted better than a single language family in ${blendWins} of ${blendTotal} comparisons.
@@ -133,7 +137,10 @@ function answers() {
     ["What stands out?", "Repetition.",
      `Runs of four or more signs come back far more often than in shuffled text, in every transcription, even with
       copied texts left out. Tablets that are not copies of each other share runs of up to ${cross} signs. Reading up
-      and down between lines, nothing repeats more than chance.`,
+      and down between lines, nothing repeats more than chance.${LAB.h4 ? ` A related pattern, the same sign coming back
+      right away or one place later, was tested in H4: it is not the calendar on tablet C and, in two of three
+      transcriptions, not the chant genre; most likely it is how the signs were catalogued
+      (<a href="#why">why the tablets repeat</a>).` : ""}`,
      "Found by Claude. Not yet checked by Codex."],
     ["Can the decipherment test tell language families apart?", "Not yet.",
      `On languages it was not built from, Claude's Test B picked the right family between ${pct(Math.min(...lolos))}
@@ -450,6 +457,154 @@ async function tabletView() {
   $("#t-clear")?.addEventListener("click", () => { state.selected = null; runs(); tabletView(); $("#places").innerHTML = '<p class="hint">Choose a run to see every place it occurs.</p>'; });
 }
 
+/* ---------- why the tablets repeat (H4) ---------- */
+
+const H4_NAMES = {
+  rap: "Rapa Nui chants", mri_chant: "Māori chants (Grey 1853)", haw_chant: "Hawaiian songs (Emerson 1909)",
+  quz_ritual: "Quechua church texts (1607)", fin_chant: "Finnish Kalevala (1849)",
+};
+const GROUP_NAMES = { polynesian: "Polynesian", south_american: "South American", control: "control" };
+const H4_MEASURES = {
+  rep2_excess: {
+    label: "Same sign one place later (A B A)",
+    note: "This is the measure that set the tablets apart in Claude's Test A.",
+  },
+  rep1_excess: {
+    label: "Same sign twice in a row (A A)",
+    note: "The tablets are far above every other text in the raw and clean transcriptions, and close to the Rapa Nui chants in the simple one.",
+  },
+  rep1_excess_shuffled: {
+    label: "A A, after mixing up the signs in each line",
+    note: "Mixing up a line removes any effect of order. Ordinary texts then fall to about 1. The tablets stay above 1 because each line uses a narrow set of signs, and that gap shrinks as look-alike signs are merged (raw, then clean, then simple).",
+  },
+};
+const f1 = (x) => fmt(x, x < 10 ? 2 : 1);
+const iv = (e, p = f1) => `${p(e.median)} (95% range ${p(e.ci95[0])} to ${p(e.ci95[1])})`;
+const pc1 = (x) => `${fmt(x * 100, 1)}%`;
+
+function whyRepeat() {
+  const H = LAB.h4;
+  if (!H) { $("#why").hidden = true; document.querySelector('a[href="#why"]')?.remove(); return; }
+  const T = H.tablets, D = H.decisions, refs = H.refs;
+  const polyUdhr = refs.filter((r) => r.group === "polynesian" && r.genre === "UDHR").map((r) => r.rep1.median);
+  const shuf = refs.map((r) => r.rep1_excess_shuffled.median);
+  const k2 = D.raw.K2.rep2_excess.drop;
+  const g1 = D.raw.G1;
+  const nGenre = Object.keys(g1.delta).length;
+  const r4 = D.raw.rule4.kalevala_vs_best_polynesian_rep2;
+  const best = refs.find((r) => r.code === D.raw.rule4.best_polynesian_genre);
+  const rows = [
+    ["Is it the calendar on tablet C?", "No.",
+     `Hiding the lines read as a lunar calendar (${H.calendar_lines[0]} to ${H.calendar_lines.at(-1)}) changes the
+      A&nbsp;B&nbsp;A measure in the raw transcription by ${iv(k2)}, out of ${f1(T.raw.rep2_excess.median)}. Leaving out
+      tablet C, or any other single tablet, keeps it between ${f1(T.raw.loo_medians.rep2_excess[0])} and
+      ${f1(T.raw.loo_medians.rep2_excess[1])}.`],
+    ["Is it because the tablets are chants?", "No, in two of three transcriptions.",
+     `Church texts in Quechua reach only ${pct(D.raw.K1.R_SA_rep2.median)} of the tablets' A&nbsp;B&nbsp;A level in the
+      raw transcription and ${pct(D.clean.K1.R_SA_rep2.median)} in the clean one; the Finnish Kalevala reaches
+      ${pct(D.raw.K1.R_C_rep2.median)} and ${pct(D.clean.K1.R_C_rep2.median)}. Chants were more repetitive than
+      ordinary prose in the same language for only ${g1.n_positive.rep2_excess} of ${nGenre} languages. In the simple
+      transcription the tablets fall inside the range of the other texts, so there is little left to explain.`],
+    ["Is it how the signs were catalogued?", "Probably. Not yet tested.",
+     `Taken plainly, the tablets repeat a sign straight away ${pc1(T.raw.rep1.median)}, ${pc1(T.clean.rep1.median)} and
+      ${pc1(T.simple.rep1.median)} of the time (raw, clean, simple), close to Polynesian texts
+      (${pc1(Math.min(...polyUdhr))} to ${pc1(Math.max(...polyUdhr))}). Compared with chance it looks extreme because
+      the catalogue splits the signs into ${fmt(T.raw.types)} kinds in raw against ${fmt(T.simple.types)} in simple.
+      Each line also uses a narrow set of signs: with every line mixed up, the tablets keep
+      ${f1(T.raw.rep1_excess_shuffled.median)}, ${f1(T.clean.rep1_excess_shuffled.median)} and
+      ${f1(T.simple.rep1_excess_shuffled.median)} times the chance level, while all ${refs.length} other texts stay
+      between ${f1(Math.min(...shuf))} and ${f1(Math.max(...shuf))}. That fits look-alike signs that Barthel numbered
+      separately and a carver used consistently within one passage. This was noticed after the planned tests, so it is
+      a lead that needs its own test.`],
+    ["Does the repetition point to a language?", "No.",
+     `The Finnish Kalevala repeats about as much as the most repetitive Polynesian text, the
+      ${esc(H4_NAMES[best.code] || best.name)} (ratio ${iv(r4)}). So the repetition measures that tipped Claude's
+      Test A towards Polynesian do not single out a language family.`],
+  ];
+  $("#h4-list").innerHTML = rows.map(([q, a, why]) => `
+    <div class="answer"><div class="q">${q}</div><div class="a">${a}</div><div class="why">${why}</div></div>`).join("");
+
+  const rep = H.replication[0];
+  $("#h4-status").innerHTML = `Found by <span class="agent claude"><span>Claude</span></span> (test H4). Not yet checked by
+    Codex. The rules for each answer were written down before the run. Run ${esc(H.run)}, ${fmt(H.n_boot)} resamples per
+    text, tablets ${list(H.tablet_subset)}.${rep ? ` A second run with seed ${rep.seed} gave the same result on
+    ${rep.compared - rep.differ.length} of ${rep.compared} yes-or-no rules.` : ""}`;
+
+  $("#h4-measure").innerHTML = Object.entries(H4_MEASURES).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join("");
+  $("#h4-measure").addEventListener("change", (e) => forest(e.target.value));
+  forest("rep2_excess");
+  h4Table();
+}
+
+function h4Rows() {
+  const H = LAB.h4;
+  const order = ["rap", "mri_chant", "haw_chant", "quz_ritual", "fin_chant"];
+  const genre = order.map((c) => H.refs.find((r) => r.code === c)).filter(Boolean);
+  const udhr = H.refs.filter((r) => r.genre === "UDHR");
+  const ref = (r) => ({ name: H4_NAMES[r.code] || r.name, tag: GROUP_NAMES[r.group] || r.group, d: r, kind: "ref" });
+  return [
+    { head: "The tablets" },
+    ...["raw", "clean", "simple"].map((v) => ({ name: `${v[0].toUpperCase()}${v.slice(1)} transcription`,
+      tag: `${fmt(H.tablets[v].types)} kinds of sign`, d: H.tablets[v], kind: "tab" })),
+    { head: "Chants and church texts" },
+    ...genre.map(ref),
+    { head: "Ordinary prose (the Universal Declaration of Human Rights)" },
+    ...udhr.map(ref),
+  ];
+}
+
+function forest(key) {
+  const rows = h4Rows();
+  const data = rows.filter((r) => r.d);
+  const hi = Math.max(...data.map((r) => r.d[key].ci95[1]));
+  const step = hi > 12 ? 4 : hi > 6 ? 2 : hi > 3 ? 1 : 0.5;
+  const max = Math.ceil(hi / step) * step;
+  const x = (v) => `${(Math.max(0, v) / max) * 100}%`;
+  const ticks = Array.from({ length: Math.round(max / step) + 1 }, (_, i) => i * step);
+  const axis = `<div class="frow faxis" aria-hidden="true"><div></div><div class="ftrack">${ticks.map((t) =>
+    `<span style="left:${x(t)}">${fmt(t, step < 1 ? 1 : 0)}</span>`).join("")}</div><div></div></div>`;
+  let i = 0;
+  const body = rows.map((r) => {
+    if (r.head) return `<div class="fhead">${esc(r.head)}</div>`;
+    const e = r.d[key];
+    return `<div class="frow ${r.kind}" data-i="${i++}" tabindex="0">
+      <div class="flab"><span class="fname">${esc(r.name)}</span><span class="ftag">${esc(r.tag)}</span></div>
+      <div class="ftrack" style="--n:${ticks.length - 1}"><span class="fone" style="left:${x(1)}"></span>
+        <span class="fci" style="left:${x(e.ci95[0])};width:calc(${x(e.ci95[1])} - ${x(e.ci95[0])})"></span>
+        <span class="fdot" style="left:${x(e.median)}"></span></div>
+      <div class="fval">${f1(e.median)}</div></div>`;
+  }).join("");
+  $("#h4-chart").innerHTML = axis + body + `<div class="fkey"><span><i class="fone-key"></i>1 = as often as chance</span>
+    <span><i class="fci-key"></i>95% range</span></div>`;
+  $("#h4-note").textContent = H4_MEASURES[key].note;
+  const tip = $("#tip");
+  $("#h4-chart").querySelectorAll(".frow[data-i]").forEach((el) => {
+    const r = data[+el.dataset.i];
+    const show = (ev) => {
+      tip.innerHTML = `<b>${esc(r.name)}</b><br>${esc(H4_MEASURES[key].label)}<br>${f1(r.d[key].median)} times chance
+        (95% range ${f1(r.d[key].ci95[0])} to ${f1(r.d[key].ci95[1])})`;
+      tip.hidden = false;
+      const b = el.getBoundingClientRect();
+      const px = ev?.clientX ?? b.left + b.width / 2, py = ev?.clientY ?? b.bottom;
+      tip.style.left = `${Math.min(px + 14, innerWidth - tip.offsetWidth - 8)}px`;
+      tip.style.top = `${py + 14}px`;
+    };
+    el.addEventListener("mousemove", show);
+    el.addEventListener("focus", () => show());
+    el.addEventListener("mouseleave", () => { tip.hidden = true; });
+    el.addEventListener("blur", () => { tip.hidden = true; });
+  });
+}
+
+function h4Table() {
+  const rows = h4Rows();
+  const cell = (e) => `${f1(e.median)} <span class="dim">(${f1(e.ci95[0])} to ${f1(e.ci95[1])})</span>`;
+  $("#h4-table").innerHTML = `<table class="nums"><tr><th>Text</th><th>Group</th>${Object.values(H4_MEASURES).map((m) =>
+    `<th>${esc(m.label)}</th>`).join("")}</tr>${rows.map((r) => r.head
+      ? `<tr class="thead"><td colspan="5">${esc(r.head)}</td></tr>`
+      : `<tr><td>${esc(r.name)}</td><td>${esc(r.tag)}</td>${Object.keys(H4_MEASURES).map((k) => `<td>${cell(r.d[k])}</td>`).join("")}</tr>`).join("")}</table>`;
+}
+
 /* ---------- footer ---------- */
 
 function footer() {
@@ -458,11 +613,15 @@ function footer() {
       <a href="https://github.com/jgregoriods/rongopy">rongopy</a> (GPL-3.0). Language samples: translations of the
       Universal Declaration of Human Rights (NLTK udhr2) and Rapa Nui chants from rongopy. Images: Wikimedia Commons,
       credited under each picture and linked, not copied.</p>
+    <p><b>Texts for the repetition test (H4).</b> Māori chants: George Grey (1853), via the Internet Archive.
+      Hawaiian songs: Nathaniel B. Emerson (1909), and the Kalevala (1849): Project Gutenberg. Quechua texts of the
+      <i>Rituale seu Manuale Peruanum</i> (1607): Oré database, Leiden Puquina Working Group (2009),
+      <a href="https://rituale.gitlab.io">rituale.gitlab.io</a>.</p>
     <p><b>How the numbers are made.</b> Every number on this page comes from code in the lab's repository, run with
       fixed seeds; the page only formats it. Results are drafts until the other researcher has checked them.
       Code and results: <a href="https://github.com/roberttubez/rongorongolab">github.com/roberttubez/rongorongolab</a>.</p>
     <p>Built ${esc(LAB.built.replace("T", " ").replace("+00:00", " UTC"))}${LAB.commit ? ` from commit ${esc(LAB.commit)}` : ""}.
-      Repetition results: run ${esc(LAB.recurrence.run)}.</p>`;
+      Repeated-run results: run ${esc(LAB.recurrence.run)}.${LAB.h4 ? ` H4 results: run ${esc(LAB.h4.run)}.` : ""}</p>`;
 }
 
 /* ---------- wiring ---------- */
@@ -473,7 +632,7 @@ function bind(id, key, after) {
 
 async function main() {
   LAB = await fetch("data/lab.json").then((r) => r.json());
-  shortAnswer(); answers(); duel(); charts(); footer();
+  shortAnswer(); answers(); duel(); charts(); whyRepeat(); footer();
   hero(); runs(); tablets();
   bind("#c-version", "version", () => { charts(); runs(); });
   bind("#c-corpus", "corpus", charts);

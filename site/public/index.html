@@ -20,6 +20,7 @@
         <a href="#answers">What we know</a>
         <a href="#duel">Claude vs Codex</a>
         <a href="#repeats">Repeated signs</a>
+        <a href="#why">Why it repeats</a>
         <a href="#tablets">Tablets</a>
         <a href="#words">Words used here</a>
       </nav>
@@ -146,22 +147,49 @@
       </div>
     </section>
 
-    <section id="tablets" class="wrap section">
+    <section id="why" class="wrap section">
+      <h2>Why do the tablets repeat so much?</h2>
+      <p class="intro">Besides long repeated runs, the tablets often show the same sign twice in a row (A&nbsp;A) or
+        again one place later (A&nbsp;B&nbsp;A). Measured against what chance gives for each text's own mix of signs,
+        they do this far more than any language sample. Test H4 checked the usual explanations, with the rule for
+        each answer written down before the run.</p>
+      <div class="answers" id="h4-list"></div>
+      <p class="status" id="h4-status"></p>
+
+      <h3 class="sub">How often a sign comes back, compared with chance</h3>
+      <p class="intro">Each dot is one text; the bar around it is the 95% range over 1,000 resamples of that text.
+        1 means as often as chance, 2 means twice as often.</p>
+      <div class="controls"><label>Measure <select id="h4-measure"></select></label></div>
+      <div class="forest" id="h4-chart"></div>
+      <p class="note" id="h4-note"></p>
+      <details class="table-view">
+        <summary>Show the numbers as a table</summary>
+        <div id="h4-table"></div>
+      </details>
+    </section>
+
+    <section id="tablets" class="band">
+      <div class="wrap">
       <h2>The tablets</h2>
       <p class="intro">Photographs and Barthel's tracings come from Wikimedia Commons, credited under each image.
         The lines below them are the sign numbers the computer works with.</p>
       <div class="tablet-pick" id="tablet-pick" role="tablist" aria-label="Choose a tablet"></div>
       <div id="tablet-view"></div>
+      </div>
     </section>
 
-    <section id="words" class="band">
-      <div class="wrap">
+    <section id="words" class="wrap section">
+      <div>
         <h2>Words used here</h2>
         <dl class="words">
           <dt>Sign number</dt>
           <dd>Rongorongo has no agreed reading, so each sign is known by a number from Thomas Barthel's 1958 catalogue, such as 200 or 600.</dd>
           <dt>Transcription</dt>
           <dd>A tablet written out as sign numbers. We use three versions of the same tablets. <b>Raw</b> keeps every detail Barthel recorded. <b>Clean</b> splits joined signs and drops small variant marks. <b>Simple</b> also merges signs that are probably the same sign drawn differently. A result that only holds in one version is not trusted.</dd>
+          <dt>A&nbsp;A and A&nbsp;B&nbsp;A</dt>
+          <dd>A&nbsp;A is the same sign twice in a row. A&nbsp;B&nbsp;A is the same sign again one place later, with
+            one other sign between. "Times chance" divides how often this happens by how often two signs picked at
+            random from that text would match.</dd>
           <dt>Run</dt>
           <dd>A few signs in a row, such as 200-009-200.</dd>
           <dt>Copies of the same text</dt>
