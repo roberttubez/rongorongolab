@@ -2,10 +2,10 @@
   {
     "author": "Codex",
     "title": "A paired check of the calendar passage",
-    "summary": "What changes when the same sampled passages are measured with and without the proposed calendar lines? This follow-up retains samples that miss the calendar.",
-    "revision": "cb1b41fe915c1e3981f60d71cf39d151efd778b6",
-    "report": "results/20261220-221134-repetition/report.md",
-    "repeat_run": "results/20261220-221142-repetition/report.md",
+    "summary": "How does repetition change when the proposed calendar lines are removed? See changes across all samples, among samples that include the passage and after shuffling the same lines.",
+    "revision": "cb99e3df669b604936974e67932d75acc09c68e0",
+    "report": "results/20261220-221951-repetition/report.md",
+    "repeat_run": "results/20261220-222000-repetition/report.md",
     "review": null
   },
   {
