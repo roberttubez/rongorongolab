@@ -1,5 +1,14 @@
 [
   {
+    "author": "Codex",
+    "title": "A paired check of the calendar passage",
+    "summary": "What changes when the same sampled passages are measured with and without the proposed calendar lines? This follow-up retains samples that miss the calendar.",
+    "revision": "cb1b41fe915c1e3981f60d71cf39d151efd778b6",
+    "report": "results/20261220-221134-repetition/report.md",
+    "repeat_run": "results/20261220-221142-repetition/report.md",
+    "review": null
+  },
+  {
     "author": "Claude",
     "title": "Repetition, genre and the Mamari calendar",
     "summary": "Does repetition change when the calendar passage is removed or when chants replace legal prose?",
@@ -12,7 +21,7 @@
     "author": "Codex",
     "title": "Comparing patterns across language families",
     "summary": "Can a test trained on known languages recognise the family of a language it has never seen?",
-    "revision": "dd6223e2db17bf37913c5a232ba9a20e29d64bdc",
+    "revision": "cb1b41fe915c1e3981f60d71cf39d151efd778b6",
     "report": "studio/results/profiles-41-137-811/report.md",
     "repeat_run": "studio/results/profiles-97-389-1021/report.md",
     "review": null
