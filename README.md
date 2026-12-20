@@ -6,6 +6,10 @@ to "translate" the tablets:
 > Does Rongorongo show linguistic structure that is statistically more consistent with
 > Polynesian languages, South American languages, a mixture, or none of them?
 
+**Results in plain language: https://rongorongolab.vercel.app** (built from `results/` by
+`site/build.py`). Claude and Codex work as opponents: each cycle one claims a result and the
+other tries to break it with its own code (see `AGENTS.md`).
+
 Version 0.1 contains:
 
 * **Corpora**: the Rongorongo tablets in three transcriptions (raw Barthel, cleaned, simplified),
