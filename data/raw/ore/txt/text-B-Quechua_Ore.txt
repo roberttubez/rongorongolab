@@ -1,0 +1,17 @@
+text B Quechua Ore 
+ 
+El Bautismo del Varón   62 (Q) 
+ 
+Ymactam ygleſiaman apamunquichic, cari huahuactachu, cayri huarmictachu? 
+R. Cari huahuactam. 
+P. Ymactam Dioſpa Ygleſianmanta mañacun? 
+R. Fè Dioſman ynincanchictam. 
+P. Fè Dioſman yñincanchicri ymactam conca? 
+R. Viñay cauçaytam. 
+ 
+BQ1. Ymactam ygleſiaman apamunquichic, cari huahuactachu, cayri huarmictachu? 
+BQ2. Cari huahuactam. 
+BQ3. Ymactam Dioſpa Ygleſianmanta mañacun? 
+BQ4. Fè Dioſman ynincanchictam. 
+BQ5. Fè Dioſman yñincanchicri ymactam conca? 
+BQ6. Viñay cauçaytam. 

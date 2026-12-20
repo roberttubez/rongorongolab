@@ -199,20 +199,23 @@ def _raw_lines(spec: LangSpec) -> list[str]:
     return lines[1:]  # drop the title line
 
 
+def line_words(raw: str, spec: LangSpec, unit: str = "syllable") -> list[tuple[str, ...]]:
+    """One raw text line -> its words as tuples of units (the pipeline every language shares)."""
+    words = []
+    for w in clean_line(raw, spec):
+        ph = tokenize(w, spec)
+        units = syllabify(ph, spec) if unit == "syllable" else ph
+        if units:
+            words.append(tuple(units))
+    return words
+
+
 def load_language(code: str, unit: str = "syllable") -> Corpus:
     """Load a comparison language as lines of words of units ("syllable" or "phoneme")."""
     spec = LANGUAGES[code]
     lines: list[list[tuple[str, ...]]] = []
     for raw in _raw_lines(spec):
-        if code == "jpn":
-            words = _japanese_line(raw, unit)
-        else:
-            words = []
-            for w in clean_line(raw, spec):
-                ph = tokenize(w, spec)
-                units = syllabify(ph, spec) if unit == "syllable" else ph
-                if units:
-                    words.append(tuple(units))
+        words = _japanese_line(raw, unit) if code == "jpn" else line_words(raw, spec, unit)
         if words:
             lines.append(words)
     return Corpus(name=code, group=spec.group, lines=lines,

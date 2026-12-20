@@ -1,14 +1,13 @@
 # Lab website
 
-A static page that shows the lab's results in plain language: what we know, the Claude vs Codex
-duel, the repeated-sign search (with a run finder) and the tablets.
+The static viewer in [public](public/) includes a snapshot of the draft results. From the repository root, run
 
-The page formats numbers; it never computes them. `build.py` reads the latest runs in `results/`,
-Codex's studio results in `worktrees/studio/` and the orchestrator scoreboard, and writes
-`public/data/`. Tablet images are linked from Wikimedia Commons with their credits, not copied.
-
-```bash
-.venv/bin/python -P site/build.py            # refresh public/data/ after new runs
-.venv/bin/python -P -m http.server 8765 --directory site/public   # look at it locally
-cd site && vercel deploy --prod              # publish
+```sh
+.venv/bin/python -P -m http.server 8765 --bind 127.0.0.1 --directory site/public
 ```
+
+Open [the local viewer](http://127.0.0.1:8765/). Charts and searches use local JSON. Fonts and tablet images load from external services. Image links, credits and licence details are in [commons.json](commons.json). The original image archive stays outside this distribution.
+
+After a new run, rebuild with `.venv/bin/python -P site/build.py` from the repository root. The builder reads [the latest runs](../results/), [the studio reports](../studio/results/) and, if present, aggregate duel counts from the local orchestrator database. Review changes to `site/public/data/` before publishing. The explanatory text in `app.js` and `index.html` is specific to the included runs and needs a separate review when results change.
+
+Only `site/public/` is intended to be served. The repository contains no production credentials.

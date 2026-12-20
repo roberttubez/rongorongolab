@@ -96,7 +96,7 @@ async function hero() {
 function shortAnswer() {
   const r = LAB.recurrence.versions.clean.all_tablets;
   const cross = r.top_cross_tablet[0];
-  $("#short").innerHTML = `<b>Short answer so far: no sign of a South American language.</b> A Polynesian lean shows up in
+  $("#short").innerHTML = `<b>The language comparison is inconclusive.</b> A Polynesian lean shows up in
     some versions of the transcription and disappears in others, so it is not reliable. The clearest fact is that the
     tablets repeat runs of signs far more often than chance. Copies of the same text share runs of up to
     ${r.horizontal.longest} signs, and tablets that are not copies share runs of up to ${cross.n}.`;
@@ -113,7 +113,7 @@ function answers() {
   const lolos = Object.values(tb).flatMap((c) => [c.zgain_group_ok_lolo?.mean, c.zgain_groupmean_ok_lolo?.mean]).filter((x) => x != null);
   const noRepSA = A.clean.without_repetition;
   const rows = [
-    ["Does it look like a South American language?", "No sign of it.",
+    ["Does it look like a South American language?", "No reliable match in these tests.",
      `Claude's Test A gave South American languages ${pct(maxSA)} of the vote in all three transcriptions. With the
       repetition measures left out, the clean transcription gave them ${pct(noRepSA.south_american)}, but the control
       languages got more (${pct(noRepSA.control)}) and the other two transcriptions do not repeat it.
@@ -132,8 +132,7 @@ function answers() {
      "Found by Codex. Not yet checked by Claude."],
     ["What stands out?", "Repetition.",
      `Runs of four or more signs come back far more often than in shuffled text, in every transcription, even with
-      copied texts left out. Tablets that are not copies of each other share runs of up to ${cross} signs. Reading up
-      and down between lines, nothing repeats more than chance.`,
+      copied texts left out. Tablets that are not copies of each other share runs of up to ${cross} signs. The estimated vertical alignments show no consistent excess over chance.`,
      "Found by Claude. Not yet checked by Codex."],
     ["Can the decipherment test tell language families apart?", "Not yet.",
      `On languages it was not built from, Claude's Test B picked the right family between ${pct(Math.min(...lolos))}
@@ -152,7 +151,7 @@ function duel() {
   const s = LAB.scoreboard;
   const total = s.duels.survived + s.duels.broken + s.duels.disputed;
   const mid = total === 0
-    ? "No duels have been run yet. They start when the lab server runs."
+    ? "No completed duels are recorded in this snapshot."
     : `${total} duel${total === 1 ? "" : "s"}: ${s.duels.survived} survived, ${s.duels.broken} broken, ${s.duels.disputed} waiting for a human.`;
   $("#score").innerHTML = `
     <div class="side claude"><span class="pts">${s.points.claude}</span><span class="name">Claude</span><span class="role">Lead researcher</span></div>
@@ -193,7 +192,7 @@ function duel() {
   let html = "";
   if (ma) {
     const maxErr = Math.max(...Object.values(ma.maxAbsError));
-    html += `<div class="catch"><div class="what">Claude's numbers hold up</div><div><p>Codex recomputed all 15 of
+    html += `<div class="catch"><div class="what">The two calculations agree</div><div><p>Codex recomputed all 15 of
       Claude's Test A measures with its own code on ${ma.samples} samples. They agree: the largest difference is
       ${maxErr.toExponential(1)}, which is rounding noise.</p></div></div>`;
   }
@@ -205,7 +204,7 @@ function duel() {
       numbers Claude does not pad to three digits. The clean and simple transcriptions match exactly. This is an open
       point against Claude for the next duel.</p>
       <details><summary>Show the ${diffs.length} places</summary><ul>${diffs.map((x) =>
-        `<li>Line ${esc(x.line)}, sign ${x.position + 1}: Claude reads <code>${esc(x.sibling)}</code>, Codex reads ${x.studio ? `<code>${esc(x.studio)}</code>` : "a gap"}</li>`).join("")}</ul></details>
+        `<li>Line ${esc(x.line)}, sign ${x.position}: Claude reads <code>${esc(x.sibling)}</code>, Codex reads ${x.studio ? `<code>${esc(x.studio)}</code>` : "a gap"}</li>`).join("")}</ul></details>
       </div></div>`;
   }
   $("#catches").innerHTML = html || "<p>No checks recorded yet.</p>";

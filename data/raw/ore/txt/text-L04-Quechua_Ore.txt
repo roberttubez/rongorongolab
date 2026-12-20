@@ -1,0 +1,21 @@
+text L1 Quechua Ore 
+ 
+Quarto mandamiento  150 (Q) 
+ 
+Tahuañequen ſimi ñinmi; Yayayquicta, mamayquicta yupaychanqui. 
+1 Yayayquicta, mamayquicta, Sacerdotecunacta, juſticiacta, curacacta (allicta camachiſca) 
+yupaychacchu canqui? 
+2 Paycunaktari aynicchu canqui, camicchu, macacchu canqui? 
+3 Yayayqui, mamayqui oncoptin, ñacaricuptin, huacchachanaptin, yanapacchu canqui? 
+4 Huarmiquicta, churiyquicta, yanayquicunacta quencachacchu? qacimanta maccacchucanqui 
+tucuy ſonco ñacacchu canqui? 
+ 
+ 
+L4Q0. Tahuañequen ſimi ñinmi; Yayayquicta, mamayquicta yupaychanqui. 
+L4Q1. Yayayquicta, mamayquicta, Sacerdotecunacta, juſticiacta, curacacta (allicta 
+camachiſca) yupaychacchu canqui? 
+L4Q2. Paycunaktari aynicchu canqui, camicchu, macacchu canqui? 
+L4Q3. Yayayqui, mamayqui oncoptin, ñacaricuptin, huacchachanaptin, yanapacchu canqui? 
+L4Q4. Huarmiquicta, churiyquicta, yanayquicunacta quencachacchu? 
+L4Q5. Qacimanta maccacchucanqui tucuy ſonco ñacacchu canqui? 
+ 

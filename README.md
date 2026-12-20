@@ -1,67 +1,68 @@
 # Rongorongo Lab
 
-A comparative decipherment laboratory. It asks a narrow, testable question rather than trying
-to "translate" the tablets:
+Does the pattern of signs on the Rapa Nui tablets resemble Polynesian languages, South American languages, a mixture, or neither?
 
-> Does Rongorongo show linguistic structure that is statistically more consistent with
-> Polynesian languages, South American languages, a mixture, or none of them?
+**The language comparison is inconclusive.** This project tests patterns in transcriptions. It offers no translation. The included analyses are drafts awaiting independent review. Differences in genre, small samples and modern translated texts limit what these comparisons can tell us.
 
-Version 0.1 contains:
+[Browse the results](results/SUMMARY.md) · [Read the hypotheses](research/hypotheses/) · [Explore the tablet viewer](site/README.md) · [Check data sources](data/SOURCES.md)
 
-* **Corpora**: the Rongorongo tablets in three transcriptions (raw Barthel, cleaned, simplified),
-  historical Rapa Nui chants, and 15 comparison languages (6 Polynesian, 5 South American,
-  4 negative controls), all syllabified the same way. See [data/SOURCES.md](data/SOURCES.md).
-* **Test A, structural similarity** (`rongolab/stats.py`, `rongolab/classify.py`): 15
-  symbol-independent statistics (entropy, conditional entropy, Zipf slope, reduplication relative
-  to chance, formulaic n-gram repetition…), compared in a nearest-neighbour space where every
-  reference language is written in hundreds of random fake scripts (with logograms, ligatures,
-  allographs and damage).
-* **Test B, annealing decipherment** (`rongolab/anneal.py`): searches glyph→syllable mappings
-  under each language's bigram model with a homophony penalty, and compares the real tablets
-  with the same glyphs shuffled. This replicates the idea of the 2026 LT4HALA genetic-algorithm
-  study and extends it to South American languages and controls.
-* **Synthetic-cipher benchmark** (`rongolab/experiments/benchmark.py`): before either test is
-  applied to Rongorongo, it must identify known languages hidden in fake scripts, including
-  when the true language is *removed* from the reference set.
-* **Orchestrator** (`orchestrator/`): a deterministic Python scheduler that runs Claude Code
-  (lead researcher) and Codex (engineer and independent reviewer) through an 8-step research
-  cycle, with budgets, retries, usage-limit pauses, approvals and a SQLite research record.
+## What to read
 
-Results so far: [results/SUMMARY.md](results/SUMMARY.md) (numbers) and
-[research/findings/](research/findings/) (interpretation).
+| Question | Evidence |
+| --- | --- |
+| Can these methods recognize a known language in a synthetic script? | [Benchmark and uncertainty](results/20261220-152801-benchmark/report.md) |
+| How do structural patterns and sign-to-syllable models compare? | [Structural test](results/20261220-153002-structural/report.md), [mapping test](results/20261220-153008-decipher/report.md) and [draft interpretation](research/drafts/2026-12-20-v0.1-first-results.md) |
+| Which sequences recur across tablets? | [Recurrence analysis and its alignment limits](research/drafts/2026-12-20-recurring-sequences.md) |
+| Could genre or the Mamari calendar explain repetition? | [Registered test](research/hypotheses/H4-excess-repetition.md) and [draft analysis](research/drafts/2026-12-20-H4-repetition.md) |
+| Does a separate implementation agree? | [Studio comparisons, validation and reader differences](studio/README.md) |
 
-## Quick start (Mac)
+Read each result alongside its benchmark, null comparisons and controls. A control language matching the candidate counts as a null result. The [lab rules](AGENTS.md) require a different reviewer to run the method from a clean checkout with fresh seeds before a draft enters [verified findings](research/findings/).
 
-```bash
+## Quick start
+
+Use Python 3.12 or newer. These commands use [uv](https://github.com/astral-sh/uv) in a POSIX shell. From the repository root, run
+
+```sh
 uv venv --python 3.13 .venv
 uv pip install --python .venv -e ".[dev]"
+bin/rongolab verify-data
 .venv/bin/python -m pytest -q
-bin/rongolab all          # benchmark, Test A, Test B, summary (≈4 min on an M4)
+(cd studio && ../.venv/bin/python -m pytest -q)
 ```
 
-Use `bin/rongolab` rather than `.venv/bin/rongolab`. On macOS, files inside `.venv` can get
-the "hidden" flag, and Python 3.13 skips hidden `.pth` files, which breaks the editable
-install. The `bin/` launchers don't depend on it.
+The tests use local data and simulated agent workers. The [static viewer](site/README.md) works without running a new experiment.
 
-| Command | What it does |
-|---|---|
-| `bin/rongolab benchmark [--quick]` | validate both engines on synthetic ciphers |
-| `bin/rongolab structural` | Test A on the tablets |
-| `bin/rongolab decipher` | Test B on the tablets |
-| `bin/rongolab report` | write `results/SUMMARY.md` from the latest runs |
-| `bin/rongolab prepare` | write syllabified corpora to `data/processed/` |
-| `bin/rongolab verify-data` | check raw data against `data/raw/CHECKSUMS.sha256` |
+```sh
+.venv/bin/python -P -m http.server 8765 --bind 127.0.0.1 --directory site/public
+```
 
-Every run writes `results/<timestamp>-<kind>/` with `provenance.json` (git commit, data
-fingerprint, seed, config), the full JSON output and a `report.md`.
+Open [localhost on port 8765](http://127.0.0.1:8765/). Stop the server with Ctrl+C.
 
-## The research rules
+## Running experiments
 
-[AGENTS.md](AGENTS.md) (read by Codex; imported by [CLAUDE.md](CLAUDE.md)) is the lab's rulebook:
-numbers only from code, no self-certification, benchmark before application, always report nulls
-and controls, three transcriptions, no leakage between parallel texts, uncertainty on everything.
+Start with `bin/rongolab benchmark`. A quick run (`--quick`) is useful for checking the installation. Review the full benchmark before applying an engine to the tablets. Use fixed seeds, then repeat with independent seeds. The run directories contain JSON, reports and provenance. Historical runs retain their original metadata, including missing commit IDs and uncommitted changes.
+
+| Command | Purpose |
+| --- | --- |
+| `bin/rongolab prepare` | Generate the local syllabified corpora |
+| `bin/rongolab benchmark` | Validate the engines on known languages disguised as synthetic scripts |
+| `bin/rongolab structural` | Compare structural statistics across transcriptions |
+| `bin/rongolab decipher` | Compare mapping scores against shuffled baselines |
+| `bin/rongolab recurrence` | Search for repeated sequences along and between lines |
+| `bin/rongolab repetition` | Test genre and calendar explanations for excess repetition |
+| `bin/rongolab report` | Rebuild the benchmark, structural and mapping summary |
+
+## Attribution and scope
+
+See [data sources](data/SOURCES.md) for the corpus inventory, credits, limitations and terms. The [rongopy licence](data/raw/rongopy/LICENSE.md) accompanies the supplied rongopy files. The Quechua liturgical materials come from the [Oré database](https://rituale.gitlab.io/) of the Leiden Puquina Working Group. The viewer links to Wikimedia Commons with per-image credits. The local image archive is excluded.
+
+No project-wide licence has been selected for original lab code. The source-specific notices remain with the data.
 
 ## Orchestrator
+
+The optional scheduler uses the Claude and Codex CLIs. Running workers can consume subscription
+or API budgets. Review [the configuration](configs/orchestrator.toml) and sign in to the CLIs
+before starting workers. Create worktrees from a checkout where the agent branches are free.
 
 ```bash
 bin/rongo-orchestrator init
@@ -70,10 +71,13 @@ bin/rongo-orchestrator cycle "Is the tablets' excess reduplication a genre effec
 bin/rongo-orchestrator run-once       # or: serve
 bin/rongo-orchestrator list
 bin/rongo-orchestrator budget
+bin/rongo-orchestrator scoreboard
 ```
 
-The cycle is propose (Claude) → critique (Codex) → revise (Claude) → implement (Codex) →
-run (Python) → interpret (Claude) → verify (Codex) → record. Design decisions:
+The default cycle is a duel. One agent makes a claim with a fixed rejection criterion.
+The other designs a challenge. Python runs it, the claimant responds, and the challenger
+records a verdict. A human resolves disputes. Use `cycle "topic" --mode collab` for the
+cooperative workflow.
 
 * **Each agent works in its own git worktree and branch** (`agent/claude`, `agent/codex`).
   Nothing is merged into `main` automatically: you review the branches.
@@ -94,8 +98,8 @@ messages, findings, artifacts, usage and errors.
 The orchestrator runs on a small always-on Linux box (4 GB is plenty; the language models run
 remotely). The Mac is only needed to sign in.
 
-1. Push this repository to a private GitHub repo.
-2. On the VPS: `bash deploy/bootstrap_vps.sh git@github.com:YOU/rongorongo-lab.git`
+1. Review [the setup script](deploy/bootstrap_vps.sh) and choose the repository to deploy.
+2. On the VPS: `bash deploy/bootstrap_vps.sh https://github.com/roberttubez/rongorongolab.git`
    creates a non-root `research` user, installs the agent CLIs, builds the venv, runs the tests and
    installs the systemd unit.
 3. Sign in to both agents as that user (interactive, once):
@@ -112,5 +116,4 @@ their step. Pause without stopping: `bin/rongo-orchestrator pause` (or `pause co
   chant/ritual texts for every group, Marquesan and Mangarevan.
 * Hybrid models (Polynesian grammar with South American vocabulary, mixed logo-syllabic)
   with an explicit complexity penalty: test C of the plan.
-* Computer vision on glyph images, the API-credit research agents, the Next.js dashboard and
-  Supabase sync.
+* The proposed Next.js dashboard and Supabase sync. The current viewer is static.

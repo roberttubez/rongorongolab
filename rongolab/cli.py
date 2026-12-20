@@ -5,6 +5,7 @@
     rongolab benchmark          validate the engines on synthetic ciphers
     rongolab structural         Test A on Rongorongo
     rongolab decipher           Test B on Rongorongo
+    rongolab repetition         H4: excess repetition vs genre-matched texts and the calendar mask
     rongolab all                benchmark, then both tests, then the summary report
     rongolab report             combine the latest runs into results/SUMMARY.md
     rongolab recurrence         recurring glyph sequences (horizontal, vertical) vs null texts
@@ -84,6 +85,14 @@ def cmd_decipher(args) -> None:
     print(open(f"{run}/report.md").read())
 
 
+def cmd_repetition(args) -> None:
+    from .experiments.repetition import run_repetition
+
+    run = run_repetition(seed=args.seed, n_boot=args.n_boot, quick=args.quick)
+    print(run)
+    print(open(f"{run}/report.md").read())
+
+
 def cmd_report(_args) -> None:
     from .report import write_summary
 
@@ -122,6 +131,11 @@ def main(argv: list[str] | None = None) -> None:
         s.add_argument("--n-sub", type=int, default=4)
         s.add_argument("--n-iter", type=int, default=30000)
         s.set_defaults(fn=fn)
+    r = sub.add_parser("repetition")
+    r.add_argument("--seed", type=int, default=0)
+    r.add_argument("--n-boot", type=int, default=1000)
+    r.add_argument("--quick", action="store_true", help="small, fast run for smoke tests")
+    r.set_defaults(fn=cmd_repetition)
     sub.add_parser("report").set_defaults(fn=cmd_report)
     r = sub.add_parser("recurrence", help="recurring glyph sequences, horizontal and vertical")
     r.add_argument("--seed", type=int, default=0)

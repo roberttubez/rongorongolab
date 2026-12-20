@@ -1,0 +1,18 @@
+text Y Quechua Ore 
+ 
+Los Sacramentos  392 (Q)  
+ 
+Sancta Ygleſia mamanchicpa Sacramentoncuna, Canchiſmi. 
+ ñaupaquempi. Baptiſmo. Yſcayñequenmi. Confirmacion. Quimçañequenmi. 
+Penitencia. Tahuañequenmi. Communion. Pichcañequenmi. Extrema unction. çoctañequenmi. 
+Orden. Canchisñequenmi. Matrimonio.  
+ 
+YQ1. Sancta Ygleſia mamanchicpa Sacramentoncuna, Canchiſmi. 
+YQ2. ñaupaquempi. Baptiſmo. 
+YQ3. Yſcayñequenmi. Confirmacion. 
+YQ4. Quimçañequenmi. Penitencia. 
+YQ5. Tahuañequenmi. Communion. 
+YQ6. Pichcañequenmi. Extrema unction. 
+YQ7. çoctañequenmi. Orden. 
+YQ8. Canchisñequenmi. Matrimonio.  
+ 

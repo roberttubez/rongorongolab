@@ -18,5 +18,22 @@ orchestrator/state/
 /worktrees/
 .DS_Store
 
-# Vercel project link (per machine)
+# Local tools, private credentials and runtime files
+.claude/
+.codex/
 .vercel/
+*.pem
+*.key
+*.p12
+*.log
+*.sqlite-*
+*.sqlite3
+*.db
+node_modules/
+
+# The image collection and embedded viewers are for local study
+/studio/archive/
+/studio/dashboard/
+/studio/results/image-survey/
+/studio/results/glyph-audit/
+/studio/results/*/index.html

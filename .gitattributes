@@ -1,0 +1,9 @@
+# Retain the exact bytes used in checksums and the historical run records.
+data/raw/** -text -whitespace
+results/** -text -whitespace
+studio/results/** -text -whitespace
+*.pdf binary
+data/raw/** linguist-vendored
+results/**/*.json linguist-generated
+studio/results/**/*.json linguist-generated
+site/public/data/** linguist-generated

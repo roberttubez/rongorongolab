@@ -1,0 +1,196 @@
+"""Tests for the H4 repetition experiment and the genre-matched corpora, with known answers."""
+
+import math
+import random
+
+import numpy as np
+import pytest
+
+from rongolab.corpus import GAP, Corpus
+from rongolab.corpus.genre import (GENRES, emerson_lines, grey_lines, kalevala_lines, load_genre,
+                                   ore_lines, ore_normalise)
+from rongolab.corpus.languages import load_language
+from rongolab.corpus.rongorongo import load_corpus
+from rongolab.experiments.repetition import (CALENDAR, Sampler, decide, interval, mask_lines,
+                                             paired, relabel, rep_stats, shuffle_within_lines,
+                                             summarise, unit_lines, word_level)
+from rongolab.stats import features
+
+
+def _iid(n, k, rng):
+    return [[str(rng.randrange(k)) for _ in range(n)]]
+
+
+# --- measures -------------------------------------------------------------------------------
+
+def test_rep_stats_match_test_a_features():
+    """The experiment must measure exactly what Test A calls rep1/rep2(_excess)."""
+    for lines in (load_language("mri").unit_lines()[:40], load_corpus("raw").unit_lines()[:60],
+                  _iid(3000, 30, random.Random(0))):
+        a, b = rep_stats(lines), features(lines)
+        for k in ("rep1", "rep2", "rep1_excess", "rep2_excess"):
+            assert a[k] == pytest.approx(b[k], rel=1e-12), k
+
+
+def test_relabelling_signs_changes_nothing_and_keeps_gaps():
+    lines = load_corpus("raw").unit_lines()
+    assert any(GAP in l for l in lines)
+    ciph = relabel(lines, random.Random(3))
+    assert [l.count(GAP) for l in ciph] == [l.count(GAP) for l in lines]
+    assert rep_stats(ciph) == pytest.approx(rep_stats(lines), rel=1e-12)
+
+
+def test_independent_tokens_repeat_at_chance():
+    s = rep_stats(_iid(60000, 25, random.Random(1)))
+    assert s["rep1_excess"] == pytest.approx(1.0, abs=0.06)
+    assert s["rep2_excess"] == pytest.approx(1.0, abs=0.06)
+
+
+def test_long_run_share_known_answer():
+    # runs: aaa (2 identical neighbours, in a long run), cc (1, short run)
+    s = rep_stats([["a", "a", "a", "b", "c", "c", "d"]])
+    assert s["rep1"] == pytest.approx(3 / 6)
+    assert s["long_run_share"] == pytest.approx(2 / 3)
+    # gaps break runs
+    assert rep_stats([["a", "a", GAP, "a", "a"]])["long_run_share"] == 0
+    assert math.isnan(rep_stats([["a", "b", "c"]])["long_run_share"])
+
+
+def test_within_line_shuffle_keeps_composition_and_gaps_and_kills_order():
+    rng = random.Random(2)
+    line = [s for i in range(300) for s in (str(i % 30),) * 2]  # every sign written twice
+    lines = [line[:300] + [GAP] + line[300:]]
+    sh = shuffle_within_lines(lines, rng)
+    assert sorted(sh[0]) == sorted(lines[0]) and sh[0].index(GAP) == 300
+    real, null = rep_stats(lines), rep_stats(sh)
+    assert real["rep1_excess"] > 10
+    assert null["rep1_excess"] == pytest.approx(1.0, abs=0.5)
+
+
+# --- sampling and masking ---------------------------------------------------------------------
+
+def test_sampler_is_length_matched_deterministic_and_keeps_breaks():
+    c = Corpus("t", "x", [[("a", "b"), ("c",)], [("d", "e", "f")], [("g",)]])
+    s = Sampler(c)
+    r1 = s.replicate(12, 3, random.Random(5))
+    r2 = s.replicate(12, 3, random.Random(5))
+    assert r1 == r2
+    assert sum(len(w) for l in r1 for w in l) == 12
+    # a window never joins two source lines: "c" is never followed by "d" inside one line
+    for _ in range(200):
+        for line in unit_lines(s.window(5, random.Random(_))):
+            assert ("c", "d") not in list(zip(line, line[1:]))
+            assert ("g", "a") not in list(zip(line, line[1:]))  # wrap-around is a break too
+
+
+def test_calendar_mask_removes_exactly_ca6_to_ca9():
+    full = load_corpus("clean")
+    masked = mask_lines(full, CALENDAR)
+    assert len(full.lines) - len(masked.lines) == 4
+    assert not set(CALENDAR) & set(masked.meta["line_ids"])
+
+
+def test_masking_a_planted_count_passage_restores_the_baseline():
+    """Positive control for the notation explanation: plant calendar-like runs, then mask them."""
+    base = load_language("haw")
+    ids = [f"L{i}" for i in range(len(base.lines))]
+    planted = [[("ma",)] * 8 + [("ka",)] * 8] * 12
+    c = Corpus("p", "x", base.lines + planted, {"line_ids": ids + [f"P{i}" for i in range(12)]})
+    with_runs, clean = rep_stats(c.unit_lines()), rep_stats(base.unit_lines())
+    assert with_runs["rep1_excess"] > 1.5 * clean["rep1_excess"]
+    assert with_runs["long_run_share"] > clean["long_run_share"]
+    masked = rep_stats(mask_lines(c, {f"P{i}" for i in range(12)}).unit_lines())
+    assert masked["rep1_excess"] == pytest.approx(clean["rep1_excess"])
+
+
+def test_word_level_turns_words_into_single_units():
+    c = word_level(Corpus("w", "x", [[("ki", "a"), ("ki", "a")]]))
+    assert c.unit_lines() == [["ki.a", "ki.a"]]
+
+
+# --- intervals and decision rules -------------------------------------------------------------
+
+def test_paired_ratio_and_difference():
+    a, b = np.full(400, 2.0), np.full(400, 4.0)
+    r = paired(a, b, "ratio")
+    assert r["median"] == pytest.approx(0.5) and r["p_ge"] == 0
+    d = paired(b, a, "diff")
+    assert d["lo"] == pytest.approx(2.0) and d["p_ge"] == 1
+    assert interval([math.nan, 1.0, 3.0])["n"] == 2
+
+
+def _fake_raw(tab: float, masked: float, refs: dict[str, float], n: int = 300, seed: int = 0):
+    """Replicate series with known centres: the decision rules must come out as designed."""
+    from rongolab.experiments.repetition import GENRE_REFS, UDHR_REFS, VERSIONS
+    rs = np.random.default_rng(seed)
+
+    def series(m):
+        return {k: list(rs.normal(m, 0.02 * m, n)) for k in
+                ("rep1_excess", "rep2_excess", "rep1", "rep2", "long_run_share")}
+
+    raw = {}
+    for v in VERSIONS:
+        for cond, m in (("unmasked", tab), ("calendar_masked", masked), ("no_C", masked)):
+            raw[f"tablets/{v}/{cond}"] = {"real": series(m), "shuffled": series(1.0), "distorted": None}
+    for c in GENRE_REFS + UDHR_REFS:
+        for unit in ("syllable", "word"):
+            raw[f"ref/{c}/{unit}"] = {"real": series(refs.get(c, 0.5)), "shuffled": series(1.0),
+                                      "distorted": series(0.5) if unit == "syllable" else None}
+    for r in raw.values():
+        r.update(n_tokens_text=1, n_types_text=1, n_lines_text=1, substitution_invariant=True)
+    return raw
+
+
+def test_decision_rules_kill_genre_when_genre_texts_stay_low():
+    raw = _fake_raw(tab=6.0, masked=5.5, refs={"quz_ritual": 1.0, "fin_chant": 1.2, "rap": 1.8})
+    d = decide(raw, summarise(raw), "clean")
+    assert d["K1"]["genre_rejected_by_SA"] and d["K1"]["genre_rejected_by_control"]
+    assert not d["S1"]["genre_sufficient"]
+    assert d["K3"]["persists_any"]
+    assert d["K2"]["rep2_excess"]["calendar_contributes"]
+    assert not d["K2"]["rep2_excess"]["calendar_explains"]
+
+
+def test_decision_rules_accept_genre_when_a_control_chant_matches():
+    raw = _fake_raw(tab=2.0, masked=1.9, refs={"quz_ritual": 2.0, "fin_chant": 2.1, "fin": 0.4})
+    d = decide(raw, summarise(raw), "simple")
+    assert not d["K1"]["genre_rejected_by_SA"]
+    assert d["S1"]["genre_sufficient"]
+    assert not d["K3"]["persists_any"]
+    assert d["G1"]["delta"]["fin_chant"]["rep2_excess"]["lo"] > 0
+
+
+# --- genre-matched corpora ------------------------------------------------------------------
+
+def test_colonial_quechua_spelling_is_normalised():
+    got = [ore_normalise(w) for w in
+           "huarmi quiquin ccapac villac vnu Chriſtop huchaçapa animanmãmi quiſpichihuaicu".split()]
+    assert got == ["warmi", "kikin", "qapak", "willak", "unu", "christop", "huchasapa",
+                   "animanmanmi", "kispichiwaiku"]
+
+
+def test_ore_lines_drop_rubrics_and_the_chunked_copy():
+    text = ("text 9 Quechua Ore\nTitulo 10 (Q)\n"
+            "Eſta platica ſe podra hazer a los Indios del pueblo\n"
+            "Yayaicu hanacpachacunapi cac (56) Sutiiqui\n\nmuchaſqa cachun\n"
+            "9Q1. Yayaicu hanacpachacunapi cac\n9Q2. Sutiiqui muchaſqa cachun\n")
+    assert ore_lines([text]) == ["yayaiku hanakpachakunapi kak sutiiki muchasqa kachun"]
+
+
+def test_polynesian_line_filters_drop_english_and_keep_chants():
+    grey = "PREFACE.\nThe men who accomplished these things\n\nKo  te  rangi  e  tu  nei\n\n0  te  ata  i  nga  pae\nHE TANGI.\nE  tu  ra  e\n"
+    assert grey_lines(grey) == ["Ko  te  rangi  e  tu  nei O  te  ata  i  nga  pae", "E  tu  ra  e"]
+    body = ("*** START OF X ***\n  E ulu, e ulu, Kini o ke Akua!\n   5   Ulu Kane me Kanaloa!\n"
+            "  Grow, grow, ye hosts of the gods!\n  Eia ka wai la\n*** END OF X ***\n")
+    assert emerson_lines(body) == ["E ulu, e ulu, Kini o ke Akua! Ulu Kane me Kanaloa!", "Eia ka wai la"]
+    kal = ("*** START OF X ***\nIntro 1849\n  Ensimmäinen runo\n\n  Mieleni minun tekevi,\n"
+           "  aivoni ajattelevi\n\n  Toinen runo\n  Nousi vanha Väinämöinen\n*** END OF X ***\n")
+    assert kalevala_lines(kal) == ["Mieleni minun tekevi, aivoni ajattelevi", "Nousi vanha Väinämöinen"]
+
+
+def test_genre_corpora_load_and_are_large_enough():
+    for code in GENRES:
+        c = load_genre(code)
+        assert c.n_tokens() > 15000, code
+        assert c.group == {"mri_chant": "polynesian", "haw_chant": "polynesian",
+                           "quz_ritual": "south_american", "fin_chant": "control"}[code]

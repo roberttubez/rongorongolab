@@ -1,6 +1,10 @@
 # H4: the tablets' excess repetition is a genre or notation effect, not a language effect
 
-**Status:** open, the most promising lead from v0.1
+**Status:** tested 2026-12-20, draft, **not yet verified** (rule 2). "Genre" is rejected in raw and
+clean, "calendar" and "counts/lists" are rejected, and "notation" survives only as catalogue granularity or
+local sign clustering (descriptive). See "Outcome" at the end. The test was designed and pre-registered on
+2026-12-20 (section "Pre-registered test" below), **before** any genre-matched text was read
+and before any masked statistic was computed.
 
 **Observation (v0.1).** In all three transcriptions the tablets repeat signs (AA and ABAB)
 far more than chance, and more than any reference text, including the repetitive Rapa Nui chants.
@@ -21,3 +25,131 @@ languages reduplicate heavily: *kiakia*, *roaroa*).
 
 **Kill criterion.** Explanation (a) is rejected if genre-matched chants in South American
 languages still show < half the tablets' `rep2_excess`.
+
+## Pre-registered test (written 2026-12-20, before the run)
+
+Experiment: `rongolab repetition` (`rongolab/experiments/repetition.py`), seed 0. The reviewer
+re-runs it with another seed (rule 2).
+
+### Texts
+
+* **Tablets**: default subset `A B C D E G N P R S`, in `raw`, `clean` and `simple`, in three
+  conditions: *unmasked*; *calendar masked* (lines Ca6–Ca9 of Mamari removed, the boundaries named
+  in the original H4 text); *tablet C removed* (all of Mamari, a sensitivity check that does not
+  depend on where exactly the calendar starts and ends). Secondary: leave-one-tablet-out.
+* **UDHR references**: all 15 UDHR languages of v0.1 (legal prose, modern translation).
+* **Genre-matched references** (downloaded for this test, see `data/SOURCES.md`):
+  Rapa Nui chants (existing rongopy corpus), Māori chants (Grey 1853, *Ko nga moteatea*),
+  Hawaiian mele (Emerson 1909, the Hawaiian lines only), Quechua liturgy (the 1607 *Rituale*,
+  Oré database: prayers, catechism, confessionary), and Finnish *Kalevala* (1849) as the
+  repetitive text in a negative-control language. Four languages therefore have both a UDHR and a
+  genre-matched version (Māori, Hawaiian, Quechua, Finnish). Genre texts are grouped into lines by
+  stanza/paragraph (runs of text between blank lines), like the UDHR paragraphs.
+  No Aymara hymn text with an open licence was found; Aymara stays UDHR-only.
+
+### Measures
+
+* Primary: `rep1_excess` and `rep2_excess` exactly as in `rongolab/stats.py` (P(x_t = x_{t+k})
+  divided by the chance that two random tokens are identical), on syllables for languages and on
+  glyph tokens for the tablets, length-matched to **1,500 tokens** as in v0.1.
+* Secondary:
+  * `long_run_share`: share of adjacent identical pairs that lie inside runs of three or more
+    identical signs (AAA…). Reduplication gives runs of exactly two; counts and lists give long runs.
+  * *Adjacency ratio*: the statistic divided by its value after shuffling the tokens within
+    each line (the within-line shuffle keeps which signs a line contains and destroys their order).
+  * Word-level version of the two excess measures for every language text (each whole word is
+    one unit), as the "glyph = word" (logographic) reading of the writing system.
+  * Script-convention null: each genre text written in fake scripts drawn from the benchmark's
+    distortion prior (`Distortion.sample`: logograms, ligatures, allographs, damage).
+
+### Uncertainty
+
+Each replicate is a 1,500-token pseudo-text made of six contiguous chunks of about 250 tokens
+taken at random positions in the text (a moving-block bootstrap that keeps local structure).
+1,000 replicates per text and condition. Intervals are 95% percentile intervals. Comparisons
+between two texts use independent replicate pairs: ratio R = θ(reference) / θ(tablets) and the
+difference, each with its 95% interval.
+
+### Predictions
+
+* **(a) genre** predicts that genre-matched texts reach the tablets' level whatever the language
+  group, that the within-language genre effect (genre − UDHR) is positive, and that the Kalevala
+  does about as well as the Polynesian chants (then repetition says nothing about language: rule 4).
+* **(b) notation** predicts that the excess sits in identifiable passages and in long runs:
+  masking the calendar (or removing tablet C) lowers it a lot, `long_run_share` of the tablets is
+  above every language text, and the size of the excess depends on how the catalogue splits signs.
+* **(c) reduplication** predicts runs of exactly two and Polynesian-like rates, with the Rapa Nui
+  chants closest. This run tests only the run-length part of (c).
+
+### Decision rules (applied separately to raw, clean and simple)
+
+A conclusion that holds in only one or two transcriptions is reported as transcription-dependent.
+
+* **K1, kill (a)** (the original criterion, made operational): R_SA = `rep2_excess`(Quechua
+  liturgy) / `rep2_excess`(unmasked tablets). (a) is **rejected** if the upper 95% bound of R_SA
+  is below 0.5. The same rule is reported for the Kalevala (R_C). If both non-Polynesian genre
+  texts fail it and only Polynesian chants pass, the excess is not a general genre property.
+* **S1, (a) is sufficient** if at least one genre-matched non-Polynesian text has a 95% interval of
+  R that reaches 1, for both `rep1_excess` and `rep2_excess`.
+* **G1, genre effect**: Δ = θ(genre) − θ(UDHR) within each of Māori, Hawaiian, Quechua and Finnish;
+  "genre raises repetition" if Δ's 95% interval is above 0 in at least 3 of the 4 languages.
+* **K2, calendar**: "the calendar explains the excess" if, after masking Ca6–Ca9, the tablets'
+  95% interval overlaps that of the most repetitive reference text (largest upper bound, any genre).
+  "The calendar contributes" if the 95% interval of the drop (unmasked − masked) excludes 0.
+* **K3, atypicality persists**: if the masked tablets' lower 95% bound for `rep1_excess` or
+  `rep2_excess` is above the upper 95% bound of **every** reference text at syllable level, no
+  tested genre explains the excess, and it points to the writing system or notation (or to a genre
+  not represented here, e.g. genealogies and lists).
+* **K4, run-length signature** (secondary): if the tablets' `long_run_share` lower bound is above
+  every reference text's upper bound, the repetition looks like counts/lists, not reduplication.
+* **K5, word level** (secondary): if word-level genre texts overlap the tablets' interval, the excess
+  is compatible with a script whose signs are words (logographic) used for chants.
+* **K6, sequence vs composition**: the excess is sequential if the adjacency ratio's lower bound is
+  above 1; otherwise it comes from which signs share a line, not from their order.
+
+### Confounds named in advance
+
+Genre labels are coarse: the Quechua text is liturgical prose translated from Spanish (1607),
+not native chant; Grey and Emerson are 19th-century editions read by OCR or transcribed by
+missionaries; Lönnrot regularised the Kalevala. Orthography: colonial Quechua is normalised
+with simple rules before syllabification. Unit choice: syllables vs glyphs (rule-of-thumb only).
+Size: 1,500-token samples. Line units differ (tablet lines vs stanzas vs paragraphs). The calendar
+boundaries are those named in H4; tablet-C removal covers boundary uncertainty.
+
+## Outcome (added 2026-12-20, after the run; the rules above are unchanged)
+
+Runs: `results/20261220-160630-repetition` (seed 0), `results/20261220-160640-repetition` (seed 1, same
+author). Draft finding: [`research/drafts/2026-12-20-H4-repetition.md`](../drafts/2026-12-20-H4-repetition.md).
+Not yet verified by Codex.
+
+| Rule | raw | clean | simple |
+|---|---|---|---|
+| K1 kill (a): R_SA upper bound < 0.5 | rejected (0.08 [0.04–0.14]) | rejected (0.13 [0.06–0.23]) | not rejected (0.34 [0.17–0.56]) |
+| K1, Kalevala R_C | rejected (0.17 [0.09–0.32]) | rejected (0.27 [0.14–0.49]) | not rejected (0.74 [0.40–1.26]) |
+| S1 (a) sufficient | no | no | no |
+| G1 genre raises repetition | no (1/4, both measures) | no | no |
+| K2 calendar contributes | no | no | no |
+| K2 calendar "explains" (literal) | no | rep1 yes, rep2 no | yes |
+| K3 atypicality persists | rep1 and rep2 | rep2 only | no |
+| K4 count/list runs | no | no | no |
+| K5 word level compatible | no (seed 1: yes) | yes | yes |
+| K6 sequential | rep2 only | rep2 only | rep2 only |
+| Rule 4 Kalevala / Rapa Nui chants, rep2 | 0.83 [0.46–1.57] | same | same |
+
+Reading:
+
+* **(a) genre** is killed by the original criterion in raw and clean, and not in simple, where the tablets
+  are already inside the reference range (K3 no). Genre-dependent repetition is therefore
+  **transcription-dependent**, and nowhere sufficient (S1).
+* **(b) notation, calendar part**: rejected. Masking Ca6–Ca9 drops the excess by about 0 in every
+  transcription; the literal K2 "explains" results in clean and simple occur because the unmasked tablets
+  already overlap the Rapa Nui chants. Removing tablet C and leaving out single tablets change nothing.
+  **Count/list part**: no long-run signature (K4).
+* **(b) notation, catalogue part** (prediction, not a decision rule): consistent. The excess shrinks with the
+  catalogue's granularity, and a descriptive split (report section 7) shows that the plain repeat
+  probabilities are in the Polynesian syllable range. Most of the excess is within-line clustering of sign
+  types (rep1_excess after a within-line shuffle: 4.53 raw, 2.29 clean, 1.42 simple; references 0.87–1.22).
+  This still needs a direct test.
+* **(c) reduplication**: undecided. The ABAB order effect is Polynesian-sized but not group-specific.
+* **For the language question**: repetition does not separate Polynesian from the control (rule 4), so the
+  v0.1 Polynesian vote that rested on these features is a null result.

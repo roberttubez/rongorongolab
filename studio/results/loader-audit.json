@@ -1,0 +1,64 @@
+{
+  "raw": {
+    "positions": 8950,
+    "differences": [
+      {
+        "line": "Da6",
+        "position": 3,
+        "studio": null,
+        "sibling": "003.000!.003.052"
+      },
+      {
+        "line": "Da7",
+        "position": 10,
+        "studio": null,
+        "sibling": "607.000!"
+      },
+      {
+        "line": "Da8",
+        "position": 1,
+        "studio": null,
+        "sibling": "(10"
+      },
+      {
+        "line": "Da8",
+        "position": 2,
+        "studio": null,
+        "sibling": "020)!"
+      },
+      {
+        "line": "Db5",
+        "position": 12,
+        "studio": null,
+        "sibling": "069.000!"
+      },
+      {
+        "line": "Pr4",
+        "position": 8,
+        "studio": "043;008",
+        "sibling": "043;8"
+      },
+      {
+        "line": "Pr5",
+        "position": 58,
+        "studio": "008.006;015t",
+        "sibling": "008.006;15t"
+      },
+      {
+        "line": "Sa3",
+        "position": 10,
+        "studio": "200.059f004.064",
+        "sibling": "200.059f4.064"
+      }
+    ]
+  },
+  "clean": {
+    "positions": 12000,
+    "differences": []
+  },
+  "simple": {
+    "positions": 14906,
+    "differences": []
+  },
+  "loaderSHA256": "4c124b6fa05cb1a10c7c45fd1c435b867dee889da1a34e919bfbcf4dedc73f20"
+}

@@ -1,0 +1,24 @@
+text L2 Quechua Ore 
+ 
+Segundo mandamiento 149-150 (Q) 
+ 
+Yſcayñequen ſimi ñinmi. Dioſpa capac ſutinta cacimanta juranquichu. 
+1 Dioſta, cruzta, ſanctocunacta cacimanta juracchu canqui? 
+2 Teſtigopac yaucuſpa, juſticiap ñauquimpi, cacintahuan juracchu canqui? Ymallapacpas 
+chuſſacta jurarcanquichu? (150) 
+3 Pip chacranta, curaca cayñinta, ymantapas quechuchipuncayquipac, cacintahuan llulla 
+ſimicta juracchu canqui.? 
+4 Pi maycan padreqta, pi viracocchactapas huchachancayqui raycu llullacta jurarcanquichu? 
+5 Ymananac runapacmi jurarcanqui? ymanachircanquim? 
+ 
+ 
+L2Q0.Yſcayñequen ſimi ñinmi. Dioſpa capac ſutinta cacimanta juranquichu. 
+L2Q1. Dioſta, cruzta, ſanctocunacta cacimanta juracchu canqui? 
+L2Q2. Teſtigopac yaucuſpa, juſticiap ñauquimpi, cacintahuan juracchu canqui? Ymallapacpas 
+chuſſacta jurarcanquichu? 
+L2Q3. Pip chacranta, curaca cayñinta, ymantapas quechuchipuncayquipac, cacintahuan llulla 
+ſimicta juracchu canqui? 
+L2Q4. Pi maycan padreqta, pi viracocchactapas huchachancayqui raycu llullacta 
+jurarcanquichu? 
+L2Q5. Ymananac runapacmi jurarcanqui? ymanachircanquim? 
+ 

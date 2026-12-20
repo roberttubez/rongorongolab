@@ -2,7 +2,7 @@
 
     .venv/bin/python -P site/build.py
 
-Reads (never writes) results/, Codex's studio worktree and the orchestrator database, and writes
+Reads (never writes) results/, the included studio reports and the orchestrator database, and writes
 site/public/data/. Every number on the site comes from these files; the page only formats them.
 Images are not copied: the page links Wikimedia Commons originals with their credits.
 """
@@ -10,7 +10,6 @@ Images are not copied: the page links Wikimedia Commons originals with their cre
 from __future__ import annotations
 
 import datetime as dt
-import html
 import json
 import re
 import shutil
@@ -21,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-STUDIO = ROOT / "worktrees" / "studio"
+STUDIO = ROOT / "studio"
 OUT = Path(__file__).resolve().parent / "public" / "data"
 
 TABLET_NAMES = {
@@ -36,7 +35,6 @@ LANG_NAMES = {
     "ayr": "Aymara", "arn": "Mapudungun", "gug": "Guaraní", "fin": "Finnish", "eus": "Basque",
     "tur": "Turkish", "jpn": "Japanese",
 }
-FREE = re.compile(r"^(Public domain|No restrictions|CC0|CC BY(-SA)? [0-9.]+)$")
 
 
 def latest(kind: str) -> Path | None:
@@ -106,7 +104,7 @@ def codex_results() -> dict | None:
             "benchmark": {"exact": b["exact"], "chance": b["chance"], "balanced": b["balanced"],
                           "unseen": b["unseen"], "unseen_ci95": b["unseenCI"]},
         }
-    out = {"seeds": r["seeds"], "units": units, "source": "worktrees/studio (branch agent/codex)"}
+    out = {"seeds": r["seeds"], "units": units, "source": "studio/results/profiles-41-137-811"}
     for name in ("metric-audit", "loader-audit"):
         p = STUDIO / "results" / f"{name}.json"
         if p.exists():
@@ -138,37 +136,6 @@ def codex_deltas() -> dict:
     return out
 
 
-def strip_html(s: str | None) -> str:
-    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
-
-
-def photos() -> dict:
-    cat = STUDIO / "archive" / "catalog.json"
-    if not cat.exists():
-        return {}
-    out: dict = {}
-    for tab, files in load(cat).items():
-        if tab not in TABLET_NAMES or not isinstance(files, dict):
-            continue
-        for name, m in files.items():
-            lic = (m.get("LicenseShortName") or "").strip()
-            if not FREE.match(lic) or not (name.startswith("Rongorongo ") or name.startswith("Barthel ")):
-                continue
-            title = name.rsplit(".", 1)[0]
-            out.setdefault(tab, []).append({
-                "title": title.replace("Rongorongo ", ""),
-                "kind": "tracing" if name.startswith("Barthel ") else "photo",
-                "file": name.replace(" ", "_"),
-                "page": m.get("descriptionurl"),
-                "width": m.get("width"), "height": m.get("height"),
-                "artist": strip_html(m.get("Artist"))[:160],
-                "license": lic, "license_url": m.get("LicenseUrl") or "",
-            })
-    for tab in out:
-        out[tab].sort(key=lambda x: (x["kind"] != "photo", x["title"]))
-    return out
-
-
 def scoreboard() -> dict:
     sys.path.insert(0, str(ROOT))
     from orchestrator import pipeline
@@ -176,18 +143,18 @@ def scoreboard() -> dict:
     path = ROOT / "orchestrator" / "state" / "lab.sqlite"
     if not path.exists():
         return {"points": {"claude": 0, "codex": 0},
-                "duels": {"survived": 0, "broken": 0, "disputed": 0}, "history": []}
-    conn = sqlite3.connect(path)
-    conn.row_factory = sqlite3.Row
-    board = pipeline.scoreboard(conn)
-    board["history"] = [dict(r) for r in conn.execute(
-        "SELECT title, verdict, proposed_by, verified_by, created_at FROM findings "
-        "WHERE title LIKE 'Duel %' ORDER BY id DESC LIMIT 20")]
-    return board
+                "duels": {"survived": 0, "broken": 0, "disputed": 0}}
+    conn = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
+    try:
+        conn.row_factory = sqlite3.Row
+        return pipeline.scoreboard(conn)
+    finally:
+        conn.close()
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    source_commit = git("rev-parse", "--short", "HEAD") if git("status", "--porcelain") == "" else None
     rec = latest("recurrence")
     if rec is None:
         sys.exit("no recurrence run: run `bin/rongolab recurrence` first")
@@ -196,14 +163,14 @@ def main() -> None:
         shutil.copyfile(rec / f"sequences-{v}.json", OUT / f"sequences-{v}.json")
     lab = {
         "built": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
-        "commit": git("rev-parse", "--short", "HEAD"),
+        "commit": source_commit,
         "tablets": TABLET_NAMES,
         "languages": LANG_NAMES,
         "claude": claude_results(),
         "codex": codex_results(),
         "codex_deltas": codex_deltas(),
         "recurrence": {"run": rec.name, **recurrence},
-        "photos": photos(),
+        "photos": load(ROOT / "site" / "commons.json"),
         "scoreboard": scoreboard(),
     }
     (OUT / "lab.json").write_text(json.dumps(lab, ensure_ascii=False, separators=(",", ":")))
