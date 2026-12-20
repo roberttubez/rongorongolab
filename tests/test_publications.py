@@ -52,14 +52,17 @@ def test_packaged_studio_sources_match_reports():
 
 
 def test_paired_repetition_snapshots():
-    for run in ('20261220-221134-repetition', '20261220-221142-repetition'):
+    for run in ('20261220-221951-repetition', '20261220-222000-repetition'):
         directory = ROOT / "results" / run
         metadata = json.loads((directory / "provenance.json").read_text())
         assert metadata["git_dirty"] is False
         check_pinned_file(metadata["git_commit"], "rongolab/experiments/repetition.py")
         data = json.loads((directory / "repetition.json").read_text())
-        assert data["config"]["k2_sampling"] == "same_windows_without_refill_v1"
+        assert data["config"]["k2_sampling"] == "same_windows_exposure_v2"
         for version in ("raw", "clean", "simple"):
             for metric in data["decisions"][version]["K2"].values():
                 assert metric["drop"]["n"] == metric["shuffled_drop"]["n"] == data["config"]["n_boot"]
                 assert 0 < metric["exposed"] < data["config"]["n_boot"]
+                assert metric["exposed_drop"]["n"] == metric["exposed_net_drop"]["n"] == metric["exposed"]
+                assert metric["exposed_shuffled_drop"]["n"] == metric["exposed"]
+                assert "calendar_contributes" not in metric

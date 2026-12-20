@@ -487,17 +487,24 @@ function whyRepeat() {
   const polyName = (r) => esc(H4_NAMES[r.code] || (r.genre === "UDHR" ? `${r.name} prose` : r.name));
   const aboveHi = ["raw", "clean", "simple"].filter((v) => T[v].rep1.median > polyHi.rep1.median);
   const overlap = aboveHi.every((v) => T[v].rep1.ci95[0] <= polyHi.rep1.ci95[1]);
-  const k2 = D.raw.K2.rep2_excess.drop;
+  const k2 = D.raw.K2.rep2_excess;
+  const localDrop = (metric) => metric.exposed_net_drop.median == null
+    ? "no usable exposed draws"
+    : `drop ${iv(metric.exposed_drop)}, shuffled drop ${iv(metric.exposed_shuffled_drop)},
+       paired difference ${iv(metric.exposed_net_drop)}`;
   const g1 = D.raw.G1;
   const nGenre = Object.keys(g1.delta).length;
   const r4 = D.raw.rule4.kalevala_vs_best_polynesian_rep2;
   const best = refs.find((r) => r.code === D.raw.rule4.best_polynesian_genre);
   const rows = [
     ["Does the calendar on tablet C contribute?", "Uncertain.",
-     `In the same sampled windows, removing the proposed calendar lines (${H.calendar_lines[0]} to ${H.calendar_lines.at(-1)}) changes the
-      A&nbsp;B&nbsp;A measure in the raw transcription by ${iv(k2)}, out of ${f1(T.raw.rep2_excess.median)}. Windows missing the passage show no change by construction. The interval cannot rule out a contribution. Leaving out
-      tablet C, or any other single tablet, keeps it between ${f1(T.raw.loo_medians.rep2_excess[0])} and
-      ${f1(T.raw.loo_medians.rep2_excess[1])}.`],
+     `In the raw transcription, ${fmt(k2.exposed)} of ${fmt(H.n_boot)} samples include the proposed calendar
+      (${H.calendar_lines[0]} to ${H.calendar_lines.at(-1)}). Removing those lines leaves the other samples
+      unchanged. Across all samples, the median drop for A&nbsp;B&nbsp;A is ${iv(k2.drop)}.
+      <p>Among samples that include the passage, we compare each drop with the drop after shuffling signs
+      within the same lines. The ranges describe repeated samples of one passage, so they cannot tell us whether it is a calendar.</p>
+      <p>A&nbsp;A — ${localDrop(D.raw.K2.rep1_excess)}.</p>
+      <p>A&nbsp;B&nbsp;A — ${localDrop(k2)}.</p>`],
     ["Is it because the tablets are chants?", "No, in two of three transcriptions.",
      `Church texts in Quechua reach only ${pct(D.raw.K1.R_SA_rep2.median)} of the tablets' A&nbsp;B&nbsp;A level in the
       raw transcription and ${pct(D.clean.K1.R_SA_rep2.median)} in the clean one; the Finnish Kalevala reaches

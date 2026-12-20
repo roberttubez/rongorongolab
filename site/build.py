@@ -160,7 +160,7 @@ def h4() -> dict | None:
     if run is None:
         return None
     d = load(run / "repetition.json")
-    if d["config"].get("k2_sampling") != "same_windows_without_refill_v1" or d["config"]["quick"]:
+    if d["config"].get("k2_sampling") != "same_windows_exposure_v2" or d["config"]["quick"]:
         sys.exit("The website requires a full paired-window repetition run.")
     s = d["summary"]
     pick = lambda e: {k: _iv(e[k]) for k in REP_KEYS if k in e}
