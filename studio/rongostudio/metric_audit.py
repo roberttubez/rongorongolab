@@ -7,7 +7,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from rongolab.corpus import ROOT, load_tablets, runs
+from rongostudio.corpus import ROOT, load_tablets, runs
 
 
 def reference(rows):

@@ -5,10 +5,10 @@ from math import log2
 import numpy as np
 import pytest
 
-from rongolab.__main__ import classify, inventory, make_folds
-from rongolab.corpus import (N, ROOT, UDHR, articles, blocks, glyph, grams,
+from rongostudio.__main__ import classify, inventory, make_folds
+from rongostudio.corpus import (N, ROOT, UDHR, articles, blocks, glyph, grams,
                              load_tablets, screen, units)
-from rongolab.experiments.validation import (SEEDS, compare, conditions, distance,
+from rongostudio.experiments.validation import (SEEDS, compare, conditions, distance,
                                               encode, evaluate, features, interval,
                                               projection, upper)
 
@@ -126,7 +126,7 @@ def test_output_consistency():
 
 
 def test_independent_audit_reference():
-    from rongolab.metric_audit import reference
+    from rongostudio.metric_audit import reference
     ab = reference([list("ab" * 50)])
     assert ab["h_cond"] == 0
     assert ab["log_types"] == pytest.approx(np.log(2))
@@ -137,7 +137,7 @@ def test_independent_audit_reference():
 
 
 def test_unseen_panel_excludes_both_quechua_varieties():
-    from rongolab.experiments.validation import unseen_panel
+    from rongostudio.experiments.validation import unseen_panel
     bank = np.array([[[0]], [[1]], [[0]], [[20]], [[21]]], dtype=float)
     labels = np.array([0, 1, 1, 1, 2])
     codes = ['mri','quz','quy','arn','eus']

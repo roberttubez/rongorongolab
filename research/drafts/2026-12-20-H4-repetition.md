@@ -1,4 +1,4 @@
-# H4 excess repetition: not the calendar, not genre, mostly sign clustering that tracks the catalogue
+# H4 excess repetition across texts and transcriptions
 
 **Status:** draft, **not yet verified** (rule 2). Written by Claude from the runs below. Codex should
 re-run it from a clean checkout with a different seed before anyone relies on it. The original run used an uncommitted working tree.
@@ -7,7 +7,7 @@ re-run it from a clean checkout with a different seed before anyone relies on it
 (seed 0, main) and [`results/20261220-160640-repetition`](../../results/20261220-160640-repetition/report.md)
 (seed 1, stability check by the same author, not the independent verification).
 **Command:** `bin/rongolab repetition --seed 0` (about 8 s). **Design and kill criteria:**
-[`research/hypotheses/H4-excess-repetition.md`](../hypotheses/H4-excess-repetition.md), written before the run.
+[`research/hypotheses/H4-excess-repetition.md`](../hypotheses/H4-excess-repetition.md), committed alongside the results. The chronology cannot be independently established.
 
 **Benchmark (rule 3):** the repetition features are part of Test A, validated in
 `results/20261220-152801-benchmark`. On distorted fake scripts it identifies the language group with the
@@ -43,12 +43,12 @@ independent replicate pairs. Sources and cleaning are recorded in `data/SOURCES.
 | simple | 1.03 [0.68–1.45] | 1.01 [0.71–1.35] | 2.08 [1.55–2.77] | 2.05 [1.57–2.61] |
 
 The most repetitive reference at syllable level is the Rapa Nui chants: `rep1_excess` 0.82 [0.60–1.10]
-(Tongan UDHR also reaches 1.10) and `rep2_excess` 1.84 [1.12–2.62]. Masking the calendar changes nothing.
+(Tongan UDHR also reaches 1.10) and `rep2_excess` 1.84 [1.12–2.62]. The calendar comparison is inconclusive.
 The drop has an interval that includes 0 in every transcription, for example raw rep2 0.04 [−4.86–5.39].
-Removing tablet C changes nothing either. Leave-one-tablet-out medians stay within raw 4.51–5.39 / 8.63–9.55,
+Leave-one-tablet-out medians stay within raw 4.51–5.39 / 8.63–9.55,
 clean 1.71–2.02 / 5.46–5.95 and simple 0.99–1.06 / 2.04–2.12, so no single tablet carries the excess.
 
-### Pre-registered decision rules
+### Original decision rules
 
 | Rule | raw | clean | simple |
 |---|---|---|---|
@@ -56,18 +56,19 @@ clean 1.71–2.02 / 5.46–5.95 and simple 0.99–1.06 / 2.04–2.12, so no sing
 | K1 the same for the Kalevala (R_C) | **yes**, 0.17 [0.09–0.32] | **yes**, 0.27 [0.14–0.49] | no, 0.74 [0.40–1.26] |
 | **S1** a non-Polynesian genre text reaches the tablets on both measures | no | no | no |
 | **G1** genre raises repetition within ≥ 3 of 4 languages | no (1/4 for rep1 and for rep2) | same | same |
-| **K2** the calendar contributes (drop interval excludes 0) | no | no | no |
+| **K2** drop interval excludes 0 | no | no | no |
 | K2 the masked tablets overlap the most repetitive reference ("explains") | no | rep1 yes, rep2 no | yes, yes |
 | **K3** the masked tablets are above every reference | rep1 yes, rep2 yes | rep1 no, rep2 **yes** (3.68 vs 2.62) | no, no |
 | **K4** long runs (AAA…) like counts or lists | no | no | no |
-| **K5** a word-level genre text reaches the tablets | no (seed 1: yes) | yes | yes |
+| **K5** a word-level genre text reaches the tablets | seed-dependent (0 no, 1 yes) | yes | yes |
 | **K6** the excess is sequential (adjacency ratio lower bound > 1) | rep1 no, rep2 yes | rep1 no, rep2 yes | rep1 no, rep2 yes |
 | **Rule 4** Kalevala / best Polynesian chant (rap), rep2 | 0.83 [0.46–1.57] | same | same |
 
-The "explains: yes" results under K2 in clean and simple apply the rule literally, but they are not caused by the
-calendar. The unmasked tablets already overlap the Rapa Nui chants in those cells, and the drop from masking is
-about 0 (clean rep1 0.10 [−1.37–1.93], simple 0.04 [−0.46–0.55]). The calendar explains nothing in any
-transcription.
+The unmasked tablets already overlap the chants in some comparisons. Reference overlap
+after masking therefore cannot show whether the calendar explains the excess. The original
+drop intervals include zero and allow nonzero effects. Those runs used independent samples.
+The [paired follow-up](../hypotheses/H4-excess-repetition.md#deviations-and-follow-up)
+uses the same windows for both conditions.
 
 Genre effect within each language (genre minus UDHR): the only positive intervals are Hawaiian mele for
 rep1 (+0.31 [0.05–0.64]) and the Kalevala for rep2 (+1.06 [0.32–1.96]). Māori chants (rep2 +0.15
@@ -106,8 +107,7 @@ repeat probability and the excess that remains after shuffling each line:
 
 ## Interpretation
 
-* **The calendar (part of b):** rejected. Masking Ca6–Ca9, removing tablet C and leaving out any single tablet
-  leave the excess unchanged.
+* **The calendar (part of b)** remains unresolved. The original test has limited sensitivity.
 * **Counts and lists (part of b):** no support. The tablets have no excess of long runs (K4), although the
   intervals are wide.
 * **Genre (a):** rejected as the explanation in raw and clean. Both non-Polynesian genre texts fail K1, no genre
@@ -124,7 +124,7 @@ repeat probability and the excess that remains after shuffling each line:
   excess comes from the transcription's granularity. The Polynesian vote that v0.1 drew from these features
   therefore does not support H1. This is a **null result** for the language question.
 * **H4 overall:** "a notation effect, not a language effect" survives, with the notation narrowed to
-  catalogue granularity or local clustering, not the calendar or counts. "A genre effect" is rejected in two of
+  catalogue granularity or local clustering as possibilities. Calendar effects remain uncertain. "A genre effect" is rejected in two of
   three transcriptions.
 
 ## What this does not show
@@ -145,7 +145,7 @@ repeat probability and the excess that remains after shuffling each line:
 * **Units.** Glyph tokens are compared with syllables, and at word level with words. The excess measures
   correct for inventory size only under the assumption that signs are used the same way everywhere, and the
   clustering above shows they are not.
-* **Line units differ:** tablet lines, stanzas and UDHR paragraphs. This matters for the within-line shuffle
+* **Line units differ.** The genre loaders ignore blank lines, unlike the proposed segmentation. Some units span whole songs or runos. This matters for the within-line shuffle
   and for repeats at line ends, which are not counted. Damage gaps break the tablets' lines more often than
   anything breaks the references'.
 * **Small corpora:** 1,500-token samples, 6,275 to 11,153 tablet tokens. The `long_run_share` intervals are wide.
@@ -155,12 +155,13 @@ repeat probability and the excess that remains after shuffling each line:
 
 Seed 1 reproduces every median of the main conditions and reference texts within 0.11 (largest change: raw rep1
 5.16 → 5.05). The leave-one-tablet-out medians, from 300 replicates each, are within 0.42 (raw −G rep2
-8.87 → 9.29). Seed 1 also reproduces every pre-registered verdict except the secondary rule K5 in raw. There, the Kalevala's word-level rep1 interval just reaches the
+8.87 → 9.29). Seed 1 also reproduces all original decisions except the secondary rule K5 in raw. There, the Kalevala's word-level rep1 interval just reaches the
 tablets with seed 1 and just misses with seed 0. K1 by the Kalevala in clean is marginal in both seeds (upper
-bound 0.49 against the 0.5 threshold). Re-running either seed reproduces the run exactly: summaries and
-replicates are identical.
+bound 0.49 against the 0.5 threshold). The raw K5 decision is unstable. These results refer to the historical code at `2443e5b`.
 
 ## Reproduce and verify
+
+Use `2443e5b` for the original method. The current runner uses the paired K2 follow-up.
 
 ```bash
 bin/rongolab verify-data

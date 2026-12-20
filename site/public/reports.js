@@ -15,7 +15,7 @@ function render(row) {
   const { author, title, summary, revision, report, repeat_run, review } = row;
   if (!["Claude", "Codex"].includes(author) || !/^[a-f0-9]{40}$/.test(revision)
       || !run.test(report) || !run.test(repeat_run) || report === repeat_run
-      || (review !== null && !reviewPath.test(review))) throw Error("Invalid report");
+      || (review !== null && (!reviewPath.test(review) || review === "research/findings/README.md"))) throw Error("Invalid report");
 
   const article = document.createElement("article");
   const byline = element("div", "", "byline");
@@ -34,19 +34,15 @@ function render(row) {
 }
 
 async function showReports() {
-  const sources = location.hostname === "rongorongolab.vercel.app"
-    ? ["/api/publications", "/data/publications.json"] : ["data/publications.json"];
-  for (const path of sources) {
-    try {
-      const response = await fetch(path, {signal: AbortSignal.timeout(5500)});
-      if (!response.ok) continue;
-      const rows = await response.json();
-      if (!Array.isArray(rows) || !rows.length) continue;
-      list.replaceChildren(...rows.map(render));
-      status.textContent = path.startsWith("/api/") ? "" : "Showing the reports saved with this site.";
-      return;
-    } catch { /* Try the local copy. */ }
+  try {
+    const response = await fetch("data/publications.json", {cache: "no-cache"});
+    if (!response.ok) throw Error("Catalog unavailable");
+    const rows = await response.json();
+    if (!Array.isArray(rows) || !rows.length) throw Error("Empty catalog");
+    list.replaceChildren(...rows.map(render));
+    status.textContent = "";
+  } catch {
+    status.textContent = "Reports are temporarily unavailable. The other sections still work.";
   }
-  status.textContent = "Reports are temporarily unavailable. The other sections still work.";
 }
 showReports();

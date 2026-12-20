@@ -2,8 +2,24 @@
 import json
 from pathlib import Path
 import re
+import subprocess
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def check_pinned_file(revision, path):
+    spec = f"{revision}:{path}"
+    kind = subprocess.run(["git", "cat-file", "-t", spec], cwd=ROOT, capture_output=True, text=True)
+    assert kind.returncode == 0 and kind.stdout.strip() == "blob", (
+        f"Missing report at {spec}. Publication checks require a full Git clone."
+    )
+
+
+def test_catalog_rejects_file_added_after_pinned_commit():
+    with pytest.raises(AssertionError, match="Missing report"):
+        check_pinned_file("4dd5e6a", "results/20261220-160630-repetition/report.md")
 
 
 def test_publication_catalog():
@@ -19,8 +35,8 @@ def test_publication_catalog():
         assert row["report"] != row["repeat_run"]
         for key in ("report", "repeat_run"):
             assert re.fullmatch(r"(studio/)?results/[a-zA-Z0-9_-]+/report\.md", row[key])
-            assert (ROOT / row[key]).is_file()
+            check_pinned_file(row["revision"], row[key])
         if row["review"] is not None:
             assert re.fullmatch(r"research/findings/[a-zA-Z0-9_-]+\.md", row["review"])
             assert row["review"] != "research/findings/README.md"
-            assert (ROOT / row["review"]).is_file()
+            check_pinned_file(row["revision"], row["review"])

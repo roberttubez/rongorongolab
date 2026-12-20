@@ -136,6 +136,11 @@ def _fake_raw(tab: float, masked: float, refs: dict[str, float], n: int = 300, s
         for unit in ("syllable", "word"):
             raw[f"ref/{c}/{unit}"] = {"real": series(refs.get(c, 0.5)), "shuffled": series(1.0),
                                       "distorted": series(0.5) if unit == "syllable" else None}
+    # Synthetic K2 pairs use the same index in the two known series.
+    for v in VERSIONS:
+        raw[f"tablets/{v}/unmasked"].update(
+            matched=raw[f"tablets/{v}/calendar_masked"]["real"],
+            matched_null=raw[f"tablets/{v}/calendar_masked"]["shuffled"], exposure=[True] * n)
     for r in raw.values():
         r.update(n_tokens_text=1, n_types_text=1, n_lines_text=1, substitution_invariant=True)
     return raw
@@ -194,3 +199,29 @@ def test_genre_corpora_load_and_are_large_enough():
         assert c.n_tokens() > 15000, code
         assert c.group == {"mri_chant": "polynesian", "haw_chant": "polynesian",
                            "quz_ritual": "south_american", "fin_chant": "control"}[code]
+
+@pytest.mark.parametrize("planted", [False, True])
+def test_k2_detects_planted_calendar_with_matched_windows(monkeypatch, planted):
+    from rongolab.experiments import repetition as rep
+
+    # Each full-length draw contains the same background in both arms.
+    # A planted line has many short runs of different signs.
+    background = [(str(i % 10),) for i in range(100)]
+    passage = [(str(i // 10),) for i in range(100)]
+    ids = ["A1", "Ca6" if planted else "A2", "B1"]
+    corpus = Corpus("synthetic", "rongorongo", [background, passage, background], {"line_ids": ids})
+    monkeypatch.setattr(rep, "job_corpus", lambda *_: corpus)
+    job = rep.Job("tablets", "raw", "unmasked", 100, False, 71)
+    result = rep.run_job(job, 300, 1)
+    raw = _fake_raw(2, 2, {}, n=100)
+    raw[job.key] = result
+    decision = decide(raw, summarise(raw), "raw")["K2"]
+    for k in rep.PRIMARY:
+        assert decision[k]["calendar_contributes"] is planted
+        assert decision[k]["exposed"] == (100 if planted else 0)
+        if planted:
+            assert decision[k]["drop"]["lo"] > 0
+            assert result["matched"][k] == [0] * 100
+        else:
+            assert result["matched"][k] == result["real"][k]
+            assert result["matched_null"][k] == result["shuffled"][k]

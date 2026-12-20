@@ -1,7 +1,7 @@
 """Profile transfer, controls and whole-tablet uncertainty. No inferred readings."""
 import numpy as np
 
-from rongolab.corpus import N, PANELS, blocks, languages
+from rongostudio.corpus import N, PANELS, blocks, languages
 
 FEATURES = ["Entropy (bits)", "Top share", "Adjacent repeat", "Lag 2",
             "Lags 3–5", "Bigram reuse", "Trigram reuse", "ABAB"]

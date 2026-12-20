@@ -8,7 +8,7 @@ The static viewer in [public](public/) includes a snapshot of the draft results.
 
 Open [the local viewer](http://127.0.0.1:8765/). Charts and searches use local JSON. Fonts and tablet images load from external services. Image links, credits and licence details are in [commons.json](commons.json). The original image archive stays outside this distribution.
 
-After a new run, rebuild with `.venv/bin/python -P site/build.py` from the repository root. The builder reads [the latest runs](../results/), [the studio reports](../studio/results/) and, if present, aggregate duel counts from the local orchestrator database. Review changes to `site/public/data/` before publishing. The explanatory text in `app.js` and `index.html` is specific to the included runs and needs a separate review when results change.
+Commit the inputs and full paired-window run first. From a clean checkout, rebuild with `.venv/bin/python -P site/build.py` from the repository root. The builder reads [the latest runs](../results/), [the studio reports](../studio/results/) and, if present, aggregate duel counts from the local orchestrator database. Review changes to `site/public/data/` before publishing. The explanatory text in `app.js` and `index.html` is specific to the included runs and needs a separate review when results change.
 
 Only `site/public/` is intended to be served. The repository contains no production credentials.
 
@@ -25,6 +25,8 @@ The Wellspring Initiative Vercel project `rongorongolab` uses `site` as its root
 
 ### How publishing works
 
-The production site serves the public JSON catalog. Supabase job `sync-rongorongo-publications` imports that fixed URL at minutes 07 and 37 of each hour. A failed import leaves the previous snapshot intact. To refresh immediately after a release, run `select lab_private.sync_publications()` in the project SQL Editor. Allow up to five minutes for caches. Check the [live endpoint](https://rongorongolab.vercel.app/api/publications) and [reports](https://rongorongolab.vercel.app/#reports).
+The viewer loads [the static catalog](public/data/publications.json) from the same deployment as the page. Production, previews and local copies use the same code path. No API key, server function, scheduled refresh or database connection is required. Use a full Git clone for publication checks so the tests can inspect every pinned revision.
 
-The Vercel function reads the Supabase table with production variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. The public role has SELECT only. No database write key is needed in GitHub or Vercel. Branch previews and offline development read their own checked-in JSON, as does production during a service outage. To correct or withdraw an entry, edit the catalog through the same review process. This leaves the source history on GitHub intact.
+### Retiring the previous mirror
+
+The linked database already records migration `20261220152914` (`research_publications`). The version alone does not identify the operator or prove the execution time. Preserve that migration for history. The [follow-up migration](../supabase/migrations/20261220210824_retire_publication_mirror.sql) unschedules the lab job, removes its sync function and withdraws client access to the legacy table and HTTP extension functions. It keeps existing rows and extensions. Before applying it separately, check for other client dependencies on HTTP functions. The static viewer works independently of the migration. After applying, verify that the job is absent and neither client role has execute privileges on HTTP extension functions.

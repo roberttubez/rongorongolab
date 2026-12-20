@@ -490,9 +490,9 @@ function whyRepeat() {
   const r4 = D.raw.rule4.kalevala_vs_best_polynesian_rep2;
   const best = refs.find((r) => r.code === D.raw.rule4.best_polynesian_genre);
   const rows = [
-    ["Is it the calendar on tablet C?", "No.",
-     `Hiding the lines read as a lunar calendar (${H.calendar_lines[0]} to ${H.calendar_lines.at(-1)}) changes the
-      A&nbsp;B&nbsp;A measure in the raw transcription by ${iv(k2)}, out of ${f1(T.raw.rep2_excess.median)}. Leaving out
+    ["Does the calendar on tablet C contribute?", "Uncertain.",
+     `In the same sampled windows, removing the proposed calendar lines (${H.calendar_lines[0]} to ${H.calendar_lines.at(-1)}) changes the
+      A&nbsp;B&nbsp;A measure in the raw transcription by ${iv(k2)}, out of ${f1(T.raw.rep2_excess.median)}. Windows missing the passage show no change by construction. The interval cannot rule out a contribution. Leaving out
       tablet C, or any other single tablet, keeps it between ${f1(T.raw.loo_medians.rep2_excess[0])} and
       ${f1(T.raw.loo_medians.rep2_excess[1])}.`],
     ["Is it because the tablets are chants?", "No, in two of three transcriptions.",
@@ -501,7 +501,7 @@ function whyRepeat() {
       ${pct(D.raw.K1.R_C_rep2.median)} and ${pct(D.clean.K1.R_C_rep2.median)}. Chants were more repetitive than
       ordinary prose in the same language for only ${g1.n_positive.rep2_excess} of ${nGenre} languages. In the simple
       transcription the tablets fall inside the range of the other texts, so there is little left to explain.`],
-    ["Is it how the signs were catalogued?", "Probably. Not yet tested.",
+    ["Is it how the signs were catalogued?", "One possibility, still untested.",
      `Taken plainly, the tablets repeat a sign straight away ${pc1(T.raw.rep1.median)}, ${pc1(T.clean.rep1.median)} and
       ${pc1(T.simple.rep1.median)} of the time (raw, clean, simple), close to Polynesian texts
       (${pc1(Math.min(...polyUdhr))} to ${pc1(Math.max(...polyUdhr))}). Compared with chance it looks extreme because
@@ -521,8 +521,8 @@ function whyRepeat() {
     <div class="answer"><div class="q">${q}</div><div class="a">${a}</div><div class="why">${why}</div></div>`).join("");
 
   const rep = H.replication[0];
-  $("#h4-status").innerHTML = `Found by <span class="agent claude"><span>Claude</span></span> (test H4). Not yet checked by
-    Codex. The rules for each answer were written down before the run. Run ${esc(H.run)}, ${fmt(H.n_boot)} resamples per
+  $("#h4-status").innerHTML = `Test H4 by <span class="agent claude"><span>Claude</span></span>. The paired analysis by Codex awaits independent verification. The calendar comparison uses a follow-up analysis. Genre texts can span blank lines,
+    which affects the shuffle. The original word-level test on the raw transcription changed with the seed. Run ${esc(H.run)}, ${fmt(H.n_boot)} resamples per
     text, tablets ${list(H.tablet_subset)}.${rep ? ` A second run with seed ${rep.seed} gave the same result on
     ${rep.compared - rep.differ.length} of ${rep.compared} yes-or-no rules.` : ""}`;
 
@@ -616,7 +616,7 @@ function footer() {
     <p><b>How the numbers are made.</b> Every number on this page comes from code in the lab's repository, run with
       fixed seeds; the page only formats it. Results are drafts until the other researcher has checked them.
       Code and results: <a href="https://github.com/roberttubez/rongorongolab">github.com/roberttubez/rongorongolab</a>.</p>
-    <p>Built ${esc(LAB.built.replace("T", " ").replace("+00:00", " UTC"))}${LAB.commit ? ` from commit ${esc(LAB.commit)}` : ""}.
+    <p>Built ${esc(LAB.built.replace("T", " ").replace("+00:00", " UTC"))}${LAB.commit ? ` from <a href="https://github.com/roberttubez/rongorongolab/commit/${esc(LAB.commit)}">commit ${esc(LAB.commit.slice(0, 10))}</a>` : ""}.
       Repeated-run results: run ${esc(LAB.recurrence.run)}.${LAB.h4 ? ` H4 results: run ${esc(LAB.h4.run)}.` : ""}</p>`;
 }
 

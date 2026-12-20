@@ -62,7 +62,7 @@ can be measured within a language (`rongolab/corpus/genre.py`, used by `rongolab
 | `quz_ritual` | `ore/` | Quechua texts of the *Rituale seu Manuale Peruanum* (1607), Oré database (Leiden Puquina Working Group 2009), <https://rituale.gitlab.io> | "freely used under the condition that this website is mentioned as the source"; see `ore/README.md` | 50 PDFs, 2.6 MB | 70 lines, 9,218 words, 29,218 syllables |
 | `fin_chant` | `kalevala/` | Elias Lönnrot, *Kalevala* (1849 edition, SKS 28th printing), Project Gutenberg #7000 (`pg7000.txt`) | public domain; Gutenberg licence text in the file | 658 KB | 50 lines (one per runo), 68,189 words, 189,581 syllables |
 
-How each is cleaned (all rules in `genre.py`, decided before any repetition statistic was computed):
+How each is cleaned (all rules in `genre.py`, the original design proposed blank-line boundaries, which these loaders do not use):
 
 * **Grey**: only OCR lines of at most 55 characters (verse; the prose notes are full justified
   lines) in which every word is a well-formed Māori word (open syllables, Māori letters) are kept.

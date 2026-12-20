@@ -1,6 +1,6 @@
 # Rongorongo research studio
 
-The studio runs a separate comparison using the [shared raw data](../data/SOURCES.md). Run its commands inside this directory so Python imports the studio implementation.
+The studio runs a separate comparison using the [shared raw data](../data/SOURCES.md). Its Python package is called `rongostudio`. The root test run includes both implementations.
 
 - [Initial hypothesis and rejection criteria](research/hypotheses/structure.md)
 - [Primary report](results/profiles-41-137-811/report.md) and [data](results/profiles-41-137-811/report.json)
@@ -10,19 +10,18 @@ The studio runs a separate comparison using the [shared raw data](../data/SOURCE
 
 Both seed sets were run by the same implementer. Independent review of this new protocol remains outstanding. Read the two runs together. Exact language accuracy is measured on different articles of the same document. A separate transfer test removes the target language and, for Quechua, both varieties. It refits normalizers and centroids with the remaining references at the original window budget. The latter test is more relevant to an unknown language.
 
-## Reproduce from this directory
+## Reproduce from the repository root
 
-From the repository root, after [installing the lab](../README.md#quick-start), run
+After [installing the lab](../README.md#quick-start), run
 
 ```sh
-cd studio
-../.venv/bin/python -m pytest -q
-../.venv/bin/python -m rongolab benchmark
-../.venv/bin/python -m rongolab.check_counts ..
-../.venv/bin/python -m rongolab.metric_audit ..
-../.venv/bin/python -m rongolab run --seeds 97 389 1021
-../.venv/bin/python -m rongolab run
+.venv/bin/python -m pytest -q
+bin/rongostudio benchmark
+bin/rongostudio run --seeds 97 389 1021
+bin/rongostudio run
 ```
+
+For the optional cross-checks run `.venv/bin/python -P -m rongostudio.check_counts .` and `.venv/bin/python -P -m rongostudio.metric_audit .` from the root. The launcher explicitly sets the studio path for environments that skip editable installs.
 
 A run always benchmarks first. Use three distinct fresh seeds for independent review. Reusing seeds overwrites the corresponding output files. The optional checks above invoke the lab implementation in separate processes. The local image archive, embedded viewers and their optional `render` assets are excluded. Use the [static lab viewer](../site/README.md) to explore the shared results.
 
@@ -39,6 +38,6 @@ A run always benchmarks first. Use three distinct fresh seeds for independent re
 
 The shared raw data come from [Jonas Gregorio de Souza’s rongopy](https://github.com/jgregoriods/rongopy) and [NLTK UDHR2](https://github.com/nltk/nltk_data). Retain the supplied rongopy LICENSE.md and attribution with the data. See [data sources and limitations](../data/SOURCES.md).
 
-The saved report hashes identify the source files used for each historical run. The studio command entry point (`rongolab/__main__.py`) has changed since those runs and excludes the private archive renderer. The comparison engine and corpus loader match their recorded hashes.
+Each run records the hashes of the studio Python files, its hypothesis and the shared inputs. The original snapshot at `dd6223e` used an earlier entry point that included a private archive renderer. The public runner regenerates both profiles from the packaged sources. Compare reasons across seed sets as well as the overall verdict. Individual control and order tests can change with the seed.
 
 The three tablet files are related encodings. They are not independent witnesses. The syllable proxy splits after written vowels and retains final codas. Letters include internal apostrophes. Japanese uses Hepburn romanization and is omitted for words. Modern legal translations and Rapa Nui recitations differ in age, topic and genre. Recitations are an auxiliary reference only. This design addresses structural transfer. It does not replicate the mapping study by [Korovina (2026)](https://lrec.elra.info/lrec2026-ws-lt4hala-16), test actual contact, or propose a reading.

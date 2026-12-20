@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from rongolab.corpus import ROOT, load_tablets
+from rongostudio.corpus import ROOT, load_tablets
 
 
 def main():

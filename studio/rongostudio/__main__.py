@@ -7,8 +7,8 @@ import math
 import platform
 from collections import Counter
 
-from rongolab.corpus import ROOT, N, VERSIONS, PANELS, blocks, hashes, load_tablets, screen, runs
-from rongolab.experiments.validation import BOOT, DRAWS, FEATURES, SEEDS, compare, evaluate
+from rongostudio.corpus import ROOT, N, VERSIONS, PANELS, blocks, hashes, load_tablets, screen, runs
+from rongostudio.experiments.validation import BOOT, DRAWS, FEATURES, SEEDS, compare, evaluate
 
 
 def inventory(rows):
@@ -103,7 +103,7 @@ def main():
     results = {u: {v: compare(folds[v], b, models, args.seeds) for v in VERSIONS}
                for u, (b, models) in engines.items() if b["passed"]}
     inventory_data = {v: {k: inventory(d) for k, d in rows.items()} for v, rows in tables.items()}
-    paths = sorted((ROOT / "rongolab").rglob("*.py")) + [ROOT / "research/hypotheses/structure.md"]
+    paths = sorted((ROOT / "rongostudio").rglob("*.py")) + [ROOT / "research/hypotheses/structure.md"]
     data = dict(seeds=args.seeds, draws=DRAWS, boot=BOOT, n=N, features=FEATURES, panels=PANELS,
                 hashes=sources, code={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                                       for p in paths}, python=platform.python_version(),

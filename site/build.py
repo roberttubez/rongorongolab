@@ -160,6 +160,8 @@ def h4() -> dict | None:
     if run is None:
         return None
     d = load(run / "repetition.json")
+    if d["config"].get("k2_sampling") != "same_windows_without_refill_v1" or d["config"]["quick"]:
+        sys.exit("The website requires a full paired-window repetition run.")
     s = d["summary"]
     pick = lambda e: {k: _iv(e[k]) for k in REP_KEYS if k in e}
     tablets = {}
@@ -190,7 +192,7 @@ def h4() -> dict | None:
         if other == run or not (other / "repetition.json").exists():
             continue
         o = load(other / "repetition.json")
-        if o["config"].get("quick") or {k: v for k, v in o["config"].items() if k != "seed"} != \
+        if o["config"]["seed"] == d["config"]["seed"] or o["config"].get("quick") or {k: v for k, v in o["config"].items() if k != "seed"} != \
                 {k: v for k, v in d["config"].items() if k != "seed"}:
             continue
         theirs = _flags(o["decisions"])
@@ -221,7 +223,9 @@ def scoreboard() -> dict:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    source_commit = git("rev-parse", "--short", "HEAD") if git("status", "--porcelain") == "" else None
+    source_commit = git("rev-parse", "HEAD")
+    if not source_commit or git("status", "--porcelain") != "":
+        sys.exit("Build from a clean Git checkout so the source commit identifies all inputs.")
     rec = latest("recurrence")
     if rec is None:
         sys.exit("no recurrence run: run `bin/rongolab recurrence` first")

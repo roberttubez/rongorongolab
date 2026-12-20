@@ -10,8 +10,7 @@ from itertools import groupby
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = next((p / "data/raw" for p in ROOT.parents if (p / "data/raw/rongopy").is_dir()),
-            ROOT / "data/raw")
+DATA = ROOT.parent / "data/raw"
 N = 24
 VERSIONS = {"raw": "", "clean": "_clean", "simple": "_simple"}
 PANELS = {

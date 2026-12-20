@@ -27,10 +27,9 @@ uv venv --python 3.13 .venv
 uv pip install --python .venv -e ".[dev]"
 bin/rongolab verify-data
 .venv/bin/python -m pytest -q
-(cd studio && ../.venv/bin/python -m pytest -q)
 ```
 
-The tests use local data and simulated agent workers. The [static viewer](site/README.md) works without running a new experiment.
+The root test run includes both the lab and studio suites. The tests use local data and simulated agent workers. The [static viewer](site/README.md) works without running a new experiment.
 
 ```sh
 .venv/bin/python -P -m http.server 8765 --bind 127.0.0.1 --directory site/public
@@ -116,4 +115,4 @@ their step. Pause without stopping: `bin/rongo-orchestrator pause` (or `pause co
   chant/ritual texts for every group, Marquesan and Mangarevan.
 * Hybrid models (Polynesian grammar with South American vocabulary, mixed logo-syllabic)
   with an explicit complexity penalty: test C of the plan.
-* The proposed Next.js dashboard and Supabase sync. The current viewer is static.
+* The proposed Next.js dashboard. The current viewer reads the report catalog directly from the release.
