@@ -1,0 +1,28 @@
+[project]
+name = "rongolab"
+version = "0.1.0"
+description = "Comparative decipherment laboratory for Rongorongo: structural statistics, synthetic-cipher validation, annealing decipherment, and a Claude/Codex research orchestrator."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pykakasi>=2.3",   # Japanese kanji/kana -> romaji, for the CV-syllabic negative control
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+rongolab = "rongolab.cli:main"
+rongo-orchestrator = "orchestrator.main:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["rongolab*", "orchestrator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

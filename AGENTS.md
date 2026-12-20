@@ -1,0 +1,77 @@
+# Rongorongo Lab: rules for every agent
+
+This file is read by Codex (`AGENTS.md`) and imported by Claude Code (`CLAUDE.md`).
+Both agents work under the same rules.
+
+## The question
+
+> Does Rongorongo show linguistic structure that is statistically more consistent with
+> Polynesian languages, South American languages, a mixture, or none of them?
+
+We do **not** try to produce a translation. A fluent-looking "translation" is not evidence.
+
+## Scientific rules (non-negotiable)
+
+1. **Numbers come from code, not from a model.** An LLM may propose, critique, and interpret. Every
+   quantitative claim must come from code in `rongolab/` run by the experiment runner, with its
+   output saved under `results/`.
+2. **No self-certification.** The agent that proposes a result never verifies it. The reviewer
+   re-runs it from a clean checkout with a different seed.
+3. **Validate on known scripts first.** A method may only be applied to Rongorongo after it has
+   passed the synthetic-cipher benchmark (`rongolab benchmark`): known languages, enciphered
+   into fake glyphs, must be identified above chance. Report the benchmark accuracy next to every
+   Rongorongo result produced by that method.
+4. **Always report the null.** Every score is reported against shuffled text, random mappings,
+   and the negative-control languages (Finnish, Basque, Turkish, Japanese). If a control language
+   scores as well as the favoured hypothesis, the result is a null result. Say so.
+5. **Penalise flexibility.** A model with more free parameters (hybrid, homophonic, logographic)
+   must beat a simpler model by more than its extra freedom buys on shuffled text.
+6. **Three transcriptions.** Run every Rongorongo experiment on `raw`, `clean` and `simple`.
+   A result that holds for only one transcription is reported as transcription-dependent.
+7. **No leakage.** Parallel texts (H/P/Q, G/K) never appear on both sides of a train/test split.
+   Hold out whole tablets, not lines.
+8. **Uncertainty always.** Bootstrap or permutation intervals for every comparison. Fix and record
+   seeds. Never report a single run.
+9. **Negative results are results.** Write them up in `research/findings/` the same way as
+   positive ones.
+10. **Known confounds** (see `data/SOURCES.md`): genre (Rapa Nui = chants, others = UDHR),
+    modern translated text, small corpora. Name the relevant ones in every finding.
+
+## Where things go
+
+| Path | Content |
+|---|---|
+| `rongolab/` | Research code. Pure, deterministic, seeded. No network access at run time. |
+| `rongolab/experiments/` | One module per experiment family; each writes JSON + Markdown to `results/<run-id>/`. |
+| `research/hypotheses/` | One Markdown file per hypothesis: claim, prediction, test, kill criterion. |
+| `research/findings/` | Verified results only, each linking to its `results/<run-id>/` and reviewer. |
+| `data/raw/` | Downloaded sources, never edited. `data/processed/` is generated. |
+| `orchestrator/` | Task queue, budgets, Claude/Codex workers. Agents do not edit it unless the task says so. |
+| `tests/` | `pytest`. Every new metric or engine needs a test on synthetic data with a known answer. |
+
+## Engineering rules
+
+* Python ≥ 3.12, numpy/scipy only unless a task explicitly approves a dependency.
+* Run `pytest -q` before reporting a task done. Do not commit if tests fail.
+* Work only inside your own git worktree and branch (`agent/claude` or `agent/codex`).
+  Never push to `main`, never force-push, never rewrite history.
+* No network access from experiments. No secrets in code, logs or results.
+* Commit messages: `<area>: <what changed>` and the task id, e.g. `stats: add Zipf slope (task 42)`.
+
+## How to report a task
+
+End every task with a JSON block the orchestrator can parse:
+
+```json
+{"status": "done|failed|needs_review", "summary": "...", "files_changed": ["..."],
+ "result_paths": ["results/..."], "follow_up_tasks": [{"title": "...", "assigned_to": "codex|claude", "kind": "implement|review|propose|interpret"}]}
+```
+
+Step-specific fields:
+
+* `implement` must add `"experiment": {"command": "benchmark|structural|decipher|...", "args": ["--seed", "1"]}`
+  naming exactly what the experiment runner should execute (whitelisted `rongolab` subcommands only).
+* `verify` must add `"verdict": "confirm|revise|reject"`.
+
+Suggested `follow_up_tasks` are queued **for human approval**; they never run on their own.
+Agents never merge into `main`: a human reviews the agent branches and merges.

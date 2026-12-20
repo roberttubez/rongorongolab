@@ -1,0 +1,48 @@
+# Orchestrator configuration. Paths are relative to the repository root.
+
+[orchestrator]
+db_path = "orchestrator/state/lab.sqlite"
+poll_seconds = 30                 # idle sleep between scheduler ticks
+max_parallel_agents = 2           # Claude + Codex at most
+max_parallel_experiments = 1      # heavy numerical runs, one at a time
+context_char_limit = 12000        # how much prior-step output an agent sees
+
+[budget]
+# Daily caps, enforced by the orchestrator before every call (provider dashboards are a backstop).
+# Subscription CLIs report a notional cost; it is tracked so you can see usage, and capped too.
+anthropic_api_usd_per_day = 3.0
+openai_api_usd_per_day = 3.0
+claude_subscription_notional_usd_per_day = 25.0
+monthly_api_reserve_usd = 20.0     # never spent automatically
+claude_max_usd_per_task = 2.0      # passed to `claude -p --max-budget-usd`
+
+[workers.claude]
+command = "claude"
+worktree = "../rongorongo-claude"  # created by `rongo-orchestrator worktrees`
+branch = "agent/claude"
+timeout_seconds = 1800
+model = ""                         # empty = CLI default
+allowed_tools = [
+  "Read", "Edit", "Write", "Glob", "Grep",
+  "Bash(.venv/bin/pytest:*)", "Bash(bin/rongolab:*)", "Bash(.venv/bin/python -m pytest:*)",
+  "Bash(git status:*)", "Bash(git diff:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git log:*)",
+]
+
+[workers.codex]
+command = "codex"
+worktree = "../rongorongo-codex"
+branch = "agent/codex"
+timeout_seconds = 1800
+sandbox = "workspace-write"
+model = ""
+
+[workers.experiment]
+python = ".venv/bin/python"
+timeout_seconds = 7200
+# Only these rongolab subcommands may be run by the orchestrator.
+allowed_commands = ["benchmark", "structural", "decipher", "report", "verify-data", "prepare"]
+
+[retry]
+max_attempts = 3
+backoff_base_seconds = 120         # 2 min, 4 min, 8 min ...
+rate_limit_pause_seconds = 3600    # when a subscription limit is hit and no reset time is given

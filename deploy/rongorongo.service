@@ -1,0 +1,27 @@
+[Unit]
+Description=Rongorongo AI Research Orchestrator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=research
+WorkingDirectory=/home/research/rongorongo-lab
+ExecStart=/home/research/rongorongo-lab/bin/rongo-orchestrator serve
+Restart=on-failure
+RestartSec=30
+# give running agents time to finish their current step before systemd kills them
+TimeoutStopSec=1900
+KillSignal=SIGTERM
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=/home/research/.local/bin:/usr/local/bin:/usr/bin:/bin
+# hardening: the agents only need their home directory
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=false
+ReadWritePaths=/home/research
+PrivateTmp=true
+MemoryMax=3G
+
+[Install]
+WantedBy=multi-user.target

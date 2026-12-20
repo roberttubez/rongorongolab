@@ -1,0 +1,17 @@
+{
+  "created": "2026-12-20T14:30:02+00:00",
+  "rongolab_version": "0.1.0",
+  "git_commit": null,
+  "git_dirty": null,
+  "data_fingerprint": "c3af0b62a8bada06",
+  "python": "3.13.18",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "config": {
+    "seed": 0,
+    "n_tokens": 1500,
+    "n_ref": 150,
+    "n_ror": 200,
+    "k": 25
+  },
+  "note": "Run before the repository's first commit; the code is the v0.1 working tree."
+}

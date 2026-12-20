@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# generated
+data/processed/
+orchestrator/state/
+*.sqlite
+*.sqlite-journal
+.env
+.env.*
+
+# agent worktrees live next to the repo, never inside it
+/worktrees/
+.DS_Store
