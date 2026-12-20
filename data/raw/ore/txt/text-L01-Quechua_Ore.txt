@@ -1,0 +1,31 @@
+text L1 Quechua Ore 
+ 
+Primer mandamiento  149 (Q) 
+ 
+ñaupaquen Dioſpa camachicuſcan ſimi ñinmi, Dioſman ſonco canqui, tucuy yma haycacta 
+yalliſpa. 
+ 
+1 Huacacta, villacta, orcocunacta, mayucta, ymaymanacunaktahuampas muchacchu canqui? 
+2 Ymallapacpas vmucta, laycacta mincacchu canqui? 
+3 Moſcoyta yupaychacchu canqui? Ymapac moſconam cay, ñiſpa, tapucucchu canqui, 
+huatuchicchu canqui? cayri caypac, chaypac moſconam chayca, ñiſpa moſco huatucchu 
+canqui? 
+4 Chriſtiano cunap Yñincanchicta tunqui ſoncohuanchu yñic canqui? cayri llullam, ſaucam, 
+ñicchu canqui? 
+5 Dioſta, ſanctocunacta ñacacchu canqui? Chriſtiano cunap caucayninchicmanta, mana allicta 
+rimacchu canqui? 
+ 
+ 
+L1Q0. ñaupaquen Dioſpa camachicuſcan ſimi ñinmi, Dioſman ſonco canqui, tucuy yma 
+haycacta yalliſpa.  
+L1Q1. Huacacta, villacta, orcocunacta, mayucta, ymaymanacunaktahuampas muchacchu 
+canqui? 
+L1Q2. Ymallapacpas vmucta, laycacta mincacchu canqui? 
+L1Q3. Moſcoyta yupaychacchu canqui? Ymapac moſconam cay, ñiſpa, tapucucchu canqui, 
+huatuchicchu canqui? cayri caypac, chaypac moſconam chayca, ñiſpa moſco huatucchu 
+canqui? 
+L1Q4. Chriſtiano cunap Yñincanchicta tunqui ſoncohuanchu yñic canqui? cayri llullam, 
+ſaucam, ñicchu canqui? 
+L1Q5. Dioſta, ſanctocunacta ñacacchu canqui? Chriſtiano cunap caucayninchicmanta, mana 
+allicta rimacchu canqui? 
+ 

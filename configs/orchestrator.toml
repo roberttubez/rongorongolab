@@ -42,7 +42,7 @@ model = ""
 python = ".venv/bin/python"
 timeout_seconds = 7200
 # Only these rongolab subcommands may be run by the orchestrator.
-allowed_commands = ["benchmark", "structural", "decipher", "recurrence", "report", "verify-data", "prepare"]
+allowed_commands = ["benchmark", "structural", "decipher", "recurrence", "repetition", "report", "verify-data", "prepare"]
 
 [retry]
 max_attempts = 3

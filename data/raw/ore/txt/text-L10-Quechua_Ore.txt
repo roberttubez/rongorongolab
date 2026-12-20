@@ -1,0 +1,14 @@
+text L10 Quechua Ore 
+ 
+Decimo mandamiento 153 (Q) 
+ 
+Chunka ñequen ſimi ñinmi. Ama hucpa ymahaycanta munapayanquichu. 
+ 
+1 Hucpa yma haycanta çuapuyman, harcapuyman, hattallipuyman ñicchu canqui? pipllapas 
+yma haycan capuptin, llaquicucchu canqui? chiquicucchu canqui? 
+2 Ancha michachu canqui? huacchacuna vſcacuptin, michacucchu canqui? 
+ 
+L10Q0. Chunka ñequen ſimi ñinmi. Ama hucpa ymahaycanta munapayanquichu. 
+L10Q1. Hucpa yma haycanta çuapuyman, harcapuyman, hattallipuyman ñicchu canqui? 
+pipllapas yma haycan capuptin, llaquicucchu canqui? chiquicucchu canqui? 
+L10Q2. Ancha michachu canqui? huacchacuna vſcacuptin, michacucchu canqui? 

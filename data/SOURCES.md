@@ -50,6 +50,49 @@ None of the three transcriptions is treated as definitive: every experiment runs
 
 Plus `rap_chants`: historical Rapa Nui (the rongopy chant corpus above).
 
+## Genre-matched reference texts (H4, downloaded 2026-12-20)
+
+Chant and liturgical texts in languages that also have a UDHR version, so the effect of genre
+can be measured within a language (`rongolab/corpus/genre.py`, used by `rongolab repetition`).
+
+| Code | Directory | Source | Licence / terms | Raw size | After cleaning |
+|---|---|---|---|---|---|
+| `mri_chant` | `grey1853/` | George Grey (1853), *Ko nga moteatea, me nga hakirara o nga Maori*, archive.org OCR text: <https://archive.org/details/kongamoteateamen00grey> (`kongamoteateamen00grey_djvu.txt`) | public domain (1853) | 738 KB | 1,720 lines, 63,777 words, 122,869 syllables |
+| `haw_chant` | `emerson1909/` | Nathaniel B. Emerson (1909), *Unwritten Literature of Hawaii: The Sacred Songs of the Hula*, Project Gutenberg #20299 (`pg20299.txt`) | public domain (1909); Gutenberg licence text in the file | 854 KB | 192 lines, 12,238 words, 22,207 syllables |
+| `quz_ritual` | `ore/` | Quechua texts of the *Rituale seu Manuale Peruanum* (1607), Oré database (Leiden Puquina Working Group 2009), <https://rituale.gitlab.io> | "freely used under the condition that this website is mentioned as the source"; see `ore/README.md` | 50 PDFs, 2.6 MB | 70 lines, 9,218 words, 29,218 syllables |
+| `fin_chant` | `kalevala/` | Elias Lönnrot, *Kalevala* (1849 edition, SKS 28th printing), Project Gutenberg #7000 (`pg7000.txt`) | public domain; Gutenberg licence text in the file | 658 KB | 50 lines (one per runo), 68,189 words, 189,581 syllables |
+
+How each is cleaned (all rules in `genre.py`, decided before any repetition statistic was computed):
+
+* **Grey**: only OCR lines of at most 55 characters (verse; the prose notes are full justified
+  lines) in which every word is a well-formed Māori word (open syllables, Māori letters) are kept.
+  Standalone OCR digits `0`/`1` are read as the particles *O*/*I*. English preface, notes, headings
+  and page headers are dropped. OCR errors inside kept words remain.
+* **Emerson**: only the lines in which every word is a well-formed Hawaiian word are kept, which
+  drops the English translations and prose; verse numbers, `[Page n]` and footnote marks are removed.
+* **Oré**: text extracted from the PDFs with pypdf (see `ore/README.md`; `ore/txt/` is that
+  extraction, kept for reproducibility). Only the first copy of each text is used; Spanish and Latin
+  rubrics, page numbers and P./R. labels are dropped. The colonial spelling is normalised with simple
+  rules (ſ ç z → s; v → w/u; hu/gu + vowel → w; qu + e/i → k; cc → q; c + e/i → s; other c → k;
+  j → y; x → sh; nasal tilde → vowel + n). Unquoted Spanish loans (*Dios*, *Sacramento*) remain.
+* **Kalevala**: the 50 runos without headings. Quotation marks are removed (they enclose dialogue,
+  not loans).
+
+A corpus line is a run of kept lines: blank lines do not end it, a dropped line does. Lines are
+therefore stanzas, songs, paragraphs or (Kalevala) whole runos.
+
+### Known limitations of the genre texts
+
+* **Genre labels are coarse.** Grey's book also contains short narrative passages set as verse-width
+  lines; the Oré texts are Catholic liturgy and catechism *translated from Spanish* (prayers,
+  confessionary questions, litanies), not native Andean chant; Lönnrot edited and regularised the
+  Kalevala's folk poetry.
+* **Orthography.** 19th-century missionary and OCR spelling (no glottal stop, no long vowels in
+  Grey; inconsistent ʻokina in Emerson) differs from the UDHR spelling of the same language, which
+  changes the syllable inventory a little.
+* **No open Aymara hymn text** and no further open Rapa Nui text were found; Aymara and Rapa Nui
+  have only one version each.
+
 ### Known limitations (read before interpreting anything)
 
 * **Genre confound.** Rapa Nui is represented by chants; everything else by a modern legal text.
