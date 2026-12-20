@@ -27,7 +27,7 @@ FEATURES = [
     "top50_cov",
     "zipf_slope",  # slope of log f vs log rank, ranks 1..100
     "rep1",  # P(x_t == x_{t+1})   immediate reduplication
-    "rep2",  # P(x_t == x_{t+2})   ABAB-type reduplication
+    "rep2",  # P(x_t == x_{t+2})   same sign two positions later (ABA; AAA also counts)
     "rep1_excess",  # rep1 / sum(p_i^2): reduplication relative to chance for this inventory
     "rep2_excess",
     "rep3gram",  # share of trigram tokens whose trigram recurs

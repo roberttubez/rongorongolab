@@ -100,8 +100,8 @@ function shortAnswer() {
     some versions of the transcription and disappears in others, so it is not reliable. The clearest fact is that the
     tablets repeat runs of signs far more often than chance. Copies of the same text share runs of up to
     ${r.horizontal.longest} signs, and tablets that are not copies share runs of up to ${cross.n}.${LAB.h4 ? ` Single signs
-    also come back close together far more than chance; test H4 traced that mostly to how the signs were catalogued,
-    not to a language.` : ""}`;
+    also come back close together far more than chance. Test H4 found that this does not point to any language and
+    shows no detectable effect of the calendar on tablet C; what causes it is still open.` : ""}`;
 }
 
 function answers() {
@@ -138,10 +138,10 @@ function answers() {
      `Runs of four or more signs come back far more often than in shuffled text, in every transcription, even with
       copied texts left out. Tablets that are not copies of each other share runs of up to ${cross} signs. Reading up
       and down between lines, nothing repeats more than chance.${LAB.h4 ? ` A related pattern, the same sign coming back
-      right away or one place later, was tested in H4: it is not the calendar on tablet C and, in two of three
-      transcriptions, not the chant genre; most likely it is how the signs were catalogued
+      right away or two places later, was tested in H4: the calendar on tablet C shows no detectable effect and, in two of
+      three transcriptions, the chant genre does not explain it; the cause is still open
       (<a href="#why">why the tablets repeat</a>).` : ""}`,
-     "Found by Claude. Not yet checked by Codex."],
+     LAB.h4 ? "Found by Claude. Codex has checked the H4 part, not yet the long runs." : "Found by Claude. Not yet checked by Codex."],
     ["Can the decipherment test tell language families apart?", "Not yet.",
      `On languages it was not built from, Claude's Test B picked the right family between ${pct(Math.min(...lolos))}
       and ${pct(Math.max(...lolos))} of the time, depending on the setup, where guessing gives 33%. So its Rongorongo
@@ -466,7 +466,7 @@ const H4_NAMES = {
 const GROUP_NAMES = { polynesian: "Polynesian", south_american: "South American", control: "control" };
 const H4_MEASURES = {
   rep2_excess: {
-    label: "Same sign one place later (A B A)",
+    label: "Same sign two places later (A B A)",
     note: "This is the measure that set the tablets apart in Claude's Test A.",
   },
   rep1_excess: {
@@ -486,36 +486,45 @@ function whyRepeat() {
   const H = LAB.h4;
   if (!H) { $("#why").hidden = true; document.querySelector('a[href="#why"]')?.remove(); return; }
   const T = H.tablets, D = H.decisions, refs = H.refs;
-  const polyUdhr = refs.filter((r) => r.group === "polynesian" && r.genre === "UDHR").map((r) => r.rep1.median);
   const shuf = refs.map((r) => r.rep1_excess_shuffled.median);
+  const poly = refs.filter((r) => r.group === "polynesian").sort((x, y) => x.rep1.median - y.rep1.median);
+  const polyLo = poly[0], polyHi = poly.at(-1);
+  const polyName = (r) => esc(H4_NAMES[r.code] || (r.genre === "UDHR" ? `${r.name} prose` : r.name));
+  const aboveHi = ["raw", "clean", "simple"].filter((v) => T[v].rep1.median > polyHi.rep1.median);
+  const overlap = aboveHi.every((v) => T[v].rep1.ci95[0] <= polyHi.rep1.ci95[1]);
   const k2 = D.raw.K2.rep2_excess.drop;
   const g1 = D.raw.G1;
   const nGenre = Object.keys(g1.delta).length;
   const r4 = D.raw.rule4.kalevala_vs_best_polynesian_rep2;
   const best = refs.find((r) => r.code === D.raw.rule4.best_polynesian_genre);
   const rows = [
-    ["Is it the calendar on tablet C?", "No.",
+    ["Is it the calendar on tablet C?", "No effect found.",
      `Hiding the lines read as a lunar calendar (${H.calendar_lines[0]} to ${H.calendar_lines.at(-1)}) changes the
       A&nbsp;B&nbsp;A measure in the raw transcription by ${iv(k2)}, out of ${f1(T.raw.rep2_excess.median)}. Leaving out
       tablet C, or any other single tablet, keeps it between ${f1(T.raw.loo_medians.rep2_excess[0])} and
-      ${f1(T.raw.loo_medians.rep2_excess[1])}.`],
+      ${f1(T.raw.loo_medians.rep2_excess[1])}. The ranges are wide, so a small effect cannot be ruled out.`],
     ["Is it because the tablets are chants?", "No, in two of three transcriptions.",
      `Church texts in Quechua reach only ${pct(D.raw.K1.R_SA_rep2.median)} of the tablets' A&nbsp;B&nbsp;A level in the
       raw transcription and ${pct(D.clean.K1.R_SA_rep2.median)} in the clean one; the Finnish Kalevala reaches
       ${pct(D.raw.K1.R_C_rep2.median)} and ${pct(D.clean.K1.R_C_rep2.median)}. Chants were more repetitive than
       ordinary prose in the same language for only ${g1.n_positive.rep2_excess} of ${nGenre} languages. In the simple
-      transcription the tablets fall inside the range of the other texts, so there is little left to explain.`],
-    ["Is it how the signs were catalogued?", "Probably. Not yet tested.",
+      transcription the tablets fall inside the range of the other texts, so there is little left to explain. Codex
+      found two ways the chant texts were prepared that may matter (verses joined across blank lines, and two
+      cleaning slips in the Quechua); a re-run with those fixed is planned.`],
+    ["Is it how the signs were catalogued?", "Possibly. Not yet tested.",
      `Taken plainly, the tablets repeat a sign straight away ${pc1(T.raw.rep1.median)}, ${pc1(T.clean.rep1.median)} and
-      ${pc1(T.simple.rep1.median)} of the time (raw, clean, simple), close to Polynesian texts
-      (${pc1(Math.min(...polyUdhr))} to ${pc1(Math.max(...polyUdhr))}). Compared with chance it looks extreme because
-      the catalogue splits the signs into ${fmt(T.raw.types)} kinds in raw against ${fmt(T.simple.types)} in simple.
-      Each line also uses a narrow set of signs: with every line mixed up, the tablets keep
-      ${f1(T.raw.rep1_excess_shuffled.median)}, ${f1(T.clean.rep1_excess_shuffled.median)} and
-      ${f1(T.simple.rep1_excess_shuffled.median)} times the chance level, while all ${refs.length} other texts stay
-      between ${f1(Math.min(...shuf))} and ${f1(Math.max(...shuf))}. That fits look-alike signs that Barthel numbered
-      separately and a carver used consistently within one passage. This was noticed after the planned tests, so it is
-      a lead that needs its own test.`],
+      ${pc1(T.simple.rep1.median)} of the time (raw, clean, simple). Polynesian texts do so ${pc1(polyLo.rep1.median)}
+      (${polyName(polyLo)}) to ${pc1(polyHi.rep1.median)} (${polyName(polyHi)}) of the time${aboveHi.length ? `, so the
+      ${list(aboveHi)} transcription${aboveHi.length > 1 ? "s are" : " is"} above the highest${overlap
+      ? ", though the 95% ranges overlap" : ""}` : ""}. Compared with chance it looks extreme partly because chance is low: the catalogue splits
+      the signs into ${fmt(T.raw.types)} kinds in raw against ${fmt(T.simple.types)} in simple. Each line also uses a
+      narrow set of signs: with every line mixed up, the tablets keep ${f1(T.raw.rep1_excess_shuffled.median)},
+      ${f1(T.clean.rep1_excess_shuffled.median)} and ${f1(T.simple.rep1_excess_shuffled.median)} times the chance level,
+      while all ${refs.length} other texts stay between ${f1(Math.min(...shuf))} and ${f1(Math.max(...shuf))}. How
+      much of the excess this explains is not settled: it is a large part for A&nbsp;A, while for A&nbsp;B&nbsp;A
+      Codex's check found no clear answer. Look-alike signs that Barthel numbered separately would do this, and so
+      would signs that stand for whole words. This was noticed after the planned tests, so it is a lead that needs
+      its own test.`],
     ["Does the repetition point to a language?", "No.",
      `The Finnish Kalevala repeats about as much as the most repetitive Polynesian text, the
       ${esc(H4_NAMES[best.code] || best.name)} (ratio ${iv(r4)}). So the repetition measures that tipped Claude's
@@ -524,11 +533,13 @@ function whyRepeat() {
   $("#h4-list").innerHTML = rows.map(([q, a, why]) => `
     <div class="answer"><div class="q">${q}</div><div class="a">${a}</div><div class="why">${why}</div></div>`).join("");
 
-  const rep = H.replication[0];
-  $("#h4-status").innerHTML = `Found by <span class="agent claude"><span>Claude</span></span> (test H4). Not yet checked by
-    Codex. The rules for each answer were written down before the run. Run ${esc(H.run)}, ${fmt(H.n_boot)} resamples per
-    text, tablets ${list(H.tablet_subset)}.${rep ? ` A second run with seed ${rep.seed} gave the same result on
-    ${rep.compared - rep.differ.length} of ${rep.compared} yes-or-no rules.` : ""}`;
+  const reruns = H.replication.map((r) => `${r.compared - r.differ.length} of ${r.compared} rules (seed ${r.seed})`);
+  $("#h4-status").innerHTML = `Found by <span class="agent claude"><span>Claude</span></span> (test H4), with the rule
+    for each answer written down before the run. Checked by <span class="agent codex"><span>Codex</span></span>, who
+    re-ran it independently and asked for the wording to be toned down; this section now follows
+    <a href="https://github.com/roberttubez/rongorongolab/blob/main/research/reviews/2026-12-20-H4-seed2.md">Codex's
+    review</a>. Run ${esc(H.run)}, ${fmt(H.n_boot)} resamples per text, tablets ${list(H.tablet_subset)}.${reruns.length
+    ? ` Re-runs with other seeds gave the same yes-or-no result on ${list(reruns)}.` : ""}`;
 
   $("#h4-measure").innerHTML = Object.entries(H4_MEASURES).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join("");
   $("#h4-measure").addEventListener("change", (e) => forest(e.target.value));
