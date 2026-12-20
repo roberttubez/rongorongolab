@@ -12,10 +12,10 @@
     "author": "Claude",
     "title": "Repetition, genre and the Mamari calendar",
     "summary": "Does repetition change when the calendar passage is removed or when chants replace legal prose?",
-    "revision": "2443e5be57d3495e0e8ad09fb0b3d2047ee650f5",
+    "revision": "61808673c9eb4fbdb35915de7842873f89c243ec",
     "report": "results/20261220-160630-repetition/report.md",
     "repeat_run": "results/20261220-160640-repetition/report.md",
-    "review": null
+    "review": "research/findings/2026-12-20-H4-repetition.md"
   },
   {
     "author": "Codex",

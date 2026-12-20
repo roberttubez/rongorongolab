@@ -2,7 +2,7 @@
 
 Does the pattern of signs on the Rapa Nui tablets resemble Polynesian languages, South American languages, a mixture, or neither?
 
-**The language comparison is inconclusive.** This project tests patterns in transcriptions. It offers no translation. The included analyses are drafts awaiting independent review. Differences in genre, small samples and modern translated texts limit what these comparisons can tell us.
+**The language comparison is inconclusive.** This project tests patterns in transcriptions. It offers no translation. The original H4 analysis was independently reviewed. The paired follow-up and remaining drafts await verification. Differences in genre, small samples and modern translated texts limit what these comparisons can tell us.
 
 [Visit the website](https://rongorongolab.vercel.app/) · [Browse the results](results/SUMMARY.md) · [Read the hypotheses](research/hypotheses/) · [Run the viewer locally](site/README.md) · [Check data sources](data/SOURCES.md)
 
@@ -13,7 +13,7 @@ Does the pattern of signs on the Rapa Nui tablets resemble Polynesian languages,
 | Can these methods recognize a known language in a synthetic script? | [Benchmark and uncertainty](results/20261220-152801-benchmark/report.md) |
 | How do structural patterns and sign-to-syllable models compare? | [Structural test](results/20261220-153002-structural/report.md), [mapping test](results/20261220-153008-decipher/report.md) and [draft interpretation](research/drafts/2026-12-20-v0.1-first-results.md) |
 | Which sequences recur across tablets? | [Recurrence analysis and its alignment limits](research/drafts/2026-12-20-recurring-sequences.md) |
-| Could genre or the Mamari calendar explain repetition? | [Original design](research/hypotheses/H4-excess-repetition.md) and [historical draft](research/drafts/2026-12-20-H4-repetition.md) and [paired follow-up](results/20261220-221134-repetition/report.md) ([repeat](results/20261220-221142-repetition/report.md)) |
+| Could genre or the Mamari calendar explain repetition? | [Original design](research/hypotheses/H4-excess-repetition.md) and [reviewed original](research/findings/2026-12-20-H4-repetition.md) and [paired follow-up](results/20261220-221134-repetition/report.md) ([repeat](results/20261220-221142-repetition/report.md)) |
 | Does a separate implementation agree? | [Studio comparisons, validation and reader differences](studio/README.md) |
 
 Read each result alongside its benchmark, null comparisons and controls. A control language matching the candidate counts as a null result. The [lab rules](AGENTS.md) require a different reviewer to run the method from a clean checkout with fresh seeds before a draft enters [verified findings](research/findings/).

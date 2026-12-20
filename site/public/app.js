@@ -100,8 +100,7 @@ function shortAnswer() {
     some versions of the transcription and disappears in others, so it is not reliable. The clearest fact is that the
     tablets repeat runs of signs far more often than chance. Copies of the same text share runs of up to
     ${r.horizontal.longest} signs, and tablets that are not copies share runs of up to ${cross.n}.${LAB.h4 ? ` Single signs
-    also come back close together far more than chance; test H4 traced that mostly to how the signs were catalogued,
-    not to a language.` : ""}`;
+    also come back close together far more than chance. The repetition measures in H4 do not single out a language family. The cause remains open.` : ""}`;
 }
 
 function answers() {
@@ -462,7 +461,7 @@ const H4_NAMES = {
 const GROUP_NAMES = { polynesian: "Polynesian", south_american: "South American", control: "control" };
 const H4_MEASURES = {
   rep2_excess: {
-    label: "Same sign one place later (A B A)",
+    label: "Same sign two places later (A B A)",
     note: "This is the measure that set the tablets apart in Claude's Test A.",
   },
   rep1_excess: {
@@ -482,8 +481,12 @@ function whyRepeat() {
   const H = LAB.h4;
   if (!H) { $("#why").hidden = true; document.querySelector('a[href="#why"]')?.remove(); return; }
   const T = H.tablets, D = H.decisions, refs = H.refs;
-  const polyUdhr = refs.filter((r) => r.group === "polynesian" && r.genre === "UDHR").map((r) => r.rep1.median);
   const shuf = refs.map((r) => r.rep1_excess_shuffled.median);
+  const poly = refs.filter((r) => r.group === "polynesian").sort((x, y) => x.rep1.median - y.rep1.median);
+  const polyLo = poly[0], polyHi = poly.at(-1);
+  const polyName = (r) => esc(H4_NAMES[r.code] || (r.genre === "UDHR" ? `${r.name} prose` : r.name));
+  const aboveHi = ["raw", "clean", "simple"].filter((v) => T[v].rep1.median > polyHi.rep1.median);
+  const overlap = aboveHi.every((v) => T[v].rep1.ci95[0] <= polyHi.rep1.ci95[1]);
   const k2 = D.raw.K2.rep2_excess.drop;
   const g1 = D.raw.G1;
   const nGenre = Object.keys(g1.delta).length;
@@ -500,18 +503,23 @@ function whyRepeat() {
       raw transcription and ${pct(D.clean.K1.R_SA_rep2.median)} in the clean one; the Finnish Kalevala reaches
       ${pct(D.raw.K1.R_C_rep2.median)} and ${pct(D.clean.K1.R_C_rep2.median)}. Chants were more repetitive than
       ordinary prose in the same language for only ${g1.n_positive.rep2_excess} of ${nGenre} languages. In the simple
-      transcription the tablets fall inside the range of the other texts, so there is little left to explain.`],
-    ["Is it how the signs were catalogued?", "One possibility, still untested.",
+      transcription the tablets fall inside the range of the other texts, so there is little left to explain. Codex
+      found two ways the chant texts were prepared that may matter (verses joined across blank lines, and two
+      cleaning slips in the Quechua).`],
+    ["Is it how the signs were catalogued?", "Possibly. Not yet tested.",
      `Taken plainly, the tablets repeat a sign straight away ${pc1(T.raw.rep1.median)}, ${pc1(T.clean.rep1.median)} and
-      ${pc1(T.simple.rep1.median)} of the time (raw, clean, simple), close to Polynesian texts
-      (${pc1(Math.min(...polyUdhr))} to ${pc1(Math.max(...polyUdhr))}). Compared with chance it looks extreme because
-      the catalogue splits the signs into ${fmt(T.raw.types)} kinds in raw against ${fmt(T.simple.types)} in simple.
-      Each line also uses a narrow set of signs: with every line mixed up, the tablets keep
-      ${f1(T.raw.rep1_excess_shuffled.median)}, ${f1(T.clean.rep1_excess_shuffled.median)} and
-      ${f1(T.simple.rep1_excess_shuffled.median)} times the chance level, while all ${refs.length} other texts stay
-      between ${f1(Math.min(...shuf))} and ${f1(Math.max(...shuf))}. That fits look-alike signs that Barthel numbered
-      separately and a carver used consistently within one passage. This was noticed after the planned tests, so it is
-      a lead that needs its own test.`],
+      ${pc1(T.simple.rep1.median)} of the time (raw, clean, simple). Polynesian texts do so ${pc1(polyLo.rep1.median)}
+      (${polyName(polyLo)}) to ${pc1(polyHi.rep1.median)} (${polyName(polyHi)}) of the time${aboveHi.length ? `, so the
+      ${list(aboveHi)} transcription${aboveHi.length > 1 ? "s are" : " is"} above the highest${overlap
+      ? ", though the 95% ranges overlap" : ""}` : ""}. Compared with chance it looks extreme partly because chance is low: the catalogue splits
+      the signs into ${fmt(T.raw.types)} kinds in raw against ${fmt(T.simple.types)} in simple. Each line also uses a
+      narrow set of signs: with every line mixed up, the tablets keep ${f1(T.raw.rep1_excess_shuffled.median)},
+      ${f1(T.clean.rep1_excess_shuffled.median)} and ${f1(T.simple.rep1_excess_shuffled.median)} times the chance level,
+      while all ${refs.length} other texts stay between ${f1(Math.min(...shuf))} and ${f1(Math.max(...shuf))}. How
+      much of the excess this explains is not settled: it is a large part for A&nbsp;A, while for A&nbsp;B&nbsp;A
+      Codex's check found no clear answer. Look-alike signs that Barthel numbered separately would do this, and so
+      would signs that stand for whole words. This was noticed after the planned tests, so it is a lead that needs
+      its own test.`],
     ["Does the repetition point to a language?", "No.",
      `The Finnish Kalevala repeats about as much as the most repetitive Polynesian text, the
       ${esc(H4_NAMES[best.code] || best.name)} (ratio ${iv(r4)}). So the repetition measures that tipped Claude's
@@ -521,7 +529,7 @@ function whyRepeat() {
     <div class="answer"><div class="q">${q}</div><div class="a">${a}</div><div class="why">${why}</div></div>`).join("");
 
   const rep = H.replication[0];
-  $("#h4-status").innerHTML = `Test H4 by <span class="agent claude"><span>Claude</span></span>. The paired analysis by Codex awaits independent verification. The calendar comparison uses a follow-up analysis. Genre texts can span blank lines,
+  $("#h4-status").innerHTML = `Test H4 by <span class="agent claude"><span>Claude</span></span>. <a href="https://github.com/roberttubez/rongorongolab/blob/61808673c9eb4fbdb35915de7842873f89c243ec/research/reviews/2026-12-20-H4-seed2.md">Codex reviewed the original analysis</a>. The chart uses a later paired analysis by Codex that awaits independent verification. Genre texts can span blank lines,
     which affects the shuffle. The original word-level test on the raw transcription changed with the seed. Run ${esc(H.run)}, ${fmt(H.n_boot)} resamples per
     text, tablets ${list(H.tablet_subset)}.${rep ? ` A second run with seed ${rep.seed} gave the same result on
     ${rep.compared - rep.differ.length} of ${rep.compared} yes-or-no rules.` : ""}`;

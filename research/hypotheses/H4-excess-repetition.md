@@ -1,10 +1,10 @@
 # H4: the tablets' excess repetition is a genre or notation effect, not a language effect
 
-**Status** — Exploratory draft. The first committed protocol and outcomes appear together
+**Status** — Original analysis reviewed. The paired follow-up is exploratory. The first committed protocol and outcomes appear together
 in `2443e5b`. Git history cannot establish when the rules were chosen. The calendar's
 contribution remains uncertain. The raw word-level decision changes with the seed.
 
-**Observation (v0.1).** In all three transcriptions the tablets repeat signs (AA and ABAB)
+**Observation (v0.1).** In all three transcriptions the tablets repeat signs (AA and ABA)
 far more than chance, and more than any reference text, including the repetitive Rapa Nui chants.
 These four repetition features are what make the tablets atypical of every language cloud,
 and they carry most of the Polynesian vote.
@@ -130,8 +130,10 @@ overlap test is separate and cannot establish causation. This is a post hoc sens
 ## Original outcomes
 
 Runs: `results/20261220-160630-repetition` (seed 0), `results/20261220-160640-repetition` (seed 1, same
-author). Draft finding: [`research/drafts/2026-12-20-H4-repetition.md`](../drafts/2026-12-20-H4-repetition.md).
-Not yet verified by Codex.
+author). Revised finding: [`research/findings/2026-12-20-H4-repetition.md`](../findings/2026-12-20-H4-repetition.md).
+Verified by Codex with seed 2 ([review](../reviews/2026-12-20-H4-seed2.md), run
+`results/20261220-163559-repetition`): every decision below reproduces. Codex asked for the reading to be
+revised; the corrections are marked below and applied in the finding.
 
 | Rule | raw | clean | simple |
 |---|---|---|---|
@@ -152,14 +154,21 @@ Reading:
 * **(a) genre** is killed by the original criterion in raw and clean, and not in simple, where the tablets
   are already inside the reference range (K3 no). Genre-dependent repetition is therefore
   **transcription-dependent**, and nowhere sufficient (S1).
-* **(b) notation, calendar part** remains unresolved. Clean and simple can overlap the
-  reference before masking. The drop intervals include zero and also allow an effect.
+* **(b) notation, calendar part**: no detectable contribution. The drop from masking Ca6–Ca9 has an interval
+  that includes 0 in every transcription (the intervals are wide, so this is not a zero effect); the literal K2 "explains" results in clean and simple occur because the unmasked tablets
+  already overlap the Rapa Nui chants. Removing tablet C and leaving out single tablets show no detectable change.
   **Count/list part**: no long-run signature (K4).
 * **(b) notation, catalogue part** (prediction, not a decision rule): consistent. The excess shrinks with the
   catalogue's granularity, and a descriptive split (report section 7) shows that the plain repeat
-  probabilities are in the Polynesian syllable range. Most of the excess is within-line clustering of sign
-  types (rep1_excess after a within-line shuffle: 4.53 raw, 2.29 clean, 1.42 simple; references 0.87–1.22).
-  This still needs a direct test.
-* **(c) reduplication**: undecided. The ABAB order effect is Polynesian-sized but not group-specific.
+  probabilities are close to the Polynesian syllable range: inside it except simple AA (0.047 against Samoan
+  0.043, overlapping intervals; corrected after Codex's review). Within-line clustering of sign types is a
+  large part of the AA excess (rep1_excess after a within-line shuffle: 4.53 raw, 2.29 clean, 1.42 simple;
+  references 0.87–1.22). The earlier reading "most of the excess" is withdrawn: Codex's post hoc check finds
+  no clear majority for the lag-two measure. This still needs a direct test.
+* **(c) reduplication**: undecided. The lag-two order effect is Polynesian-sized but not group-specific.
 * **For the language question**: repetition does not separate Polynesian from the control (rule 4), so the
   v0.1 Polynesian vote that rested on these features is a null result.
+
+Note on wording (added after Codex's review): `rep2` counts the same sign two positions later, so ABA
+and AAA both qualify. "ABAB" in the observation above is loose wording for that measure; the rules are
+unchanged.
