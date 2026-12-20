@@ -4,7 +4,7 @@ Does the pattern of signs on the Rapa Nui tablets resemble Polynesian languages,
 
 **The language comparison is inconclusive.** This project tests patterns in transcriptions. It offers no translation. The included analyses are drafts awaiting independent review. Differences in genre, small samples and modern translated texts limit what these comparisons can tell us.
 
-[Browse the results](results/SUMMARY.md) · [Read the hypotheses](research/hypotheses/) · [Explore the tablet viewer](site/README.md) · [Check data sources](data/SOURCES.md)
+[Visit the website](https://rongorongolab.vercel.app/) · [Browse the results](results/SUMMARY.md) · [Read the hypotheses](research/hypotheses/) · [Run the viewer locally](site/README.md) · [Check data sources](data/SOURCES.md)
 
 ## What to read
 
