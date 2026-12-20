@@ -124,7 +124,10 @@ See [the cleaning rules](../../data/SOURCES.md). Historical reports retain their
 The original K2 drop subtracted independent draws. The follow-up uses identical windows
 and removes the calendar lines without replacing them. It applies the same mask after
 within-line shuffling, records exposure and retains zero differences for unexposed draws.
-An interval containing zero leaves a contribution unresolved. The length-matched reference
+Because most samples miss the lines, the all-draw interval can include zero by construction.
+After review of the first paired runs, version 2 also reports the drop among exposed draws,
+the corresponding shuffled drop and their within-draw difference. These percentile ranges
+describe resampled windows from one passage. They give no binary verdict on the calendar. The length-matched reference
 overlap test is separate and cannot establish causation. This is a post hoc sensitivity check.
 
 ## Original outcomes
@@ -170,5 +173,4 @@ Reading:
   v0.1 Polynesian vote that rested on these features is a null result.
 
 Note on wording (added after Codex's review): `rep2` counts the same sign two positions later, so ABA
-and AAA both qualify. "ABAB" in the observation above is loose wording for that measure; the rules are
-unchanged.
+and AAA both qualify. This corrects the original shorthand “ABAB”.

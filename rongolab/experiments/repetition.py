@@ -338,12 +338,20 @@ def decide(raw: dict[str, dict], summ: dict[str, dict], version: str) -> dict:
     for k in PRIMARY:
         top = max(syl_refs, key=lambda r: summ[r][k]["hi"])
         draws = raw[t_key]
-        drop = paired(tab[k], draws["matched"][k], "diff")
-        null_drop = paired(draws["shuffled"][k], draws["matched_null"][k], "diff")
-        k2[k] = {"drop": drop, "shuffled_drop": null_drop, "exposed": sum(draws["exposure"]),
-                 "most_repetitive_ref": top.split("/")[1],
-                 "calendar_contributes": drop["n"] > 0 and (drop["lo"] > 0 or drop["hi"] < 0),
-                 "calendar_explains": _overlaps(summ[m_key][k], summ[top][k])}
+        exposed = np.asarray(draws["exposure"], dtype=bool)
+        delta = np.subtract(tab[k], draws["matched"][k])
+        null = np.subtract(draws["shuffled"][k], draws["matched_null"][k])
+        # Unexposed draws are structural zeros. Keep them in the population
+        # summary, never as evidence against a change in the passage itself.
+        k2[k] = {
+            "drop": interval(delta), "shuffled_drop": interval(null),
+            "exposed": int(exposed.sum()),
+            "exposed_drop": interval(delta[exposed]),
+            "exposed_shuffled_drop": interval(null[exposed]),
+            "exposed_net_drop": interval((delta - null)[exposed]),
+            "most_repetitive_ref": top.split("/")[1],
+            "masked_reference_overlap": _overlaps(summ[m_key][k], summ[top][k]),
+        }
     d["K2"] = k2
 
     # K3: atypicality persists after masking
@@ -398,7 +406,7 @@ def run_repetition(seed: int = 0, n_tokens: int = 1500, n_chunks: int = 6, n_boo
         n_boot, n_boot_loo = 60, 30
     cfg = dict(seed=seed, n_tokens=n_tokens, n_chunks=n_chunks, n_boot=n_boot,
                n_boot_loo=n_boot_loo, quick=quick, calendar=list(CALENDAR),
-               k2_sampling="same_windows_without_refill_v1",
+               k2_sampling="same_windows_exposure_v2",
                tablets=DEFAULT_SUBSET, genre_refs=list(GENRE_REFS), udhr_refs=list(UDHR_REFS))
     run = new_run("repetition", cfg)
     jobs = make_jobs(seed, n_boot, n_boot_loo)
@@ -553,7 +561,9 @@ def report(out: dict) -> str:
     md += ["", "## 6. Decision rules and paired K2 sensitivity analysis", "",
            "K2 drops use the same windows before and after removing Ca6–Ca9 without refilling. "
            "Draws missing these lines count as zero change, so the median may be zero even if the "
-           "passage matters. The shuffled comparison masks the same lines after shuffling. "
+           "passage matters. For draws touching the passage, the net drop subtracts the same "
+           "draw's within-line shuffled drop. These are descriptive 95% ranges over resampled "
+           "windows. Repeated draws of one passage cannot establish a calendar effect. "
            "Reference overlap uses a separate length-matched sample and cannot establish causation. "
            "Blank lines do not split the genre texts as originally proposed. The raw K5 decision "
            "varied across the original seeds. Treat both tests as exploratory.", ""]
@@ -574,9 +584,11 @@ def report(out: dict) -> str:
             k2 = d["K2"][k]
             md.append(f"* **K2** {k}: paired drop {_f(k2['drop'])}, shuffled drop "
                       f"{_f(k2['shuffled_drop'])}, draws containing calendar lines "
-                      f"{k2['exposed']}/{cfg['n_boot']}. Interval excludes zero "
-                      f"({_yn(k2['calendar_contributes'])}). Masked overlap with "
-                      f"{k2['most_repetitive_ref']} ({_yn(k2['calendar_explains'])}).")
+                      f"{k2['exposed']}/{cfg['n_boot']}. Among those draws, drop "
+                      f"{_f(k2['exposed_drop'])}, shuffled drop {_f(k2['exposed_shuffled_drop'])}, "
+                      f"paired net drop {_f(k2['exposed_net_drop'])} "
+                      f"(n={k2['exposed_net_drop']['n']}). Masked overlap with "
+                      f"{k2['most_repetitive_ref']} ({_yn(k2['masked_reference_overlap'])}).")
         md.append(f"* **K3** (atypical after masking, above every reference): rep1 "
                   f"{_yn(d['K3']['rep1_excess']['persists'])} (masked lower {d['K3']['rep1_excess']['masked_lo']:.2f} vs "
                   f"max reference upper {d['K3']['rep1_excess']['max_ref_hi']:.2f}), rep2 "

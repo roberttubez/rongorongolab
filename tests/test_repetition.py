@@ -152,8 +152,8 @@ def test_decision_rules_kill_genre_when_genre_texts_stay_low():
     assert d["K1"]["genre_rejected_by_SA"] and d["K1"]["genre_rejected_by_control"]
     assert not d["S1"]["genre_sufficient"]
     assert d["K3"]["persists_any"]
-    assert d["K2"]["rep2_excess"]["calendar_contributes"]
-    assert not d["K2"]["rep2_excess"]["calendar_explains"]
+    assert d["K2"]["rep2_excess"]["exposed_drop"]["lo"] > 0
+    assert not d["K2"]["rep2_excess"]["masked_reference_overlap"]
 
 
 def test_decision_rules_accept_genre_when_a_control_chant_matches():
@@ -217,7 +217,7 @@ def test_k2_detects_planted_calendar_with_matched_windows(monkeypatch, planted):
     raw[job.key] = result
     decision = decide(raw, summarise(raw), "raw")["K2"]
     for k in rep.PRIMARY:
-        assert decision[k]["calendar_contributes"] is planted
+        assert decision[k]["exposed_drop"]["n"] == (100 if planted else 0)
         assert decision[k]["exposed"] == (100 if planted else 0)
         if planted:
             assert decision[k]["drop"]["lo"] > 0
@@ -225,3 +225,21 @@ def test_k2_detects_planted_calendar_with_matched_windows(monkeypatch, planted):
         else:
             assert result["matched"][k] == result["real"][k]
             assert result["matched_null"][k] == result["shuffled"][k]
+
+
+@pytest.mark.parametrize("shuffled_effect", [False, True])
+def test_sparse_exposure_separates_local_drop_from_shuffle(shuffled_effect):
+    raw = _fake_raw(2, 2, {}, n=100)
+    draws = raw["tablets/raw/unmasked"]
+    draws["exposure"] = [i % 4 == 0 for i in range(100)]
+    for k in ("rep1_excess", "rep2_excess"):
+        draws["real"][k] = [4 if hit else 2 for hit in draws["exposure"]]
+        draws["matched"][k] = [2] * 100
+        draws["shuffled"][k] = [3 if hit and shuffled_effect else 1 for hit in draws["exposure"]]
+        draws["matched_null"][k] = [1] * 100
+    for d in decide(raw, summarise(raw), "raw")["K2"].values():
+        assert d["drop"]["median"] == 0
+        assert d["exposed"] == d["exposed_net_drop"]["n"] == 25
+        assert d["exposed_drop"]["lo"] == 2
+        assert d["exposed_net_drop"]["median"] == (0 if shuffled_effect else 2)
+        assert "calendar_contributes" not in d
