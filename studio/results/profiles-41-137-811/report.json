@@ -63,13 +63,13 @@
     "rongopy/ga_lstm/tablets/tablets_simple.json": "b4c9029978ef431993d58bd420f1794aa6a31cd4a216ef64fb81df5ffc2518b1"
   },
   "code": {
-    "rongolab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "rongolab/__main__.py": "241d8ad0cb2a5127f0b0690d62a7b4ef4fbc12fef59e6104eec9d91caf0f337f",
-    "rongolab/check_counts.py": "62044f517671bfc9d939886d35e036dbbf484d3c6a01eb0ac1d269db77d43637",
-    "rongolab/corpus.py": "4de1c4ae219253ed969a6eb3304a3cf6d631db6f12c82b0139fd87c0484b6522",
-    "rongolab/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "rongolab/experiments/validation.py": "5a81749c181cb1ca8a51aed53dd292159da772369a8f47aaeac2c33fbdd40746",
-    "rongolab/metric_audit.py": "56b7c446a3724640466963754611423b2e3b96f755c248e9416b8353396b62ab",
+    "rongostudio/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rongostudio/__main__.py": "598eabe7ccf4c448124d2e295b1e49f350804936764607d466b01b456f025571",
+    "rongostudio/check_counts.py": "f4ae7d2be4ba979a74a9c98a5c11ae268c06eca517d710726a417494d245e392",
+    "rongostudio/corpus.py": "d020471656858a21d9f83084b744229e3ed338964c1f0fe925fc9da7ef228ba8",
+    "rongostudio/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rongostudio/experiments/validation.py": "711217092649cafb46bc8ad2449ba3d210cb811c581eec63ca152b9164deb54d",
+    "rongostudio/metric_audit.py": "042da72db7ea6febbd1d8e806e3eac7e87ae8563671073a103f8441b7090ecb6",
     "research/hypotheses/structure.md": "3f641d411d031913bbc4991d7e53be20323f2ea0b3d9bf213fe337665039ef8b"
   },
   "python": "3.13.18",

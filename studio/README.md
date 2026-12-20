@@ -21,7 +21,7 @@ bin/rongostudio run --seeds 97 389 1021
 bin/rongostudio run
 ```
 
-For the optional cross-checks run `.venv/bin/python -P -m rongostudio.check_counts .` and `.venv/bin/python -P -m rongostudio.metric_audit .` from the root. The launcher explicitly sets the studio path for environments that skip editable installs.
+For the optional cross-checks run `bin/rongostudio check_counts .` and `bin/rongostudio metric_audit .` from the root. The launcher explicitly sets the studio path for environments that skip editable installs.
 
 A run always benchmarks first. Use three distinct fresh seeds for independent review. Reusing seeds overwrites the corresponding output files. The optional checks above invoke the lab implementation in separate processes. The local image archive, embedded viewers and their optional `render` assets are excluded. Use the [static lab viewer](../site/README.md) to explore the shared results.
 

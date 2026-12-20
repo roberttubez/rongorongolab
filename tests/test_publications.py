@@ -1,4 +1,5 @@
 """Check the website catalog without contacting GitHub or Supabase."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -40,3 +41,25 @@ def test_publication_catalog():
             assert re.fullmatch(r"research/findings/[a-zA-Z0-9_-]+\.md", row["review"])
             assert row["review"] != "research/findings/README.md"
             check_pinned_file(row["revision"], row["review"])
+
+def test_packaged_studio_sources_match_reports():
+    studio = ROOT / "studio"
+    paths = list((studio / "rongostudio").rglob("*.py")) + [studio / "research/hypotheses/structure.md"]
+    expected = {str(p.relative_to(studio)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    for run in ("profiles-41-137-811", "profiles-97-389-1021"):
+        data = json.loads((studio / "results" / run / "report.json").read_text())
+        assert data["code"] == expected
+
+
+def test_paired_repetition_snapshots():
+    for run in ('20261220-221134-repetition', '20261220-221142-repetition'):
+        directory = ROOT / "results" / run
+        metadata = json.loads((directory / "provenance.json").read_text())
+        assert metadata["git_dirty"] is False
+        check_pinned_file(metadata["git_commit"], "rongolab/experiments/repetition.py")
+        data = json.loads((directory / "repetition.json").read_text())
+        assert data["config"]["k2_sampling"] == "same_windows_without_refill_v1"
+        for version in ("raw", "clean", "simple"):
+            for metric in data["decisions"][version]["K2"].values():
+                assert metric["drop"]["n"] == metric["shuffled_drop"]["n"] == data["config"]["n_boot"]
+                assert 0 < metric["exposed"] < data["config"]["n_boot"]

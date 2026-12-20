@@ -27,7 +27,7 @@ begin
       raise exception 'Unexpected inherited HTTP permission on %', routine;
     end if;
   end loop;
-end
+end;
 $migration$;
 
 revoke all on public.research_publications from public, anon, authenticated;
