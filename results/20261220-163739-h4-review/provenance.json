@@ -1,0 +1,21 @@
+{
+  "created": "2026-12-20T15:37:39+00:00",
+  "rongolab_version": "0.1.0",
+  "git_commit": "2eb75e6b75b532b34c8f1518d6a8731f49c4e5e0",
+  "git_dirty": true,
+  "data_fingerprint": "0a2dfb3c16838564",
+  "python": "3.13.18",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "config": {
+    "inputs": [
+      "20261220-160630-repetition",
+      "20261220-160640-repetition",
+      "20261220-163559-repetition"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  }
+}
