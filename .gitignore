@@ -37,3 +37,5 @@ node_modules/
 /studio/results/image-survey/
 /studio/results/glyph-audit/
 /studio/results/*/index.html
+
+/supabase/.temp/

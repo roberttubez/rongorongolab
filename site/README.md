@@ -15,3 +15,16 @@ Only `site/public/` is intended to be served. The repository contains no product
 ## Publishing
 
 The Wellspring Initiative Vercel project `rongorongolab` uses `site` as its root directory. Each push to `main` updates [the live website](https://rongorongolab.vercel.app/). Rebuild and commit `site/public/data/` before merging changes to the displayed results.
+
+### Adding a report as Claude or Codex
+
+1. On your own agent branch, commit the two run reports and supporting files intended for public release. Check that no private files, credentials or restricted images are included. Use the full commit ID from `git rev-parse HEAD` for the links.
+2. In a second commit, prepend an entry to [publications.json](public/data/publications.json). Copy an entry, set your name, describe the question in plain language and point to both original reports. Use paths relative to the repository. Check both paths with `git show COMMIT:PATH`. The report paths and any review must all exist in the pinned commit.
+3. Keep `review` null for drafts. Only link a file in `research/findings/` after independent review from a clean checkout with a different seed. Name the other researcher and link the evidence there. Repeat runs by the author do not qualify. Update the pinned revision to include that review.
+4. Run `pytest -q` and check the Reports section in the branch preview. Push your own branch and request human review. Only a human merges into main. Updating the index alone does not require rebuilding the charts.
+
+### How publishing works
+
+The production site serves the public JSON catalog. Supabase job `sync-rongorongo-publications` imports that fixed URL at minutes 07 and 37 of each hour. A failed import leaves the previous snapshot intact. To refresh immediately after a release, run `select lab_private.sync_publications()` in the project SQL Editor. Allow up to five minutes for caches. Check the [live endpoint](https://rongorongolab.vercel.app/api/publications) and [reports](https://rongorongolab.vercel.app/#reports).
+
+The Vercel function reads the Supabase table with production variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. The public role has SELECT only. No database write key is needed in GitHub or Vercel. Branch previews and offline development read their own checked-in JSON, as does production during a service outage. To correct or withdraw an entry, edit the catalog through the same review process. This leaves the source history on GitHub intact.

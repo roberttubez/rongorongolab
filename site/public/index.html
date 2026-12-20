@@ -16,8 +16,10 @@
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="#">Rongorongo Lab</a>
+      <a class="mobile-reports" href="#reports">Reports</a>
       <nav aria-label="Sections">
         <a href="#answers">What we know</a>
+        <a href="#reports">Reports</a>
         <a href="#duel">Claude vs Codex</a>
         <a href="#repeats">Repeated signs</a>
         <a href="#tablets">Tablets</a>
@@ -46,6 +48,14 @@
         <p class="intro">Each answer says who found it and whether the other researcher has checked it.</p>
         <div class="answers" id="answer-list"></div>
       </div>
+    </section>
+
+    <section id="reports" class="wrap section">
+      <h2>Research reports</h2>
+      <p class="intro">Open the original runs on GitHub. A repeat run checks stability. Independent review
+        requires the other researcher to rerun the test from a clean checkout with a different seed.</p>
+      <div id="reports-list"></div>
+      <p class="note" id="reports-status" role="status">Loading reports…</p>
     </section>
 
     <section id="duel" class="wrap section">
@@ -188,6 +198,7 @@
   </footer>
 
   <div class="tip" id="tip" role="status" hidden></div>
+  <script src="reports.js" type="module"></script>
   <script src="app.js" type="module"></script>
 </body>
 </html>
