@@ -25,7 +25,7 @@ class FakeWorker(Worker):
         if self.script:
             return self.script.pop(0)
         report = {"status": "done", "summary": f"{self.name} did {task['kind']}"}
-        if task["kind"] == "implement":
+        if task["kind"] in ("implement", "attack"):
             report["experiment"] = {"command": "benchmark", "args": ["--quick"]}
         if task["kind"] == "verify":
             report["verdict"] = "confirm"
@@ -53,7 +53,8 @@ def drain(sched, n=20):
 
 def test_full_research_cycle_runs_in_order(setup):
     cfg, sched, conn, workers = setup
-    cid = pipeline.start_cycle(conn, "Does reduplication separate Polynesian from Quechua?")
+    cid = pipeline.start_cycle(conn, "Does reduplication separate Polynesian from Quechua?",
+                               mode="collab")
     drain(sched)
     rows = conn.execute("SELECT kind, assigned_to, status FROM tasks WHERE cycle_id=? ORDER BY step",
                         (cid,)).fetchall()
@@ -164,3 +165,46 @@ def test_rate_limit_parsing():
     assert rate_limit_wait("Usage limit reached. Try again in 2 hours", 60) == 7200
     assert rate_limit_wait("429 Too Many Requests", 60) == 60
     assert rate_limit_wait("all good", 60) is None
+
+
+def test_duel_alternates_sides_and_scores(setup):
+    cfg, sched, conn, workers = setup
+    c1 = pipeline.start_cycle(conn, "Test A vote is Polynesian")
+    drain(sched)
+    c2 = pipeline.start_cycle(conn, "Letters separate languages best")
+    drain(sched)
+    for cid, claimant in ((c1, "claude"), (c2, "codex")):
+        rows = conn.execute("SELECT kind, assigned_to, status FROM tasks WHERE cycle_id=? ORDER BY step",
+                            (cid,)).fetchall()
+        assert [(r["kind"], r["assigned_to"]) for r in rows] == pipeline.duel_steps(claimant)
+        assert all(r["status"] == "done" for r in rows)
+    # the attack's experiment ran in the attacker's worktree
+    run1 = conn.execute("SELECT payload FROM tasks WHERE cycle_id=? AND kind='run'", (c1,)).fetchone()
+    assert json.loads(run1["payload"])["workdir"] == "codex"
+    # fake verifier says "confirm" -> both claims survived -> one point each
+    assert pipeline.scoreboard(conn) == {"points": {"claude": 1, "codex": 1},
+                                         "duels": {"survived": 2, "broken": 0, "disputed": 0}}
+    attack_prompt = next(p for p in workers["codex"].prompts if "ATTACKER" in p)
+    assert "claim by claude" in attack_prompt
+
+
+def test_duel_outcome_needs_agreement():
+    assert pipeline.duel_outcome(conceded=False, verdict="survived") == "survived"
+    assert pipeline.duel_outcome(conceded=True, verdict="broken") == "broken"
+    assert pipeline.duel_outcome(conceded=False, verdict="broken") == "disputed"
+    assert pipeline.duel_outcome(conceded=False, verdict="maybe") == "disputed"
+
+
+def test_old_database_gets_duel_columns(tmp_path):
+    import sqlite3
+
+    path = tmp_path / "old.sqlite"
+    old = sqlite3.connect(path)
+    old.execute("CREATE TABLE cycles (id INTEGER PRIMARY KEY, topic TEXT NOT NULL, "
+                "status TEXT NOT NULL DEFAULT 'active', created_at REAL NOT NULL, finished_at REAL)")
+    old.execute("INSERT INTO cycles(topic, created_at) VALUES ('x', 0)")
+    old.commit()
+    old.close()
+    conn = db.connect(path)
+    row = conn.execute("SELECT mode, claimant FROM cycles").fetchone()
+    assert row["mode"] == "collab" and row["claimant"] is None

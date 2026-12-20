@@ -29,6 +29,8 @@ allowed_tools = [
 ]
 
 [workers.codex]
+# On a Mac with the ChatGPT app the CLI is not on PATH; point this at
+# /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
 command = "codex"
 worktree = "../rongorongo-codex"
 branch = "agent/codex"
@@ -40,7 +42,7 @@ model = ""
 python = ".venv/bin/python"
 timeout_seconds = 7200
 # Only these rongolab subcommands may be run by the orchestrator.
-allowed_commands = ["benchmark", "structural", "decipher", "report", "verify-data", "prepare"]
+allowed_commands = ["benchmark", "structural", "decipher", "recurrence", "report", "verify-data", "prepare"]
 
 [retry]
 max_attempts = 3

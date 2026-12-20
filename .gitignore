@@ -17,3 +17,6 @@ orchestrator/state/
 # agent worktrees live next to the repo, never inside it
 /worktrees/
 .DS_Store
+
+# Vercel project link (per machine)
+.vercel/

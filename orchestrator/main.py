@@ -2,7 +2,9 @@
 
     rongo-orchestrator init                       create the database
     rongo-orchestrator worktrees                  create agent worktrees (needs one commit)
-    rongo-orchestrator cycle "topic"              start a research cycle (8 steps)
+    rongo-orchestrator cycle "topic"              start a duel: one agent claims, the other attacks
+    rongo-orchestrator cycle "topic" --mode collab   the cooperative 8-step cycle instead
+    rongo-orchestrator scoreboard                 duel points: Claude vs Codex
     rongo-orchestrator add "title" --to codex --kind implement [--body ...] [--approval]
     rongo-orchestrator experiment benchmark --args --seed=1
     rongo-orchestrator list [--all]               show tasks
@@ -66,8 +68,18 @@ def cmd_worktrees(cfg, _a):
 
 def cmd_cycle(cfg, a):
     conn = _conn(cfg)
-    cid = pipeline.start_cycle(conn, a.topic, priority=a.priority)
-    print(f"cycle {cid} started")
+    cid = pipeline.start_cycle(conn, a.topic, priority=a.priority, mode=a.mode,
+                               claimant=a.claimant)
+    info = pipeline.cycle_info(conn, cid)
+    if info.get("mode") == "duel":
+        print(f"duel {cid} started: {info['claimant']} claims, "
+              f"{pipeline.other(info['claimant'])} attacks")
+    else:
+        print(f"cycle {cid} started")
+
+
+def cmd_scoreboard(cfg, _a):
+    print(json.dumps(pipeline.scoreboard(_conn(cfg)), indent=2))
 
 
 def cmd_add(cfg, a):
@@ -170,6 +182,9 @@ def main(argv=None):
     c = sub.add_parser("cycle")
     c.add_argument("topic")
     c.add_argument("--priority", type=int, default=50)
+    c.add_argument("--mode", choices=list(pipeline.MODES), default="duel")
+    c.add_argument("--claimant", choices=["claude", "codex"],
+                   help="duel only; default alternates by cycle number")
     ad = sub.add_parser("add")
     ad.add_argument("title")
     ad.add_argument("--to", choices=["claude", "codex", "human"], required=True)
@@ -190,7 +205,7 @@ def main(argv=None):
     for name in ("pause", "resume"):
         s = sub.add_parser(name)
         s.add_argument("worker", nargs="?", choices=["claude", "codex", "experiment"])
-    for name in ("budget", "findings", "run-once", "serve"):
+    for name in ("budget", "findings", "scoreboard", "run-once", "serve"):
         sub.add_parser(name)
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")

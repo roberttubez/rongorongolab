@@ -37,6 +37,29 @@ We do **not** try to produce a translation. A fluent-looking "translation" is no
 10. **Known confounds** (see `data/SOURCES.md`): genre (Rapa Nui = chants, others = UDHR),
     modern translated text, small corpora. Name the relevant ones in every finding.
 
+## Claude vs Codex: the duel
+
+Claude and Codex work **against each other**. Each research cycle is a duel by default
+(`rongo-orchestrator cycle "topic"`). One agent makes a claim and the other tries to break it.
+The sides swap every cycle: Claude claims in odd cycles, Codex in even ones.
+
+1. **claim** (claimant): one claim the existing `results/` support, with exact numbers,
+   intervals, the run directory, the method's benchmark accuracy and a kill criterion.
+2. **attack** (attacker): break it with your own code in your own worktree: an independent
+   re-implementation, a bug, leakage, a confound, a control language that does as well, a seed
+   or transcription where it fails. You must name an experiment; an attack without one does not count.
+3. **run** (Python): the attacker's experiment, in the attacker's worktree.
+4. **defend** (claimant): concede if the kill criterion was met, otherwise rebut with numbers
+   from `results/`. The kill criterion cannot be moved after the claim.
+5. **verify** (attacker): verdict `survived` or `broken`.
+6. **record**: `survived` scores a point for the claimant. `broken` with a concession scores
+   for the attacker. `broken` without a concession is **disputed** and a human decides.
+   `rongo-orchestrator scoreboard` shows the points.
+
+Rules of engagement: attack the claim, not the agent. Never edit the opponent's branch. Never
+report a number you did not get from a run. Conceding a broken claim is the honest move, and the
+lab rewards it: it keeps the duel from going to a human.
+
 ## Where things go
 
 | Path | Content |
@@ -71,7 +94,9 @@ Step-specific fields:
 
 * `implement` must add `"experiment": {"command": "benchmark|structural|decipher|...", "args": ["--seed", "1"]}`
   naming exactly what the experiment runner should execute (whitelisted `rongolab` subcommands only).
-* `verify` must add `"verdict": "confirm|revise|reject"`.
+* `verify` must add `"verdict": "confirm|revise|reject"` (in a duel: `"survived|broken"`).
+* `attack` (duel) must add `"experiment"` exactly like `implement`.
+* `defend` (duel) must add `"concede": true|false`.
 
 Suggested `follow_up_tasks` are queued **for human approval**; they never run on their own.
 Agents never merge into `main`: a human reviews the agent branches and merges.

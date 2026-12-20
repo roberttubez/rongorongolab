@@ -1,0 +1,4118 @@
+{
+  "config": {
+    "seed": 0,
+    "n_null": 200,
+    "list_all_up_to": 6,
+    "corpora": {
+      "all_tablets": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H",
+        "K",
+        "N",
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "one_per_parallel_group": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "N",
+        "P",
+        "R",
+        "S"
+      ]
+    }
+  },
+  "versions": {
+    "raw": {
+      "all_tablets": {
+        "version": "raw",
+        "corpus": "all_tablets",
+        "tokens": 8101,
+        "horizontal": {
+          "counts": {
+            "2": {
+              "distinct": 695,
+              "occurrences": 1826
+            },
+            "3": {
+              "distinct": 272,
+              "occurrences": 607
+            },
+            "4": {
+              "distinct": 126,
+              "occurrences": 269
+            },
+            "5": {
+              "distinct": 65,
+              "occurrences": 134
+            },
+            "6": {
+              "distinct": 31,
+              "occurrences": 62
+            },
+            "7": {
+              "distinct": 18,
+              "occurrences": 36
+            },
+            "8": {
+              "distinct": 12,
+              "occurrences": 24
+            },
+            "9": {
+              "distinct": 7,
+              "occurrences": 14
+            },
+            "10": {
+              "distinct": 5,
+              "occurrences": 10
+            },
+            "11": {
+              "distinct": 4,
+              "occurrences": 8
+            },
+            "12": {
+              "distinct": 3,
+              "occurrences": 6
+            },
+            "13": {
+              "distinct": 2,
+              "occurrences": 4
+            },
+            "14": {
+              "distinct": 1,
+              "occurrences": 2
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 695,
+              "null_mean": 300.895,
+              "null_ci95": [
+                276.975,
+                326.05
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 3,
+              "observed": 272,
+              "null_mean": 17.32,
+              "null_ci95": [
+                9.0,
+                24.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 4,
+              "observed": 126,
+              "null_mean": 1.43,
+              "null_ci95": [
+                0.0,
+                4.025000000000006
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 5,
+              "observed": 65,
+              "null_mean": 0.15,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 6,
+              "observed": 31,
+              "null_mean": 0.015,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 7,
+              "observed": 18,
+              "null_mean": 0.005,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 8,
+              "observed": 12,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 9,
+              "observed": 7,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 10,
+              "observed": 5,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 11,
+              "observed": 4,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 12,
+              "observed": 3,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 13,
+              "observed": 2,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 14,
+              "observed": 1,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            }
+          ],
+          "longest": 14
+        },
+        "vertical": {
+          "counts": {
+            "2": {
+              "distinct": 232,
+              "occurrences": 568
+            },
+            "3": {
+              "distinct": 4,
+              "occurrences": 8
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 232,
+              "null_mean": 239.885,
+              "null_ci95": [
+                220.95,
+                263.0
+              ],
+              "p": 0.7562189054726368
+            },
+            {
+              "n": 3,
+              "observed": 4,
+              "null_mean": 5.645,
+              "null_ci95": [
+                2.0,
+                10.025000000000006
+              ],
+              "p": 0.8507462686567164
+            },
+            {
+              "n": 4,
+              "observed": 0,
+              "null_mean": 0.17,
+              "null_ci95": [
+                0.0,
+                1.0250000000000057
+              ],
+              "p": 1.0
+            },
+            {
+              "n": 5,
+              "observed": 0,
+              "null_mean": 0.025,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0
+            }
+          ],
+          "longest": 3
+        },
+        "vertical_found_horizontally": {
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 374,
+              "null_mean": 368.025,
+              "null_ci95": [
+                337.975,
+                399.05
+              ],
+              "p": 0.3482587064676617
+            },
+            {
+              "n": 3,
+              "observed": 8,
+              "null_mean": 8.695,
+              "null_ci95": [
+                3.0,
+                15.0
+              ],
+              "p": 0.6915422885572139
+            },
+            {
+              "n": 4,
+              "observed": 0,
+              "null_mean": 0.23,
+              "null_ci95": [
+                0.0,
+                1.0250000000000057
+              ],
+              "p": 1.0
+            },
+            {
+              "n": 5,
+              "observed": 0,
+              "null_mean": 0.02,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0
+            },
+            {
+              "n": 6,
+              "observed": 0,
+              "null_mean": 0.005,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0
+            }
+          ]
+        },
+        "top_cross_tablet": [
+          {
+            "n": 4,
+            "glyphs": [
+              "004",
+              "002",
+              "004",
+              "002"
+            ],
+            "count": 4,
+            "at": [
+              "Ab5:36",
+              "Ab5:38",
+              "Cb11:2",
+              "Cb8:12"
+            ],
+            "tablets": [
+              "A",
+              "C"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 4,
+            "glyphs": [
+              "260.001",
+              "004.711",
+              "260.001",
+              "004.711"
+            ],
+            "count": 3,
+            "at": [
+              "Bv8:12",
+              "Gr1:6",
+              "Kr1:4"
+            ],
+            "tablets": [
+              "B",
+              "G",
+              "K"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 4,
+            "glyphs": [
+              "280",
+              "002",
+              "280",
+              "030a"
+            ],
+            "count": 2,
+            "at": [
+              "Gr5:11",
+              "Sa5:23"
+            ],
+            "tablets": [
+              "G",
+              "S"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "040",
+              "040",
+              "040"
+            ],
+            "count": 9,
+            "at": [
+              "Ca7:0",
+              "Ca7:1",
+              "Ca7:2",
+              "Ca7:3",
+              "Ca8:13",
+              "Ca8:14",
+              "Ca8:15",
+              "Cb13:15",
+              "Ra2:0"
+            ],
+            "tablets": [
+              "C",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "440",
+              "440",
+              "440"
+            ],
+            "count": 3,
+            "at": [
+              "Aa1:3",
+              "Aa1:4",
+              "Qr5:17"
+            ],
+            "tablets": [
+              "A",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "001",
+              "002",
+              "034"
+            ],
+            "count": 3,
+            "at": [
+              "Ev1:4",
+              "Na5:7",
+              "Na5:17"
+            ],
+            "tablets": [
+              "E",
+              "N"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "700",
+              "600",
+              "059f"
+            ],
+            "count": 3,
+            "at": [
+              "Ev6:11",
+              "Hv12:36",
+              "Ra5:14"
+            ],
+            "tablets": [
+              "E",
+              "H",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "280",
+              "002",
+              "280"
+            ],
+            "count": 3,
+            "at": [
+              "Br8:0",
+              "Gr5:11",
+              "Sa5:23"
+            ],
+            "tablets": [
+              "B",
+              "G",
+              "S"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "045.061.009",
+              "260.001",
+              "004.711"
+            ],
+            "count": 3,
+            "at": [
+              "Bv9:26",
+              "Gr1:5",
+              "Kr1:3"
+            ],
+            "tablets": [
+              "B",
+              "G",
+              "K"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "001",
+              "095f",
+              "095f"
+            ],
+            "count": 2,
+            "at": [
+              "Bv6:10",
+              "Rb6:9"
+            ],
+            "tablets": [
+              "B",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "001",
+              "007",
+              "600"
+            ],
+            "count": 2,
+            "at": [
+              "Ca1:10",
+              "Ra6:6"
+            ],
+            "tablets": [
+              "C",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "007",
+              "600",
+              "007"
+            ],
+            "count": 2,
+            "at": [
+              "Db6:6",
+              "Hv11:11"
+            ],
+            "tablets": [
+              "D",
+              "H"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "060a",
+              "093",
+              "070"
+            ],
+            "count": 2,
+            "at": [
+              "Aa1:51",
+              "Hr6:28"
+            ],
+            "tablets": [
+              "A",
+              "H"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "002",
+              "034",
+              "002"
+            ],
+            "count": 2,
+            "at": [
+              "Ca1:20",
+              "Na5:8"
+            ],
+            "tablets": [
+              "C",
+              "N"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "002",
+              "001",
+              "002"
+            ],
+            "count": 2,
+            "at": [
+              "Da5:16",
+              "Ev1:3"
+            ],
+            "tablets": [
+              "D",
+              "E"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "670",
+              "040",
+              "040"
+            ],
+            "count": 2,
+            "at": [
+              "Cb13:14",
+              "Er2:35"
+            ],
+            "tablets": [
+              "C",
+              "E"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "700",
+              "700",
+              "700"
+            ],
+            "count": 2,
+            "at": [
+              "Ca5:25",
+              "Gv5:14"
+            ],
+            "tablets": [
+              "C",
+              "G"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "022f",
+              "022",
+              "700"
+            ],
+            "count": 2,
+            "at": [
+              "Cb12:18",
+              "Sb4:43"
+            ],
+            "tablets": [
+              "C",
+              "S"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "041",
+              "040",
+              "040"
+            ],
+            "count": 2,
+            "at": [
+              "Ca6:28",
+              "Hv10:25"
+            ],
+            "tablets": [
+              "C",
+              "H"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "056",
+              "007",
+              "067.010f"
+            ],
+            "count": 2,
+            "at": [
+              "Ev6:3",
+              "Kr3:13"
+            ],
+            "tablets": [
+              "E",
+              "K"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "045.009.037",
+              "010.001f",
+              "522f"
+            ],
+            "count": 2,
+            "at": [
+              "Bv8:8",
+              "Sa6:2"
+            ],
+            "tablets": [
+              "B",
+              "S"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "088",
+              "001",
+              "047"
+            ],
+            "count": 2,
+            "at": [
+              "Ev4:1",
+              "Gr5:16"
+            ],
+            "tablets": [
+              "E",
+              "G"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "001.072",
+              "077",
+              "027.711"
+            ],
+            "count": 2,
+            "at": [
+              "Cb3:3",
+              "Na2:2"
+            ],
+            "tablets": [
+              "C",
+              "N"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "001.009",
+              "755",
+              "050"
+            ],
+            "count": 2,
+            "at": [
+              "Ra5:26",
+              "Sa7:36"
+            ],
+            "tablets": [
+              "R",
+              "S"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 3,
+            "glyphs": [
+              "561",
+              "700",
+              "280"
+            ],
+            "count": 2,
+            "at": [
+              "Er9:31",
+              "Ra6:2"
+            ],
+            "tablets": [
+              "E",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          }
+        ]
+      },
+      "one_per_parallel_group": {
+        "version": "raw",
+        "corpus": "one_per_parallel_group",
+        "tokens": 6275,
+        "horizontal": {
+          "counts": {
+            "2": {
+              "distinct": 415,
+              "occurrences": 1148
+            },
+            "3": {
+              "distinct": 144,
+              "occurrences": 338
+            },
+            "4": {
+              "distinct": 63,
+              "occurrences": 142
+            },
+            "5": {
+              "distinct": 30,
+              "occurrences": 64
+            },
+            "6": {
+              "distinct": 14,
+              "occurrences": 28
+            },
+            "7": {
+              "distinct": 8,
+              "occurrences": 16
+            },
+            "8": {
+              "distinct": 4,
+              "occurrences": 8
+            },
+            "9": {
+              "distinct": 1,
+              "occurrences": 2
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 415,
+              "null_mean": 234.405,
+              "null_ci95": [
+                213.95,
+                257.025
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 3,
+              "observed": 144,
+              "null_mean": 14.475,
+              "null_ci95": [
+                9.0,
+                21.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 4,
+              "observed": 63,
+              "null_mean": 1.445,
+              "null_ci95": [
+                0.0,
+                4.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 5,
+              "observed": 30,
+              "null_mean": 0.165,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 6,
+              "observed": 14,
+              "null_mean": 0.02,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 7,
+              "observed": 8,
+              "null_mean": 0.015,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 8,
+              "observed": 4,
+              "null_mean": 0.005,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 9,
+              "observed": 1,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            }
+          ],
+          "longest": 9
+        },
+        "vertical": {
+          "counts": {
+            "2": {
+              "distinct": 183,
+              "occurrences": 448
+            },
+            "3": {
+              "distinct": 4,
+              "occurrences": 8
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 183,
+              "null_mean": 186.05,
+              "null_ci95": [
+                163.975,
+                206.025
+              ],
+              "p": 0.6467661691542289
+            },
+            {
+              "n": 3,
+              "observed": 4,
+              "null_mean": 4.525,
+              "null_ci95": [
+                1.0,
+                9.0
+              ],
+              "p": 0.6666666666666666
+            },
+            {
+              "n": 4,
+              "observed": 0,
+              "null_mean": 0.19,
+              "null_ci95": [
+                0.0,
+                2.0
+              ],
+              "p": 1.0
+            },
+            {
+              "n": 5,
+              "observed": 0,
+              "null_mean": 0.01,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0
+            }
+          ],
+          "longest": 3
+        },
+        "vertical_found_horizontally": {
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 290,
+              "null_mean": 292.165,
+              "null_ci95": [
+                268.0,
+                316.05
+              ],
+              "p": 0.5771144278606966
+            },
+            {
+              "n": 3,
+              "observed": 8,
+              "null_mean": 7.71,
+              "null_ci95": [
+                3.0,
+                13.0
+              ],
+              "p": 0.5522388059701493
+            },
+            {
+              "n": 4,
+              "observed": 0,
+              "null_mean": 0.17,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 1.0
+            },
+            {
+              "n": 5,
+              "observed": 0,
+              "null_mean": 0.01,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "clean": {
+      "all_tablets": {
+        "version": "clean",
+        "corpus": "all_tablets",
+        "tokens": 11666,
+        "horizontal": {
+          "counts": {
+            "2": {
+              "distinct": 1941,
+              "occurrences": 7395
+            },
+            "3": {
+              "distinct": 1260,
+              "occurrences": 3323
+            },
+            "4": {
+              "distinct": 826,
+              "occurrences": 1951
+            },
+            "5": {
+              "distinct": 581,
+              "occurrences": 1310
+            },
+            "6": {
+              "distinct": 433,
+              "occurrences": 947
+            },
+            "7": {
+              "distinct": 326,
+              "occurrences": 699
+            },
+            "8": {
+              "distinct": 250,
+              "occurrences": 523
+            },
+            "9": {
+              "distinct": 196,
+              "occurrences": 403
+            },
+            "10": {
+              "distinct": 156,
+              "occurrences": 317
+            },
+            "11": {
+              "distinct": 123,
+              "occurrences": 249
+            },
+            "12": {
+              "distinct": 101,
+              "occurrences": 203
+            },
+            "13": {
+              "distinct": 84,
+              "occurrences": 168
+            },
+            "14": {
+              "distinct": 69,
+              "occurrences": 138
+            },
+            "15": {
+              "distinct": 59,
+              "occurrences": 118
+            },
+            "16": {
+              "distinct": 50,
+              "occurrences": 100
+            },
+            "17": {
+              "distinct": 44,
+              "occurrences": 88
+            },
+            "18": {
+              "distinct": 38,
+              "occurrences": 76
+            },
+            "19": {
+              "distinct": 32,
+              "occurrences": 64
+            },
+            "20": {
+              "distinct": 27,
+              "occurrences": 54
+            },
+            "21": {
+              "distinct": 22,
+              "occurrences": 44
+            },
+            "22": {
+              "distinct": 18,
+              "occurrences": 36
+            },
+            "23": {
+              "distinct": 14,
+              "occurrences": 28
+            },
+            "24": {
+              "distinct": 11,
+              "occurrences": 22
+            },
+            "25": {
+              "distinct": 8,
+              "occurrences": 16
+            },
+            "26": {
+              "distinct": 6,
+              "occurrences": 12
+            },
+            "27": {
+              "distinct": 5,
+              "occurrences": 10
+            },
+            "28": {
+              "distinct": 4,
+              "occurrences": 8
+            },
+            "29": {
+              "distinct": 3,
+              "occurrences": 6
+            },
+            "30": {
+              "distinct": 2,
+              "occurrences": 4
+            },
+            "31": {
+              "distinct": 1,
+              "occurrences": 2
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1941,
+              "null_mean": 1727.965,
+              "null_ci95": [
+                1685.9,
+                1780.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 3,
+              "observed": 1260,
+              "null_mean": 218.36,
+              "null_ci95": [
+                191.0,
+                242.025
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 4,
+              "observed": 826,
+              "null_mean": 17.94,
+              "null_ci95": [
+                10.0,
+                26.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 5,
+              "observed": 581,
+              "null_mean": 2.0,
+              "null_ci95": [
+                0.0,
+                5.025000000000006
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 6,
+              "observed": 433,
+              "null_mean": 0.2,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 7,
+              "observed": 326,
+              "null_mean": 0.01,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 8,
+              "observed": 250,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 9,
+              "observed": 196,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 10,
+              "observed": 156,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 11,
+              "observed": 123,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 12,
+              "observed": 101,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 13,
+              "observed": 84,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 14,
+              "observed": 69,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 15,
+              "observed": 59,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 16,
+              "observed": 50,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 17,
+              "observed": 44,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 18,
+              "observed": 38,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 19,
+              "observed": 32,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 20,
+              "observed": 27,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 21,
+              "observed": 22,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 22,
+              "observed": 18,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 23,
+              "observed": 14,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 24,
+              "observed": 11,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 25,
+              "observed": 8,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 26,
+              "observed": 6,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 27,
+              "observed": 5,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 28,
+              "observed": 4,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 29,
+              "observed": 3,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 30,
+              "observed": 2,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 31,
+              "observed": 1,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            }
+          ],
+          "longest": 31
+        },
+        "vertical": {
+          "counts": {
+            "2": {
+              "distinct": 1598,
+              "occurrences": 5181
+            },
+            "3": {
+              "distinct": 139,
+              "occurrences": 305
+            },
+            "4": {
+              "distinct": 3,
+              "occurrences": 6
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1598,
+              "null_mean": 1560.995,
+              "null_ci95": [
+                1518.975,
+                1604.05
+              ],
+              "p": 0.06965174129353234
+            },
+            {
+              "n": 3,
+              "observed": 139,
+              "null_mean": 129.33,
+              "null_ci95": [
+                108.975,
+                148.025
+              ],
+              "p": 0.23383084577114427
+            },
+            {
+              "n": 4,
+              "observed": 3,
+              "null_mean": 3.29,
+              "null_ci95": [
+                0.0,
+                7.025000000000006
+              ],
+              "p": 0.6019900497512438
+            },
+            {
+              "n": 5,
+              "observed": 0,
+              "null_mean": 0.085,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 1.0
+            }
+          ],
+          "longest": 4
+        },
+        "vertical_found_horizontally": {
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1804,
+              "null_mean": 1854.635,
+              "null_ci95": [
+                1808.925,
+                1899.025
+              ],
+              "p": 0.9850746268656716
+            },
+            {
+              "n": 3,
+              "observed": 221,
+              "null_mean": 205.235,
+              "null_ci95": [
+                181.975,
+                228.0
+              ],
+              "p": 0.09950248756218906
+            },
+            {
+              "n": 4,
+              "observed": 7,
+              "null_mean": 7.94,
+              "null_ci95": [
+                2.0,
+                14.0
+              ],
+              "p": 0.6368159203980099
+            },
+            {
+              "n": 5,
+              "observed": 0,
+              "null_mean": 0.21,
+              "null_ci95": [
+                0.0,
+                1.0250000000000057
+              ],
+              "p": 1.0
+            }
+          ]
+        },
+        "top_cross_tablet": [
+          {
+            "n": 9,
+            "glyphs": [
+              "009",
+              "260",
+              "001",
+              "004",
+              "711",
+              "260",
+              "001",
+              "004",
+              "711"
+            ],
+            "count": 3,
+            "at": [
+              "Bv8:20",
+              "Gr1:7",
+              "Kr1:5"
+            ],
+            "tablets": [
+              "B",
+              "G",
+              "K"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "522",
+              "045",
+              "061",
+              "009",
+              "260",
+              "001",
+              "004",
+              "711"
+            ],
+            "count": 3,
+            "at": [
+              "Bv9:30",
+              "Gr1:4",
+              "Kr1:2"
+            ],
+            "tablets": [
+              "B",
+              "G",
+              "K"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "027",
+              "077",
+              "034",
+              "004",
+              "522",
+              "700",
+              "600",
+              "059"
+            ],
+            "count": 2,
+            "at": [
+              "Hv12:42",
+              "Ra5:9"
+            ],
+            "tablets": [
+              "H",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "003",
+              "093",
+              "003",
+              "254",
+              "003",
+              "093",
+              "003"
+            ],
+            "count": 3,
+            "at": [
+              "Ab3:16",
+              "Hr3:55",
+              "Qr3:35"
+            ],
+            "tablets": [
+              "A",
+              "H",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "077",
+              "034",
+              "004",
+              "522",
+              "700",
+              "600",
+              "059"
+            ],
+            "count": 3,
+            "at": [
+              "Ev6:11",
+              "Hv12:43",
+              "Ra5:10"
+            ],
+            "tablets": [
+              "E",
+              "H",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "004",
+              "004",
+              "007",
+              "002",
+              "060",
+              "093",
+              "070"
+            ],
+            "count": 2,
+            "at": [
+              "Aa1:66",
+              "Pr5:97"
+            ],
+            "tablets": [
+              "A",
+              "P"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 6,
+            "glyphs": [
+              "050",
+              "600",
+              "430",
+              "076",
+              "430",
+              "076"
+            ],
+            "count": 3,
+            "at": [
+              "Br10:18",
+              "Hr9:22",
+              "Qr9:17"
+            ],
+            "tablets": [
+              "B",
+              "H",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 6,
+            "glyphs": [
+              "009",
+              "755",
+              "050",
+              "010",
+              "005",
+              "037"
+            ],
+            "count": 2,
+            "at": [
+              "Er9:31",
+              "Pr1:2"
+            ],
+            "tablets": [
+              "E",
+              "P"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 6,
+            "glyphs": [
+              "004",
+              "064",
+              "670",
+              "700",
+              "470",
+              "021"
+            ],
+            "count": 2,
+            "at": [
+              "Br10:28",
+              "Hr9:30"
+            ],
+            "tablets": [
+              "B",
+              "H"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 6,
+            "glyphs": [
+              "004",
+              "522",
+              "700",
+              "600",
+              "059",
+              "004"
+            ],
+            "count": 2,
+            "at": [
+              "Gr2:27",
+              "Ra5:12"
+            ],
+            "tablets": [
+              "G",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 6,
+            "glyphs": [
+              "063",
+              "004",
+              "064",
+              "670",
+              "700",
+              "470"
+            ],
+            "count": 2,
+            "at": [
+              "Br10:27",
+              "Qr9:24"
+            ],
+            "tablets": [
+              "B",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 6,
+            "glyphs": [
+              "045",
+              "009",
+              "037",
+              "010",
+              "001",
+              "522"
+            ],
+            "count": 2,
+            "at": [
+              "Bv8:13",
+              "Sa6:3"
+            ],
+            "tablets": [
+              "B",
+              "S"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 6,
+            "glyphs": [
+              "020",
+              "080",
+              "004",
+              "001",
+              "005",
+              "009"
+            ],
+            "count": 2,
+            "at": [
+              "Ab2:5",
+              "Ra7:8"
+            ],
+            "tablets": [
+              "A",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "004",
+              "522",
+              "700",
+              "600",
+              "059"
+            ],
+            "count": 5,
+            "at": [
+              "Bv12:15",
+              "Ev6:13",
+              "Gr2:27",
+              "Hv12:45",
+              "Ra5:12"
+            ],
+            "tablets": [
+              "B",
+              "E",
+              "G",
+              "H",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "009",
+              "260",
+              "001",
+              "004",
+              "711"
+            ],
+            "count": 4,
+            "at": [
+              "Bv8:20",
+              "Bv9:33",
+              "Gr1:7",
+              "Kr1:5"
+            ],
+            "tablets": [
+              "B",
+              "G",
+              "K"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "045",
+              "009",
+              "037",
+              "010",
+              "001"
+            ],
+            "count": 4,
+            "at": [
+              "Bv8:13",
+              "Bv9:24",
+              "Sa6:3",
+              "Sa7:25"
+            ],
+            "tablets": [
+              "B",
+              "S"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "009",
+              "440",
+              "440",
+              "440",
+              "440"
+            ],
+            "count": 3,
+            "at": [
+              "Aa1:5",
+              "Pr5:15",
+              "Qr5:22"
+            ],
+            "tablets": [
+              "A",
+              "P",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "009",
+              "755",
+              "050",
+              "010",
+              "005"
+            ],
+            "count": 3,
+            "at": [
+              "Er9:31",
+              "Hr1:1",
+              "Pr1:2"
+            ],
+            "tablets": [
+              "E",
+              "H",
+              "P"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "004",
+              "064",
+              "670",
+              "700",
+              "470"
+            ],
+            "count": 3,
+            "at": [
+              "Br10:28",
+              "Hr9:30",
+              "Qr9:25"
+            ],
+            "tablets": [
+              "B",
+              "H",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "003",
+              "050",
+              "003",
+              "093",
+              "003"
+            ],
+            "count": 3,
+            "at": [
+              "Ab3:9",
+              "Hr3:45",
+              "Qr3:25"
+            ],
+            "tablets": [
+              "A",
+              "H",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "080",
+              "004",
+              "001",
+              "005",
+              "009"
+            ],
+            "count": 3,
+            "at": [
+              "Ab1:11",
+              "Ab2:6",
+              "Ra7:9"
+            ],
+            "tablets": [
+              "A",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "009",
+              "232",
+              "600",
+              "380",
+              "001"
+            ],
+            "count": 2,
+            "at": [
+              "Gr3:9",
+              "Sa3:46"
+            ],
+            "tablets": [
+              "G",
+              "S"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "004",
+              "064",
+              "670",
+              "004",
+              "064"
+            ],
+            "count": 2,
+            "at": [
+              "Bv10:58",
+              "Hv12:10"
+            ],
+            "tablets": [
+              "B",
+              "H"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "004",
+              "064",
+              "050",
+              "073",
+              "006"
+            ],
+            "count": 2,
+            "at": [
+              "Bv10:52",
+              "Ra4:34"
+            ],
+            "tablets": [
+              "B",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 5,
+            "glyphs": [
+              "022",
+              "243",
+              "001",
+              "004",
+              "052"
+            ],
+            "count": 2,
+            "at": [
+              "Ca3:8",
+              "Hr8:9"
+            ],
+            "tablets": [
+              "C",
+              "H"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          }
+        ]
+      },
+      "one_per_parallel_group": {
+        "version": "clean",
+        "corpus": "one_per_parallel_group",
+        "tokens": 8945,
+        "horizontal": {
+          "counts": {
+            "2": {
+              "distinct": 1331,
+              "occurrences": 4944
+            },
+            "3": {
+              "distinct": 587,
+              "occurrences": 1596
+            },
+            "4": {
+              "distinct": 262,
+              "occurrences": 654
+            },
+            "5": {
+              "distinct": 132,
+              "occurrences": 323
+            },
+            "6": {
+              "distinct": 79,
+              "occurrences": 187
+            },
+            "7": {
+              "distinct": 46,
+              "occurrences": 108
+            },
+            "8": {
+              "distinct": 29,
+              "occurrences": 65
+            },
+            "9": {
+              "distinct": 15,
+              "occurrences": 32
+            },
+            "10": {
+              "distinct": 7,
+              "occurrences": 14
+            },
+            "11": {
+              "distinct": 4,
+              "occurrences": 8
+            },
+            "12": {
+              "distinct": 2,
+              "occurrences": 4
+            },
+            "13": {
+              "distinct": 1,
+              "occurrences": 2
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1331,
+              "null_mean": 1266.39,
+              "null_ci95": [
+                1231.85,
+                1313.025
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 3,
+              "observed": 587,
+              "null_mean": 150.13,
+              "null_ci95": [
+                129.975,
+                169.07500000000002
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 4,
+              "observed": 262,
+              "null_mean": 10.6,
+              "null_ci95": [
+                5.0,
+                17.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 5,
+              "observed": 132,
+              "null_mean": 0.885,
+              "null_ci95": [
+                0.0,
+                3.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 6,
+              "observed": 79,
+              "null_mean": 0.09,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 7,
+              "observed": 46,
+              "null_mean": 0.02,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 8,
+              "observed": 29,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 9,
+              "observed": 15,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 10,
+              "observed": 7,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 11,
+              "observed": 4,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 12,
+              "observed": 2,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 13,
+              "observed": 1,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            }
+          ],
+          "longest": 13
+        },
+        "vertical": {
+          "counts": {
+            "2": {
+              "distinct": 1155,
+              "occurrences": 3636
+            },
+            "3": {
+              "distinct": 102,
+              "occurrences": 221
+            },
+            "4": {
+              "distinct": 2,
+              "occurrences": 4
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1155,
+              "null_mean": 1135.995,
+              "null_ci95": [
+                1098.975,
+                1174.0
+              ],
+              "p": 0.19402985074626866
+            },
+            {
+              "n": 3,
+              "observed": 102,
+              "null_mean": 90.115,
+              "null_ci95": [
+                72.975,
+                109.0
+              ],
+              "p": 0.09950248756218906
+            },
+            {
+              "n": 4,
+              "observed": 2,
+              "null_mean": 2.655,
+              "null_ci95": [
+                0.0,
+                6.0
+              ],
+              "p": 0.7412935323383084
+            },
+            {
+              "n": 5,
+              "observed": 0,
+              "null_mean": 0.095,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 1.0
+            },
+            {
+              "n": 6,
+              "observed": 0,
+              "null_mean": 0.005,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0
+            }
+          ],
+          "longest": 4
+        },
+        "vertical_found_horizontally": {
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1418,
+              "null_mean": 1444.475,
+              "null_ci95": [
+                1398.925,
+                1490.25
+              ],
+              "p": 0.8507462686567164
+            },
+            {
+              "n": 3,
+              "observed": 158,
+              "null_mean": 155.79,
+              "null_ci95": [
+                134.975,
+                178.0
+              ],
+              "p": 0.4427860696517413
+            },
+            {
+              "n": 4,
+              "observed": 7,
+              "null_mean": 6.035,
+              "null_ci95": [
+                2.0,
+                11.0
+              ],
+              "p": 0.43283582089552236
+            },
+            {
+              "n": 5,
+              "observed": 0,
+              "null_mean": 0.2,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 1.0
+            },
+            {
+              "n": 6,
+              "observed": 0,
+              "null_mean": 0.01,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "simple": {
+      "all_tablets": {
+        "version": "simple",
+        "corpus": "all_tablets",
+        "tokens": 14572,
+        "horizontal": {
+          "counts": {
+            "2": {
+              "distinct": 1440,
+              "occurrences": 13048
+            },
+            "3": {
+              "distinct": 2376,
+              "occurrences": 8674
+            },
+            "4": {
+              "distinct": 1809,
+              "occurrences": 4769
+            },
+            "5": {
+              "distinct": 1265,
+              "occurrences": 2982
+            },
+            "6": {
+              "distinct": 973,
+              "occurrences": 2187
+            },
+            "7": {
+              "distinct": 765,
+              "occurrences": 1678
+            },
+            "8": {
+              "distinct": 615,
+              "occurrences": 1325
+            },
+            "9": {
+              "distinct": 493,
+              "occurrences": 1043
+            },
+            "10": {
+              "distinct": 413,
+              "occurrences": 856
+            },
+            "11": {
+              "distinct": 345,
+              "occurrences": 706
+            },
+            "12": {
+              "distinct": 288,
+              "occurrences": 587
+            },
+            "13": {
+              "distinct": 247,
+              "occurrences": 501
+            },
+            "14": {
+              "distinct": 213,
+              "occurrences": 429
+            },
+            "15": {
+              "distinct": 183,
+              "occurrences": 367
+            },
+            "16": {
+              "distinct": 156,
+              "occurrences": 312
+            },
+            "17": {
+              "distinct": 133,
+              "occurrences": 266
+            },
+            "18": {
+              "distinct": 110,
+              "occurrences": 220
+            },
+            "19": {
+              "distinct": 91,
+              "occurrences": 182
+            },
+            "20": {
+              "distinct": 75,
+              "occurrences": 150
+            },
+            "21": {
+              "distinct": 60,
+              "occurrences": 120
+            },
+            "22": {
+              "distinct": 48,
+              "occurrences": 96
+            },
+            "23": {
+              "distinct": 39,
+              "occurrences": 78
+            },
+            "24": {
+              "distinct": 31,
+              "occurrences": 62
+            },
+            "25": {
+              "distinct": 24,
+              "occurrences": 48
+            },
+            "26": {
+              "distinct": 21,
+              "occurrences": 42
+            },
+            "27": {
+              "distinct": 18,
+              "occurrences": 36
+            },
+            "28": {
+              "distinct": 15,
+              "occurrences": 30
+            },
+            "29": {
+              "distinct": 12,
+              "occurrences": 24
+            },
+            "30": {
+              "distinct": 10,
+              "occurrences": 20
+            },
+            "31": {
+              "distinct": 8,
+              "occurrences": 16
+            },
+            "32": {
+              "distinct": 6,
+              "occurrences": 12
+            },
+            "33": {
+              "distinct": 4,
+              "occurrences": 8
+            },
+            "34": {
+              "distinct": 3,
+              "occurrences": 6
+            },
+            "35": {
+              "distinct": 2,
+              "occurrences": 4
+            },
+            "36": {
+              "distinct": 1,
+              "occurrences": 2
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1440,
+              "null_mean": 1574.875,
+              "null_ci95": [
+                1537.95,
+                1610.025
+              ],
+              "p": 1.0
+            },
+            {
+              "n": 3,
+              "observed": 2376,
+              "null_mean": 1764.225,
+              "null_ci95": [
+                1709.975,
+                1816.05
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 4,
+              "observed": 1809,
+              "null_mean": 326.255,
+              "null_ci95": [
+                295.975,
+                360.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 5,
+              "observed": 1265,
+              "null_mean": 24.835,
+              "null_ci95": [
+                14.975000000000001,
+                36.025000000000006
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 6,
+              "observed": 973,
+              "null_mean": 1.47,
+              "null_ci95": [
+                0.0,
+                4.025000000000006
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 7,
+              "observed": 765,
+              "null_mean": 0.055,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 8,
+              "observed": 615,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 9,
+              "observed": 493,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 10,
+              "observed": 413,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 11,
+              "observed": 345,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 12,
+              "observed": 288,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 13,
+              "observed": 247,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 14,
+              "observed": 213,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 15,
+              "observed": 183,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 16,
+              "observed": 156,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 17,
+              "observed": 133,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 18,
+              "observed": 110,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 19,
+              "observed": 91,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 20,
+              "observed": 75,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 21,
+              "observed": 60,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 22,
+              "observed": 48,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 23,
+              "observed": 39,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 24,
+              "observed": 31,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 25,
+              "observed": 24,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 26,
+              "observed": 21,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 27,
+              "observed": 18,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 28,
+              "observed": 15,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 29,
+              "observed": 12,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 30,
+              "observed": 10,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 31,
+              "observed": 8,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 32,
+              "observed": 6,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 33,
+              "observed": 4,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 34,
+              "observed": 3,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 35,
+              "observed": 2,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 36,
+              "observed": 1,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            }
+          ],
+          "longest": 36
+        },
+        "vertical": {
+          "counts": {
+            "2": {
+              "distinct": 1493,
+              "occurrences": 11427
+            },
+            "3": {
+              "distinct": 1385,
+              "occurrences": 3914
+            },
+            "4": {
+              "distinct": 167,
+              "occurrences": 358
+            },
+            "5": {
+              "distinct": 3,
+              "occurrences": 7
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1493,
+              "null_mean": 1490.17,
+              "null_ci95": [
+                1458.95,
+                1526.0
+              ],
+              "p": 0.42786069651741293
+            },
+            {
+              "n": 3,
+              "observed": 1385,
+              "null_mean": 1325.86,
+              "null_ci95": [
+                1274.95,
+                1384.025
+              ],
+              "p": 0.029850746268656716
+            },
+            {
+              "n": 4,
+              "observed": 167,
+              "null_mean": 150.695,
+              "null_ci95": [
+                128.0,
+                174.0
+              ],
+              "p": 0.09950248756218906
+            },
+            {
+              "n": 5,
+              "observed": 3,
+              "null_mean": 6.01,
+              "null_ci95": [
+                2.0,
+                12.0
+              ],
+              "p": 0.9353233830845771
+            },
+            {
+              "n": 6,
+              "observed": 0,
+              "null_mean": 0.165,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 1.0
+            }
+          ],
+          "longest": 5
+        },
+        "vertical_found_horizontally": {
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1567,
+              "null_mean": 1570.305,
+              "null_ci95": [
+                1541.925,
+                1600.0
+              ],
+              "p": 0.5771144278606966
+            },
+            {
+              "n": 3,
+              "observed": 1637,
+              "null_mean": 1604.61,
+              "null_ci95": [
+                1558.9,
+                1653.025
+              ],
+              "p": 0.08955223880597014
+            },
+            {
+              "n": 4,
+              "observed": 265,
+              "null_mean": 280.18,
+              "null_ci95": [
+                250.975,
+                313.0
+              ],
+              "p": 0.8109452736318408
+            },
+            {
+              "n": 5,
+              "observed": 18,
+              "null_mean": 17.115,
+              "null_ci95": [
+                9.0,
+                28.0
+              ],
+              "p": 0.44776119402985076
+            },
+            {
+              "n": 6,
+              "observed": 1,
+              "null_mean": 0.63,
+              "null_ci95": [
+                0.0,
+                3.0
+              ],
+              "p": 0.4427860696517413
+            },
+            {
+              "n": 7,
+              "observed": 0,
+              "null_mean": 0.01,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 1.0
+            }
+          ]
+        },
+        "top_cross_tablet": [
+          {
+            "n": 11,
+            "glyphs": [
+              "004",
+              "006",
+              "400",
+              "660",
+              "700",
+              "400",
+              "660",
+              "021",
+              "003",
+              "200",
+              "006"
+            ],
+            "count": 2,
+            "at": [
+              "Br10:35",
+              "Hr9:37"
+            ],
+            "tablets": [
+              "B",
+              "H"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 10,
+            "glyphs": [
+              "061",
+              "009",
+              "260",
+              "001",
+              "004",
+              "700",
+              "260",
+              "001",
+              "004",
+              "700"
+            ],
+            "count": 3,
+            "at": [
+              "Bv8:23",
+              "Gr1:7",
+              "Kr1:4"
+            ],
+            "tablets": [
+              "B",
+              "G",
+              "K"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 9,
+            "glyphs": [
+              "041",
+              "200",
+              "009",
+              "200",
+              "009",
+              "440",
+              "440",
+              "440",
+              "440"
+            ],
+            "count": 3,
+            "at": [
+              "Aa1:1",
+              "Pr5:13",
+              "Qr5:21"
+            ],
+            "tablets": [
+              "A",
+              "P",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 9,
+            "glyphs": [
+              "004",
+              "006",
+              "022",
+              "003",
+              "200",
+              "010",
+              "200",
+              "061",
+              "009"
+            ],
+            "count": 2,
+            "at": [
+              "Bv9:65",
+              "Na1:15"
+            ],
+            "tablets": [
+              "B",
+              "N"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 9,
+            "glyphs": [
+              "074",
+              "004",
+              "008",
+              "045",
+              "007",
+              "001",
+              "191",
+              "045",
+              "200"
+            ],
+            "count": 2,
+            "at": [
+              "Bv11:19",
+              "Er4:42"
+            ],
+            "tablets": [
+              "B",
+              "E"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "041",
+              "200",
+              "009",
+              "200",
+              "009",
+              "440",
+              "440",
+              "440"
+            ],
+            "count": 4,
+            "at": [
+              "Aa1:1",
+              "Hr5:44",
+              "Pr5:13",
+              "Qr5:21"
+            ],
+            "tablets": [
+              "A",
+              "H",
+              "P",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "002",
+              "008",
+              "008",
+              "004",
+              "001",
+              "005",
+              "009",
+              "200"
+            ],
+            "count": 3,
+            "at": [
+              "Ab1:11",
+              "Ab2:9",
+              "Ra7:8"
+            ],
+            "tablets": [
+              "A",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "099",
+              "045",
+              "061",
+              "009",
+              "260",
+              "001",
+              "004",
+              "700"
+            ],
+            "count": 3,
+            "at": [
+              "Bv9:36",
+              "Gr1:5",
+              "Kr1:2"
+            ],
+            "tablets": [
+              "B",
+              "G",
+              "K"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "200",
+              "069",
+              "010",
+              "004",
+              "200",
+              "069",
+              "010",
+              "200"
+            ],
+            "count": 2,
+            "at": [
+              "Aa4:33",
+              "Rb7:32"
+            ],
+            "tablets": [
+              "A",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "004",
+              "004",
+              "007",
+              "002",
+              "060",
+              "095",
+              "070",
+              "200"
+            ],
+            "count": 2,
+            "at": [
+              "Aa1:88",
+              "Pr5:115"
+            ],
+            "tablets": [
+              "A",
+              "P"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "004",
+              "099",
+              "700",
+              "400",
+              "059",
+              "200",
+              "004",
+              "006"
+            ],
+            "count": 2,
+            "at": [
+              "Bv12:16",
+              "Hv12:55"
+            ],
+            "tablets": [
+              "B",
+              "H"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "022",
+              "003",
+              "200",
+              "063",
+              "001",
+              "004",
+              "052",
+              "200"
+            ],
+            "count": 2,
+            "at": [
+              "Ca3:10",
+              "Hr8:12"
+            ],
+            "tablets": [
+              "C",
+              "H"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "063",
+              "004",
+              "006",
+              "400",
+              "660",
+              "700",
+              "400",
+              "660"
+            ],
+            "count": 2,
+            "at": [
+              "Br10:34",
+              "Qr9:31"
+            ],
+            "tablets": [
+              "B",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "027",
+              "054",
+              "034",
+              "004",
+              "099",
+              "700",
+              "400",
+              "059"
+            ],
+            "count": 2,
+            "at": [
+              "Hv12:52",
+              "Ra5:10"
+            ],
+            "tablets": [
+              "H",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "045",
+              "009",
+              "037",
+              "010",
+              "001",
+              "003",
+              "099",
+              "200"
+            ],
+            "count": 2,
+            "at": [
+              "Bv8:15",
+              "Sa6:4"
+            ],
+            "tablets": [
+              "B",
+              "S"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 8,
+            "glyphs": [
+              "054",
+              "034",
+              "004",
+              "099",
+              "700",
+              "400",
+              "059",
+              "200"
+            ],
+            "count": 2,
+            "at": [
+              "Ev6:15",
+              "Hv12:53"
+            ],
+            "tablets": [
+              "E",
+              "H"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "004",
+              "006",
+              "400",
+              "660",
+              "700",
+              "400",
+              "660"
+            ],
+            "count": 3,
+            "at": [
+              "Br10:35",
+              "Hr9:37",
+              "Qr9:32"
+            ],
+            "tablets": [
+              "B",
+              "H",
+              "Q"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "004",
+              "099",
+              "700",
+              "400",
+              "059",
+              "004",
+              "006"
+            ],
+            "count": 3,
+            "at": [
+              "Gr2:35",
+              "Kr3:12",
+              "Ra5:13"
+            ],
+            "tablets": [
+              "G",
+              "K",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "022",
+              "003",
+              "200",
+              "010",
+              "200",
+              "061",
+              "009"
+            ],
+            "count": 3,
+            "at": [
+              "Bv9:67",
+              "Na1:17",
+              "Na1:31"
+            ],
+            "tablets": [
+              "B",
+              "N"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "054",
+              "034",
+              "004",
+              "099",
+              "700",
+              "400",
+              "059"
+            ],
+            "count": 3,
+            "at": [
+              "Ev6:15",
+              "Hv12:53",
+              "Ra5:11"
+            ],
+            "tablets": [
+              "E",
+              "H",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "200",
+              "006",
+              "074",
+              "050",
+              "200",
+              "061",
+              "003"
+            ],
+            "count": 2,
+            "at": [
+              "Bv3:4",
+              "Ra4:34"
+            ],
+            "tablets": [
+              "B",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "009",
+              "730",
+              "010",
+              "050",
+              "010",
+              "005",
+              "037"
+            ],
+            "count": 2,
+            "at": [
+              "Er9:37",
+              "Pr1:2"
+            ],
+            "tablets": [
+              "E",
+              "P"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "067",
+              "022",
+              "003",
+              "067",
+              "001",
+              "200",
+              "001"
+            ],
+            "count": 2,
+            "at": [
+              "Ca2:40",
+              "Ra5:28"
+            ],
+            "tablets": [
+              "C",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "001",
+              "400",
+              "069",
+              "400",
+              "069",
+              "700",
+              "280"
+            ],
+            "count": 2,
+            "at": [
+              "Er9:45",
+              "Ra6:1"
+            ],
+            "tablets": [
+              "E",
+              "R"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          },
+          {
+            "n": 7,
+            "glyphs": [
+              "730",
+              "006",
+              "003",
+              "730",
+              "006",
+              "003",
+              "700"
+            ],
+            "count": 2,
+            "at": [
+              "Ab4:139",
+              "Pv1:29"
+            ],
+            "tablets": [
+              "A",
+              "P"
+            ],
+            "scope": "different tablets",
+            "maximal": true
+          }
+        ]
+      },
+      "one_per_parallel_group": {
+        "version": "simple",
+        "corpus": "one_per_parallel_group",
+        "tokens": 11153,
+        "horizontal": {
+          "counts": {
+            "2": {
+              "distinct": 1189,
+              "occurrences": 9660
+            },
+            "3": {
+              "distinct": 1586,
+              "occurrences": 5518
+            },
+            "4": {
+              "distinct": 857,
+              "occurrences": 2229
+            },
+            "5": {
+              "distinct": 406,
+              "occurrences": 972
+            },
+            "6": {
+              "distinct": 228,
+              "occurrences": 536
+            },
+            "7": {
+              "distinct": 139,
+              "occurrences": 328
+            },
+            "8": {
+              "distinct": 93,
+              "occurrences": 217
+            },
+            "9": {
+              "distinct": 59,
+              "occurrences": 133
+            },
+            "10": {
+              "distinct": 39,
+              "occurrences": 82
+            },
+            "11": {
+              "distinct": 24,
+              "occurrences": 48
+            },
+            "12": {
+              "distinct": 15,
+              "occurrences": 30
+            },
+            "13": {
+              "distinct": 10,
+              "occurrences": 20
+            },
+            "14": {
+              "distinct": 6,
+              "occurrences": 12
+            },
+            "15": {
+              "distinct": 3,
+              "occurrences": 6
+            },
+            "16": {
+              "distinct": 2,
+              "occurrences": 4
+            },
+            "17": {
+              "distinct": 1,
+              "occurrences": 2
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1189,
+              "null_mean": 1327.895,
+              "null_ci95": [
+                1301.975,
+                1353.05
+              ],
+              "p": 1.0
+            },
+            {
+              "n": 3,
+              "observed": 1586,
+              "null_mean": 1257.53,
+              "null_ci95": [
+                1212.975,
+                1305.125
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 4,
+              "observed": 857,
+              "null_mean": 195.925,
+              "null_ci95": [
+                174.0,
+                220.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 5,
+              "observed": 406,
+              "null_mean": 13.805,
+              "null_ci95": [
+                6.9750000000000005,
+                22.05000000000001
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 6,
+              "observed": 228,
+              "null_mean": 0.98,
+              "null_ci95": [
+                0.0,
+                4.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 7,
+              "observed": 139,
+              "null_mean": 0.06,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 8,
+              "observed": 93,
+              "null_mean": 0.005,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 9,
+              "observed": 59,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 10,
+              "observed": 39,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 11,
+              "observed": 24,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 12,
+              "observed": 15,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 13,
+              "observed": 10,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 14,
+              "observed": 6,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 15,
+              "observed": 3,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 16,
+              "observed": 2,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            },
+            {
+              "n": 17,
+              "observed": 1,
+              "null_mean": 0.0,
+              "null_ci95": [
+                0.0,
+                0.0
+              ],
+              "p": 0.004975124378109453
+            }
+          ],
+          "longest": 17
+        },
+        "vertical": {
+          "counts": {
+            "2": {
+              "distinct": 1255,
+              "occurrences": 8490
+            },
+            "3": {
+              "distinct": 937,
+              "occurrences": 2551
+            },
+            "4": {
+              "distinct": 100,
+              "occurrences": 212
+            },
+            "5": {
+              "distinct": 2,
+              "occurrences": 5
+            }
+          },
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1255,
+              "null_mean": 1246.755,
+              "null_ci95": [
+                1216.95,
+                1275.0
+              ],
+              "p": 0.32338308457711445
+            },
+            {
+              "n": 3,
+              "observed": 937,
+              "null_mean": 924.62,
+              "null_ci95": [
+                876.0,
+                971.0
+              ],
+              "p": 0.29850746268656714
+            },
+            {
+              "n": 4,
+              "observed": 100,
+              "null_mean": 88.795,
+              "null_ci95": [
+                72.975,
+                107.0
+              ],
+              "p": 0.13930348258706468
+            },
+            {
+              "n": 5,
+              "observed": 2,
+              "null_mean": 3.3,
+              "null_ci95": [
+                0.0,
+                7.025000000000006
+              ],
+              "p": 0.8308457711442786
+            },
+            {
+              "n": 6,
+              "observed": 0,
+              "null_mean": 0.075,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 1.0
+            }
+          ],
+          "longest": 5
+        },
+        "vertical_found_horizontally": {
+          "vs_null": [
+            {
+              "n": 2,
+              "observed": 1370,
+              "null_mean": 1372.31,
+              "null_ci95": [
+                1339.975,
+                1402.1
+              ],
+              "p": 0.5920398009950248
+            },
+            {
+              "n": 3,
+              "observed": 1259,
+              "null_mean": 1246.175,
+              "null_ci95": [
+                1200.0,
+                1295.15
+              ],
+              "p": 0.29850746268656714
+            },
+            {
+              "n": 4,
+              "observed": 182,
+              "null_mean": 189.97,
+              "null_ci95": [
+                161.975,
+                218.025
+              ],
+              "p": 0.7611940298507462
+            },
+            {
+              "n": 5,
+              "observed": 10,
+              "null_mean": 10.48,
+              "null_ci95": [
+                5.0,
+                17.0
+              ],
+              "p": 0.5671641791044776
+            },
+            {
+              "n": 6,
+              "observed": 0,
+              "null_mean": 0.4,
+              "null_ci95": [
+                0.0,
+                2.0
+              ],
+              "p": 1.0
+            },
+            {
+              "n": 7,
+              "observed": 0,
+              "null_mean": 0.03,
+              "null_ci95": [
+                0.0,
+                1.0
+              ],
+              "p": 1.0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

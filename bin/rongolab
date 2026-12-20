@@ -2,4 +2,4 @@
 # Launcher that does not depend on the editable-install .pth file (macOS can hide it, and
 # Python 3.13 skips hidden .pth files).
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec "$ROOT/.venv/bin/python" -m rongolab.cli "$@"
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec "$ROOT/.venv/bin/python" -P -m rongolab.cli "$@"

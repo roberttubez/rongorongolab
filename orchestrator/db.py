@@ -89,7 +89,18 @@ def connect(path: Path | str) -> sqlite3.Connection:
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
     conn.executescript(SCHEMA)
+    _migrate(conn)
     return conn
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Add columns introduced after a database was first created."""
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(cycles)")}
+    if "mode" not in cols:
+        conn.execute("ALTER TABLE cycles ADD COLUMN mode TEXT NOT NULL DEFAULT 'collab'")
+    if "claimant" not in cols:
+        conn.execute("ALTER TABLE cycles ADD COLUMN claimant TEXT")
+    conn.commit()
 
 
 def now() -> float:

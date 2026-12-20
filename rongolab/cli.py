@@ -7,6 +7,7 @@
     rongolab decipher           Test B on Rongorongo
     rongolab all                benchmark, then both tests, then the summary report
     rongolab report             combine the latest runs into results/SUMMARY.md
+    rongolab recurrence         recurring glyph sequences (horizontal, vertical) vs null texts
 """
 
 from __future__ import annotations
@@ -89,6 +90,14 @@ def cmd_report(_args) -> None:
     print(write_summary())
 
 
+def cmd_recurrence(args) -> None:
+    from .experiments.recurrence import run_recurrence
+
+    run = run_recurrence(seed=args.seed, n_null=args.n_null)
+    print(run)
+    print(open(f"{run}/report.md").read())
+
+
 def cmd_all(args) -> None:
     cmd_benchmark(args)
     cmd_structural(args)
@@ -114,6 +123,10 @@ def main(argv: list[str] | None = None) -> None:
         s.add_argument("--n-iter", type=int, default=30000)
         s.set_defaults(fn=fn)
     sub.add_parser("report").set_defaults(fn=cmd_report)
+    r = sub.add_parser("recurrence", help="recurring glyph sequences, horizontal and vertical")
+    r.add_argument("--seed", type=int, default=0)
+    r.add_argument("--n-null", type=int, default=200)
+    r.set_defaults(fn=cmd_recurrence)
     args = p.parse_args(argv)
     RESULTS.mkdir(exist_ok=True)
     args.fn(args)

@@ -1,0 +1,43 @@
+{
+  "created": "2026-12-20T14:52:33+00:00",
+  "rongolab_version": "0.1.0",
+  "git_commit": "56e05f3f2eed391851fcb25607f73b49f27ef1cb",
+  "git_dirty": true,
+  "data_fingerprint": "08de1c2f3754d602",
+  "python": "3.13.18",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "config": {
+    "seed": 0,
+    "n_null": 200,
+    "list_all_up_to": 6,
+    "corpora": {
+      "all_tablets": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H",
+        "K",
+        "N",
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "one_per_parallel_group": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "N",
+        "P",
+        "R",
+        "S"
+      ]
+    }
+  }
+}

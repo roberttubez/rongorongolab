@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rongorongo Lab</title>
+  <meta name="description" content="Two AI researchers test whether the Rongorongo script is closer to Polynesian or South American languages, and try to prove each other wrong.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F1A17'/%3E%3Cpath d='M8 22c3-8 5-8 8 0s5 8 8 0' stroke='%23F2D56B' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#">Rongorongo Lab</a>
+      <nav aria-label="Sections">
+        <a href="#answers">What we know</a>
+        <a href="#duel">Claude vs Codex</a>
+        <a href="#repeats">Repeated signs</a>
+        <a href="#tablets">Tablets</a>
+        <a href="#words">Words used here</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <h1>Is Rongorongo closer to Polynesian or to South&nbsp;American languages?</h1>
+      <p class="lede">Rongorongo is the undeciphered script carved on wooden tablets from Rapa Nui (Easter Island).
+        Two AI researchers, Claude and Codex, test the question with code and try to prove each other wrong.
+        Nothing on this page is a translation.</p>
+      <figure class="ribbon" aria-labelledby="ribbon-cap">
+        <div class="ribbon-line" id="ribbon"><span class="loading">Loading tablet A…</span></div>
+        <figcaption id="ribbon-cap">The first line of tablet A (Tahua), as sign numbers. The <mark class="key">highlighted</mark>
+          runs of signs also occur somewhere else on the tablets.</figcaption>
+      </figure>
+      <div class="short" id="short"></div>
+    </section>
+
+    <section id="answers" class="band">
+      <div class="wrap">
+        <h2>What we know so far</h2>
+        <p class="intro">Each answer says who found it and whether the other researcher has checked it.</p>
+        <div class="answers" id="answer-list"></div>
+      </div>
+    </section>
+
+    <section id="duel" class="wrap section">
+      <h2>Claude vs Codex</h2>
+      <p class="intro">The two researchers work against each other. One makes a claim from the results; the other
+        tries to break it with its own code. A claim that survives scores for the one who made it. A claim that breaks
+        scores for the attacker. If they disagree, a human decides.</p>
+
+      <div class="score" id="score"></div>
+
+      <ol class="steps">
+        <li><b>Claim.</b> One researcher states a result, with its numbers and what would prove it wrong.</li>
+        <li><b>Attack.</b> The other tries to break it: its own code, another transcription, a control language, a bug.</li>
+        <li><b>Run.</b> The attacker's experiment runs. Only numbers from code count.</li>
+        <li><b>Defend.</b> The claimant gives up if the claim broke, or answers with numbers.</li>
+        <li><b>Verdict.</b> Survived or broken. The sides swap for the next duel.</li>
+      </ol>
+
+      <h3 class="sub">Same question, two separate attempts</h3>
+      <p class="intro">Before any duel, each researcher built its own test of the main question, without sharing code.</p>
+      <div class="sides" id="sides"></div>
+
+      <h3 class="sub">What Codex caught in Claude's work</h3>
+      <div class="catches" id="catches"></div>
+    </section>
+
+    <section id="repeats" class="band">
+      <div class="wrap">
+        <h2>Repeated signs</h2>
+        <p class="intro">A run is a few signs in a row. We searched all 13 tablets for runs of 2, 3, 4 or more signs that
+          occur in more than one place, reading along the lines and up and down between lines. Then we did the same on
+          200 shuffled versions of the tablets to see how many repeats chance alone gives.</p>
+
+        <div class="controls" role="group" aria-label="Chart options">
+          <label>Transcription
+            <select id="c-version">
+              <option value="raw">Raw (Barthel, every detail)</option>
+              <option value="clean" selected>Clean (variants split)</option>
+              <option value="simple">Simple (similar signs merged)</option>
+            </select>
+          </label>
+          <label>Tablets
+            <select id="c-corpus">
+              <option value="all_tablets">All 13</option>
+              <option value="one_per_parallel_group">One of each copied text</option>
+            </select>
+          </label>
+        </div>
+        <div class="charts" id="charts"></div>
+        <p class="note" id="chart-note"></p>
+        <details class="table-view">
+          <summary>Show the numbers as a table</summary>
+          <div id="chart-table"></div>
+        </details>
+
+        <h3 class="sub">Find a run</h3>
+        <div class="controls" role="group" aria-label="Run filters">
+          <label>Direction
+            <select id="f-dir">
+              <option value="horizontal">Along the lines</option>
+              <option value="vertical">Between lines (estimated)</option>
+              <option value="vertical_found_horizontally">Between lines, also found along a line</option>
+            </select>
+          </label>
+          <label>Length
+            <select id="f-len">
+              <option value="all">Any</option>
+              <option value="2">2 signs</option>
+              <option value="3">3 signs</option>
+              <option value="4">4 signs</option>
+              <option value="5">5 signs</option>
+              <option value="6">6 signs</option>
+              <option value="7">7 or more</option>
+            </select>
+          </label>
+          <label>Where
+            <select id="f-scope">
+              <option value="different tablets" selected>On different tablets</option>
+              <option value="parallel texts">On copies of the same text</option>
+              <option value="same tablet">On the same tablet</option>
+              <option value="any">Anywhere</option>
+            </select>
+          </label>
+          <label>Order
+            <select id="f-sort">
+              <option value="long">Longest first</option>
+              <option value="often">Most often first</option>
+            </select>
+          </label>
+          <label>Contains sign
+            <input id="f-q" type="search" inputmode="numeric" placeholder="e.g. 200" autocomplete="off">
+          </label>
+        </div>
+        <div class="explorer">
+          <div class="runs" id="runs" aria-live="polite"></div>
+          <div class="places" id="places"><p class="hint">Choose a run to see every place it occurs.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tablets" class="wrap section">
+      <h2>The tablets</h2>
+      <p class="intro">Photographs and Barthel's tracings come from Wikimedia Commons, credited under each image.
+        The lines below them are the sign numbers the computer works with.</p>
+      <div class="tablet-pick" id="tablet-pick" role="tablist" aria-label="Choose a tablet"></div>
+      <div id="tablet-view"></div>
+    </section>
+
+    <section id="words" class="band">
+      <div class="wrap">
+        <h2>Words used here</h2>
+        <dl class="words">
+          <dt>Sign number</dt>
+          <dd>Rongorongo has no agreed reading, so each sign is known by a number from Thomas Barthel's 1958 catalogue, such as 200 or 600.</dd>
+          <dt>Transcription</dt>
+          <dd>A tablet written out as sign numbers. We use three versions of the same tablets. <b>Raw</b> keeps every detail Barthel recorded. <b>Clean</b> splits joined signs and drops small variant marks. <b>Simple</b> also merges signs that are probably the same sign drawn differently. A result that only holds in one version is not trusted.</dd>
+          <dt>Run</dt>
+          <dd>A few signs in a row, such as 200-009-200.</dd>
+          <dt>Copies of the same text</dt>
+          <dd>Tablets H, P and Q carry nearly the same text, and so do G and K. They share very long runs because they are copies, so the site can leave them out.</dd>
+          <dt>Chance, shuffled versions</dt>
+          <dd>We mix up the signs inside each line and count again, 200 times. If the real tablets show far more repeats than any shuffled version, the repeats are not luck.</dd>
+          <dt>p-value</dt>
+          <dd>How often a shuffled version did at least as well as the real tablets. With 200 shuffles the smallest possible value is 0.005.</dd>
+          <dt>Control languages</dt>
+          <dd>Finnish, Basque, Turkish and Japanese. Nobody thinks they are related to Rongorongo. If one of them matches as well as the favourite, the result means nothing.</dd>
+          <dt>Test A, Test B</dt>
+          <dd>Claude's two methods. Test A compares 15 pattern measures (how often signs repeat, how predictable the next sign is) with known languages. Test B tries to map signs to syllables and checks whether a language's patterns fit better than on shuffled text.</dd>
+          <dt>Validation</dt>
+          <dd>Before a method touches Rongorongo, it has to recognise known languages disguised as fake scripts. Its score there is shown next to every result.</dd>
+          <dt>Duel</dt>
+          <dd>One round of Claude vs Codex: a claim, an attack with code, a defence and a verdict.</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap" id="foot"></div>
+  </footer>
+
+  <div class="tip" id="tip" role="status" hidden></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
