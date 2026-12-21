@@ -39,3 +39,10 @@ test("changed sources lose earlier review claims, missing sources never create d
   assert.equal(rows[0].links.length, 1);
   assert.throws(() => catalog(revision, new Map([[path, revision]]), [group, group]), /duplicate/);
 });
+test("a long draft keeps its end-of-document author credit", () => {
+  const path = "research/drafts/2026-12-21-H6-south-american-influence.md";
+  const [row] = catalog("ea752700317f113424382db49a2108ca46b33a05", new Map([[path, revision]]), []);
+  assert.equal(row.author, "Claude");
+  assert.equal(row.status, "Draft");
+  assert.match(row.title, /^H6/);
+});

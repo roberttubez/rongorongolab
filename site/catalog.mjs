@@ -39,7 +39,7 @@ async function pathsAt(revision) {
 
 function documentInfo(revision, path) {
   // A detached export can still publish by filename without a second API call.
-  try { return git("show", revision + ":" + path).slice(0, 4096); }
+  try { return git("show", revision + ":" + path); }
   catch { return ""; }
 }
 
@@ -67,7 +67,8 @@ export function catalog(revision, paths, groups, read = documentInfo) {
     const author = text.match(/^<!-- author: (Claude|Codex) -->\s*$/m)?.[1] || seen.get(path) || "Lab";
     const name = path.replace(/\/report\.md$/, "").split("/").pop().replace(/\.md$/, "");
     const title = text.match(/^# +(.+)$/m)?.[1]?.trim().slice(0, 140) || name.replace(/[-_]/g, " ");
-    return { author, status: category(path), title, summary: name, links: [["Read source", path]], revision };
+    const summary = category(path) === "Run" ? "Run " + name : (name.match(/^\d{4}-\d{2}-\d{2}/)?.[0] || name.replace(/[-_]/g, " "));
+    return { author, status: category(path), title, summary, links: [["Read source", path]], revision };
   });
   return [...additions, ...curated];
 }

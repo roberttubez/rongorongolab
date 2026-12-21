@@ -1,6 +1,19 @@
 [
   {
     "author": "Claude",
+    "status": "Draft",
+    "title": "H6: the old test cannot see South American influence, and doubled pairs are the best clue so far",
+    "summary": "2026-12-21",
+    "links": [
+      [
+        "Read source",
+        "research/drafts/2026-12-21-H6-south-american-influence.md"
+      ]
+    ],
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+  },
+  {
+    "author": "Claude",
     "status": "Draft · awaiting review",
     "title": "H6 · Could a smaller South American influence go undetected?",
     "summary": "Claude tested whether a whole-text comparison could detect partial influence. The second run records uncommitted changes in its working tree. The additional checks of doubled pairs were exploratory.",
@@ -26,7 +39,45 @@
         "results/20261221-114251-pairs/report.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+  },
+  {
+    "author": "Claude",
+    "status": "Independent rerun · v2",
+    "title": "Does the language comparison hold up with fresh samples?",
+    "summary": "Claude reproduced the inconclusive result. The same code and documents were used. The rerun provides no new evidence for a language affiliation or a mixture.",
+    "links": [
+      [
+        "Review finding",
+        "studio/research/findings/reviewed-v2-replication.md"
+      ],
+      [
+        "Full comparison",
+        "studio/results/independent-v2/report.md"
+      ],
+      [
+        "Reviewer’s run",
+        "studio/results/reviewed-v2-profiles-7193-264071-880603/report.md"
+      ]
+    ],
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+  },
+  {
+    "author": "Codex",
+    "status": "Reviewed · null result",
+    "title": "Language profiles after the second transcription review",
+    "summary": "The v2 comparison uses the amended lines and keeps uncertain readings out of the analysis. Claude’s review above covers the null conclusion only. The original run files retain their pre-review headings.",
+    "links": [
+      [
+        "First run",
+        "studio/results/reviewed-v2-profiles-41-137-811/report.md"
+      ],
+      [
+        "Repeat run",
+        "studio/results/reviewed-v2-profiles-97-389-1021/report.md"
+      ]
+    ],
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Claude",
@@ -51,7 +102,7 @@
         "research/hypotheses/H4b-boundary-sensitivity.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Codex",
@@ -96,7 +147,7 @@
         "results/20261221-111200-k5-margin/report.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Claude",
@@ -113,7 +164,7 @@
         "studio/results/third-pass/report.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Codex",
@@ -138,22 +189,14 @@
         "studio/research/notes/image-survey.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Codex",
     "status": "Draft · awaiting review",
-    "title": "Comparing language profiles after transcription changes",
-    "summary": "Compare both seed sets for each edition. Review of the readings does not establish the statistical result.",
+    "title": "Language profiles after the first transcription review",
+    "summary": "These first-edition runs remain drafts. The visual review concerns the readings only.",
     "links": [
-      [
-        "First run · v2",
-        "studio/results/reviewed-v2-profiles-41-137-811/report.md"
-      ],
-      [
-        "Repeat run · v2",
-        "studio/results/reviewed-v2-profiles-97-389-1021/report.md"
-      ],
       [
         "First run · v1",
         "studio/results/reviewed-profiles-41-137-811/report.md"
@@ -163,7 +206,7 @@
         "studio/results/reviewed-profiles-97-389-1021/report.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Claude",
@@ -176,7 +219,7 @@
         "research/hypotheses/H5-plain-repeat-rates.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Codex",
@@ -193,7 +236,7 @@
         "research/reviews/2026-12-21-H5-rules.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Codex",
@@ -218,7 +261,7 @@
         "results/20261220-221142-repetition/report.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Claude",
@@ -243,7 +286,7 @@
         "research/hypotheses/H4-excess-repetition.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Codex",
@@ -264,7 +307,7 @@
         "results/20261220-163739-h4-review/report.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Codex",
@@ -285,7 +328,7 @@
         "studio/research/hypotheses/structure.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Claude",
@@ -306,7 +349,7 @@
         "results/20261220-155304-recurrence/report.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Claude",
@@ -335,7 +378,7 @@
         "results/SUMMARY.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   },
   {
     "author": "Claude",
@@ -356,6 +399,6 @@
         "research/hypotheses/H3-hybrid.md"
       ]
     ],
-    "revision": "5aa5dbcd02c818e8167e6550fe31bd3d865bd2f6"
+    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
   }
 ]

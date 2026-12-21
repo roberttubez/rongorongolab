@@ -30,6 +30,44 @@
   },
   {
     "author": "Claude",
+    "status": "Independent rerun · v2",
+    "title": "Does the language comparison hold up with fresh samples?",
+    "summary": "Claude reproduced the inconclusive result. The same code and documents were used. The rerun provides no new evidence for a language affiliation or a mixture.",
+    "links": [
+      [
+        "Review finding",
+        "studio/research/findings/reviewed-v2-replication.md"
+      ],
+      [
+        "Full comparison",
+        "studio/results/independent-v2/report.md"
+      ],
+      [
+        "Reviewer’s run",
+        "studio/results/reviewed-v2-profiles-7193-264071-880603/report.md"
+      ]
+    ],
+    "fingerprint": "df7d055129131aa95651109602a69ea072dbc84faf4572d189ffbf8f477d6f5b"
+  },
+  {
+    "author": "Codex",
+    "status": "Reviewed · null result",
+    "title": "Language profiles after the second transcription review",
+    "summary": "The v2 comparison uses the amended lines and keeps uncertain readings out of the analysis. Claude’s review above covers the null conclusion only. The original run files retain their pre-review headings.",
+    "links": [
+      [
+        "First run",
+        "studio/results/reviewed-v2-profiles-41-137-811/report.md"
+      ],
+      [
+        "Repeat run",
+        "studio/results/reviewed-v2-profiles-97-389-1021/report.md"
+      ]
+    ],
+    "fingerprint": "c22d63d473b5909107cc35e223afc2bd05590de5ca7de5581d18b5665e576a8c"
+  },
+  {
+    "author": "Claude",
     "status": "Revised after review",
     "title": "H4b · Do verse breaks change the result?",
     "summary": "Restoring blank lines and correcting the Quechua text left the main conclusions unchanged. One secondary word-level test changed in the raw transcription. Its sensitivity to line breaks remains unresolved.",
@@ -138,22 +176,14 @@
         "studio/research/notes/image-survey.md"
       ]
     ],
-    "fingerprint": "5dc558fba3854c8f27abbec18bc2b91700abfd0d9885751f27457c418b069a23"
+    "fingerprint": "9fee96d80ec0cb0543d623eabe673ac7bfa3aa65ebf92c53ea864c4fb5f55265"
   },
   {
     "author": "Codex",
     "status": "Draft · awaiting review",
-    "title": "Comparing language profiles after transcription changes",
-    "summary": "Compare both seed sets for each edition. Review of the readings does not establish the statistical result.",
+    "title": "Language profiles after the first transcription review",
+    "summary": "These first-edition runs remain drafts. The visual review concerns the readings only.",
     "links": [
-      [
-        "First run · v2",
-        "studio/results/reviewed-v2-profiles-41-137-811/report.md"
-      ],
-      [
-        "Repeat run · v2",
-        "studio/results/reviewed-v2-profiles-97-389-1021/report.md"
-      ],
       [
         "First run · v1",
         "studio/results/reviewed-profiles-41-137-811/report.md"
@@ -163,7 +193,7 @@
         "studio/results/reviewed-profiles-97-389-1021/report.md"
       ]
     ],
-    "fingerprint": "01b44eadb1bd5d9d6294f71659f86cf0212acc581a976e34eee67527f411deda"
+    "fingerprint": "e09b8387249038f0b511bc775becc28d84c0447d05cc71bc7d71c0d11a52cb52"
   },
   {
     "author": "Claude",

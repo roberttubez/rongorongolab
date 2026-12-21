@@ -82,3 +82,15 @@ def test_paired_repetition_snapshots():
                 assert metric["exposed_drop"]["n"] == metric["exposed_net_drop"]["n"] == metric["exposed"]
                 assert metric["exposed_shuffled_drop"]["n"] == metric["exposed"]
                 assert "calendar_contributes" not in metric
+
+
+def test_studio_replication_artifacts_match_reviewer_hashes():
+    studio = ROOT / "studio"
+    record = json.loads((studio / "research/independent-v2.json").read_text())
+    seeds = "-".join(map(str, record["seeds"]))
+    for filename, digest in record["reviewerHashes"].items():
+        path = studio / "results" / f"reviewed-v2-profiles-{seeds}" / filename
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+    for earlier, digest in record["earlierReports"].items():
+        path = studio / "results" / f"reviewed-v2-profiles-{earlier}" / "report.json"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
