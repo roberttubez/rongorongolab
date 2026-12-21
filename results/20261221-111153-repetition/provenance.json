@@ -1,0 +1,60 @@
+{
+  "created": "2026-12-21T10:11:53+00:00",
+  "rongolab_version": "0.1.0",
+  "git_commit": "6c04a5fc8de6220705f76eddf711caaf26ffb082",
+  "git_dirty": false,
+  "data_fingerprint": "0a2dfb3c16838564",
+  "python": "3.13.18",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "config": {
+    "seed": 5,
+    "n_tokens": 1500,
+    "n_chunks": 6,
+    "n_boot": 1000,
+    "n_boot_loo": 300,
+    "quick": false,
+    "calendar": [
+      "Ca6",
+      "Ca7",
+      "Ca8",
+      "Ca9"
+    ],
+    "k2_sampling": "same_windows_exposure_v2",
+    "tablets": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "N",
+      "P",
+      "R",
+      "S"
+    ],
+    "genre_refs": [
+      "rap",
+      "mri_chant",
+      "haw_chant",
+      "quz_ritual",
+      "fin_chant"
+    ],
+    "udhr_refs": [
+      "mri",
+      "tah",
+      "haw",
+      "rar",
+      "smo",
+      "ton",
+      "quz",
+      "quy",
+      "ayr",
+      "arn",
+      "gug",
+      "fin",
+      "eus",
+      "tur",
+      "jpn"
+    ]
+  }
+}

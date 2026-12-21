@@ -177,12 +177,14 @@ Reading:
   Polynesian chants from the control. This weakens the v0.1 Polynesian vote in raw and clean, where it depended
   on the repetition features; in simple the vote never did. The plain repeat rates are not covered: for AA the
   tablets are close to the Polynesian texts and above all others. That was seen after the run, is confounded with
-  inventory size and has not been tested (added 2026-12-21, not reviewed by Codex; details in the finding).
+  inventory size and has not been tested (added 2026-12-21, numbers
+  [checked by Codex](../reviews/2026-12-21-H4b-seeds345.md); details in the finding).
 
-Re-run with the registered blank-line boundaries and fixed Quechua cleaning (added 2026-12-21, not reviewed by
-Codex; [design](H4b-boundary-sensitivity.md), [finding](../findings/2026-12-21-H4b-boundary-rerun.md)): every
-decision above stands except K5 in raw. That one sits at its cut: "yes" in 34 of 40 further seeds, with the original
-texts too.
+Re-run with the registered blank-line boundaries and fixed Quechua cleaning (added 2026-12-21,
+[reviewed by Codex](../reviews/2026-12-21-H4b-seeds345.md); [design](H4b-boundary-sensitivity.md),
+[finding](../findings/2026-12-21-H4b-boundary-rerun.md)): every decision above stands except K5 in raw. That one is
+marginal: in two batches of 40 further seeds it is "yes" in 34 and 31 with the original texts, and in 33 and 28 with
+the changed ones. An effect of the line breaks on K5 is not excluded.
 
 Note on wording (added after Codex's review): `rep2` counts the same sign two positions later, so ABA
 and AAA both qualify. This corrects the original shorthand “ABAB”.

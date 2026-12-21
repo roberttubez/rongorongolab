@@ -1,0 +1,371 @@
+{
+  "20261221-110619-repetition-boundary": {
+    "clean_run": "20261221-111034-repetition-boundary",
+    "matching_sha256": {
+      "report.md": "bf38733b671024ca97584e2ceea7703fbb3eae18234da459452ed65341406b12",
+      "boundary.json": "8ad243b930d0129651ed17a97f9310f7ba3164c40cf8b333748602e5364bc0fe",
+      "replicates-changed.json": "dbc7f2c8e3bd9bafb101bb93ef668cf264c17ce86abcf885611af4384e56e2f4"
+    },
+    "first_pass_provenance": {
+      "created": "2026-12-21T10:06:19+00:00",
+      "rongolab_version": "0.1.0",
+      "git_commit": "6c04a5fc8de6220705f76eddf711caaf26ffb082",
+      "git_dirty": true,
+      "data_fingerprint": "0a2dfb3c16838564",
+      "python": "3.13.18",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "config": {
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "n_tokens": 1500,
+        "n_chunks": 6,
+        "n_boot": 1000,
+        "quick": false,
+        "arms": {
+          "original": {
+            "blank_breaks": false,
+            "fix_cleaning": false
+          },
+          "blank": {
+            "blank_breaks": true,
+            "fix_cleaning": false
+          },
+          "cleaning": {
+            "blank_breaks": false,
+            "fix_cleaning": true
+          },
+          "both": {
+            "blank_breaks": true,
+            "fix_cleaning": true
+          }
+        },
+        "primary_arm": "both",
+        "design": "research/hypotheses/H4b-boundary-sensitivity.md",
+        "design_sha256": "3a588540acfc4d18a0320010d1bd3b5718cd51e813f353c2bf3f866fa6932419"
+      }
+    }
+  },
+  "20261221-110657-repetition-boundary": {
+    "clean_run": "20261221-111106-repetition-boundary",
+    "matching_sha256": {
+      "report.md": "40d23a5ba0d1951d4a9a1df03f76c45e09d1db6baa3dfe7aa780fddae8c44914",
+      "boundary.json": "2dec13364719106b866c4e6d0aa4862db2e1ff8e040be79fd42155e5e041622a",
+      "replicates-changed.json": "ef2b2308e5872723becc6ca89715b9888458cc9bc78d4e46e060d9fd2b9fb5eb"
+    },
+    "first_pass_provenance": {
+      "created": "2026-12-21T10:06:57+00:00",
+      "rongolab_version": "0.1.0",
+      "git_commit": "6c04a5fc8de6220705f76eddf711caaf26ffb082",
+      "git_dirty": true,
+      "data_fingerprint": "0a2dfb3c16838564",
+      "python": "3.13.18",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "config": {
+        "seeds": [
+          3,
+          4,
+          5
+        ],
+        "n_tokens": 1500,
+        "n_chunks": 6,
+        "n_boot": 1000,
+        "quick": false,
+        "arms": {
+          "original": {
+            "blank_breaks": false,
+            "fix_cleaning": false
+          },
+          "blank": {
+            "blank_breaks": true,
+            "fix_cleaning": false
+          },
+          "cleaning": {
+            "blank_breaks": false,
+            "fix_cleaning": true
+          },
+          "both": {
+            "blank_breaks": true,
+            "fix_cleaning": true
+          }
+        },
+        "primary_arm": "both",
+        "design": "research/hypotheses/H4b-boundary-sensitivity.md",
+        "design_sha256": "3a588540acfc4d18a0320010d1bd3b5718cd51e813f353c2bf3f866fa6932419"
+      }
+    }
+  },
+  "20261221-110733-repetition": {
+    "clean_run": "20261221-111138-repetition",
+    "matching_sha256": {
+      "replicates.json": "19bfdcf11cd018d7a60e4a662d2cff71eafa205cdccbd5c8530eeb2abbda81ad",
+      "report.md": "55e2bfed693b6049f008130a6635992080714f5412c90693efc91b0870addd60",
+      "repetition.json": "5f7224166dd0743db5a8fdf3cb75124dfa1b4a5cb30732c3fca0d995a803928f"
+    },
+    "first_pass_provenance": {
+      "created": "2026-12-21T10:07:33+00:00",
+      "rongolab_version": "0.1.0",
+      "git_commit": "6c04a5fc8de6220705f76eddf711caaf26ffb082",
+      "git_dirty": true,
+      "data_fingerprint": "0a2dfb3c16838564",
+      "python": "3.13.18",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "config": {
+        "seed": 3,
+        "n_tokens": 1500,
+        "n_chunks": 6,
+        "n_boot": 1000,
+        "n_boot_loo": 300,
+        "quick": false,
+        "calendar": [
+          "Ca6",
+          "Ca7",
+          "Ca8",
+          "Ca9"
+        ],
+        "k2_sampling": "same_windows_exposure_v2",
+        "tablets": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "G",
+          "N",
+          "P",
+          "R",
+          "S"
+        ],
+        "genre_refs": [
+          "rap",
+          "mri_chant",
+          "haw_chant",
+          "quz_ritual",
+          "fin_chant"
+        ],
+        "udhr_refs": [
+          "mri",
+          "tah",
+          "haw",
+          "rar",
+          "smo",
+          "ton",
+          "quz",
+          "quy",
+          "ayr",
+          "arn",
+          "gug",
+          "fin",
+          "eus",
+          "tur",
+          "jpn"
+        ]
+      }
+    }
+  },
+  "20261221-110742-repetition": {
+    "clean_run": "20261221-111145-repetition",
+    "matching_sha256": {
+      "replicates.json": "d70d4033d0649a182350f902e096bcc3f79221e75356093a2acf398e75cd2df1",
+      "report.md": "cc09416bb003fa78906b28228d9ad1c72b4cff3140fdf26449120150e4ddcd8b",
+      "repetition.json": "471cfd594290e3c5b29326f581837e37c3b6c85f106a4a3bcf8abd8888939ffe"
+    },
+    "first_pass_provenance": {
+      "created": "2026-12-21T10:07:42+00:00",
+      "rongolab_version": "0.1.0",
+      "git_commit": "6c04a5fc8de6220705f76eddf711caaf26ffb082",
+      "git_dirty": true,
+      "data_fingerprint": "0a2dfb3c16838564",
+      "python": "3.13.18",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "config": {
+        "seed": 4,
+        "n_tokens": 1500,
+        "n_chunks": 6,
+        "n_boot": 1000,
+        "n_boot_loo": 300,
+        "quick": false,
+        "calendar": [
+          "Ca6",
+          "Ca7",
+          "Ca8",
+          "Ca9"
+        ],
+        "k2_sampling": "same_windows_exposure_v2",
+        "tablets": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "G",
+          "N",
+          "P",
+          "R",
+          "S"
+        ],
+        "genre_refs": [
+          "rap",
+          "mri_chant",
+          "haw_chant",
+          "quz_ritual",
+          "fin_chant"
+        ],
+        "udhr_refs": [
+          "mri",
+          "tah",
+          "haw",
+          "rar",
+          "smo",
+          "ton",
+          "quz",
+          "quy",
+          "ayr",
+          "arn",
+          "gug",
+          "fin",
+          "eus",
+          "tur",
+          "jpn"
+        ]
+      }
+    }
+  },
+  "20261221-110751-repetition": {
+    "clean_run": "20261221-111153-repetition",
+    "matching_sha256": {
+      "replicates.json": "953a373e2bec2b98d59766c6071e139295bfd6036ff722276b0318dac0ca536e",
+      "report.md": "de6ffc7ff0277b080cf3df50b4b91b3cc34e6f34939c8be5c6aa6d2c2a1f2845",
+      "repetition.json": "a1d789f91e0fef63261c66433897ea958f4f3cddaccbbf26d0025a2b7ce0e4a8"
+    },
+    "first_pass_provenance": {
+      "created": "2026-12-21T10:07:51+00:00",
+      "rongolab_version": "0.1.0",
+      "git_commit": "6c04a5fc8de6220705f76eddf711caaf26ffb082",
+      "git_dirty": true,
+      "data_fingerprint": "0a2dfb3c16838564",
+      "python": "3.13.18",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "config": {
+        "seed": 5,
+        "n_tokens": 1500,
+        "n_chunks": 6,
+        "n_boot": 1000,
+        "n_boot_loo": 300,
+        "quick": false,
+        "calendar": [
+          "Ca6",
+          "Ca7",
+          "Ca8",
+          "Ca9"
+        ],
+        "k2_sampling": "same_windows_exposure_v2",
+        "tablets": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "G",
+          "N",
+          "P",
+          "R",
+          "S"
+        ],
+        "genre_refs": [
+          "rap",
+          "mri_chant",
+          "haw_chant",
+          "quz_ritual",
+          "fin_chant"
+        ],
+        "udhr_refs": [
+          "mri",
+          "tah",
+          "haw",
+          "rar",
+          "smo",
+          "ton",
+          "quz",
+          "quy",
+          "ayr",
+          "arn",
+          "gug",
+          "fin",
+          "eus",
+          "tur",
+          "jpn"
+        ]
+      }
+    }
+  },
+  "20261221-110800-k5-margin": {
+    "clean_run": "20261221-111200-k5-margin",
+    "matching_sha256": {
+      "report.md": "37843867a159a2f807f500c2c8e0d3ab47382ade7f6cfb25f7f86fbc637eee8f",
+      "k5_margin.json": "18b0a39109150d9872f632283f22ab0b6cfad11ebf43e5a2e1a1b0e4e048d451"
+    },
+    "first_pass_provenance": {
+      "created": "2026-12-21T10:08:00+00:00",
+      "rongolab_version": "0.1.0",
+      "git_commit": "6c04a5fc8de6220705f76eddf711caaf26ffb082",
+      "git_dirty": true,
+      "data_fingerprint": "0a2dfb3c16838564",
+      "python": "3.13.18",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "config": {
+        "seeds": [
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239
+        ],
+        "n_tokens": 1500,
+        "n_chunks": 6,
+        "n_boot": 1000,
+        "post_hoc": true,
+        "transcription": "raw",
+        "text": "fin_chant",
+        "unit": "word"
+      }
+    }
+  }
+}
