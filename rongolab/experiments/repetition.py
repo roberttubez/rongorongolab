@@ -3,7 +3,7 @@
 The measures are the repetition features of Test A (``rep1_excess``, ``rep2_excess``: how often a
 sign is followed by itself at distance 1 or 2, relative to the chance that two random tokens are
 identical), plus ``long_run_share`` (share of identical neighbours that sit in runs of 3+).
-The pre-registered design and decision rules are in research/hypotheses/H4-excess-repetition.md.
+The original design and decision rules are in research/hypotheses/H4-excess-repetition.md.
 
 Every text is measured on length-matched 1,500-token pseudo-texts, each made of six contiguous
 windows taken at random positions (moving-block bootstrap; local structure is kept inside a
@@ -135,17 +135,23 @@ class Sampler:
         if not self.words:
             raise ValueError(f"empty corpus {corpus.name}")
 
-    def window(self, n_units: int, rng: random.Random) -> list[list[tuple[str, ...]]]:
+    def window(self, n_units: int, rng: random.Random, *, indices: list[int] | None = None) -> list[list[tuple[str, ...]]]:
         """``n_units`` consecutive units from a random word on; line breaks (and the wrap from the
         end of the text to its start) are kept as breaks."""
         words, n = self.words, len(self.words)
         i = rng.randrange(n)
         out: list[list[tuple[str, ...]]] = [[]]
+        if n_units <= 0:
+            return []
+        if indices is not None:
+            indices.append(words[i][0])
         prev, got, first = words[i][0], 0, True
         while got < n_units:
             li, w = words[i]
             if not first and (li != prev or i == 0):
                 out.append([])
+                if indices is not None:
+                    indices.append(li)
             prev, first = li, False
             take = w[: n_units - got]
             out[-1].append(take)
@@ -153,11 +159,11 @@ class Sampler:
             i = (i + 1) % n
         return [l for l in out if l]
 
-    def replicate(self, n_tokens: int, n_chunks: int, rng: random.Random) -> list[list[tuple[str, ...]]]:
+    def replicate(self, n_tokens: int, n_chunks: int, rng: random.Random, *, indices: list[int] | None = None) -> list[list[tuple[str, ...]]]:
         sizes = [n_tokens // n_chunks + (k < n_tokens % n_chunks) for k in range(n_chunks)]
         lines: list[list[tuple[str, ...]]] = []
         for s in sizes:
-            lines.extend(self.window(s, rng))
+            lines.extend(self.window(s, rng, indices=indices))
         return lines
 
 
@@ -214,11 +220,27 @@ def run_job(job: Job, n_tokens: int, n_chunks: int) -> dict:
     real = {k: [] for k in KEYS}
     shuf = {k: [] for k in KEYS}
     dist = {k: [] for k in KEYS} if job.distort else None
+    # K2 changes only the selected lines within each draw. Never refill a removed
+    # line from a different part of the corpus. Preserve zero-exposure pairs.
+    match = job.kind == "tablets" and job.condition == "unmasked"
+    if match:
+        removed = {i for i, lid in enumerate(corpus.meta["line_ids"]) if lid in CALENDAR}
+        matched = {k: [] for k in PRIMARY}
+        matched_null = {k: [] for k in PRIMARY}
+        exposure = []
     for _ in range(job.n_boot):
-        lines = sampler.replicate(n_tokens, n_chunks, rng)
+        indices = [] if match else None
+        lines = sampler.replicate(n_tokens, n_chunks, rng, indices=indices)
         units = unit_lines(lines)
-        for store, stats in ((real, rep_stats(units)),
-                             (shuf, rep_stats(shuffle_within_lines(units, rng)))):
+        shuffled = shuffle_within_lines(units, rng)
+        if match:
+            keep = [i for i, li in enumerate(indices) if li not in removed]
+            exposure.append(len(keep) != len(indices))
+            for target, source in ((matched, units), (matched_null, shuffled)):
+                stats = rep_stats([source[i] for i in keep])
+                for k in PRIMARY:
+                    target[k].append(stats[k])
+        for store, stats in ((real, rep_stats(units)), (shuf, rep_stats(shuffled))):
             for k in KEYS:
                 store[k].append(stats[k])
         if dist is not None:
@@ -232,7 +254,8 @@ def run_job(job: Job, n_tokens: int, n_chunks: int) -> dict:
     invariant = all((math.isnan(plain[k]) and math.isnan(ciph[k])) or
                     math.isclose(plain[k], ciph[k], rel_tol=1e-9) for k in KEYS)
     units_all = [u for l in corpus.unit_lines() for u in l if u != GAP]
-    return {"key": job.key, "real": real, "shuffled": shuf, "distorted": dist,
+    paired_data = {"matched": matched, "matched_null": matched_null, "exposure": exposure} if match else {}
+    return {**paired_data, "key": job.key, "real": real, "shuffled": shuf, "distorted": dist,
             "n_tokens_text": len(units_all), "n_types_text": len(set(units_all)),
             "n_lines_text": len(corpus.lines), "substitution_invariant": invariant}
 
@@ -255,7 +278,7 @@ def interval(a) -> dict:
 
 
 def paired(a, b, op: str) -> dict:
-    """Ratio or difference of two independent replicate series, pairwise, with 95% interval and
+    """Ratio or difference of two aligned replicate series, pairwise, with 95% interval and
     P(a >= b)."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     m = min(a.size, b.size)
@@ -288,10 +311,10 @@ def _overlaps(a: dict, b: dict) -> bool:
 
 
 def decide(raw: dict[str, dict], summ: dict[str, dict], version: str) -> dict:
-    """Apply the pre-registered decision rules (H4 file) to one transcription."""
+    """Apply the documented decision rules (H4 file) to one transcription."""
     t_key = f"tablets/{version}/unmasked"
     m_key = f"tablets/{version}/calendar_masked"
-    tab, msk = raw[t_key]["real"], raw[m_key]["real"]
+    tab = raw[t_key]["real"]
     syl_refs = [f"ref/{c}/syllable" for c in GENRE_REFS + UDHR_REFS]
     d: dict = {}
 
@@ -321,10 +344,21 @@ def decide(raw: dict[str, dict], summ: dict[str, dict], version: str) -> dict:
     k2 = {}
     for k in PRIMARY:
         top = max(syl_refs, key=lambda r: summ[r][k]["hi"])
-        drop = paired(tab[k], msk[k], "diff")
-        k2[k] = {"drop": drop, "most_repetitive_ref": top.split("/")[1],
-                 "calendar_contributes": drop["lo"] > 0 or drop["hi"] < 0,
-                 "calendar_explains": _overlaps(summ[m_key][k], summ[top][k])}
+        draws = raw[t_key]
+        exposed = np.asarray(draws["exposure"], dtype=bool)
+        delta = np.subtract(tab[k], draws["matched"][k])
+        null = np.subtract(draws["shuffled"][k], draws["matched_null"][k])
+        # Unexposed draws are structural zeros. Keep them in the population
+        # summary, never as evidence against a change in the passage itself.
+        k2[k] = {
+            "drop": interval(delta), "shuffled_drop": interval(null),
+            "exposed": int(exposed.sum()),
+            "exposed_drop": interval(delta[exposed]),
+            "exposed_shuffled_drop": interval(null[exposed]),
+            "exposed_net_drop": interval((delta - null)[exposed]),
+            "most_repetitive_ref": top.split("/")[1],
+            "masked_reference_overlap": _overlaps(summ[m_key][k], summ[top][k]),
+        }
     d["K2"] = k2
 
     # K3: atypicality persists after masking
@@ -379,6 +413,7 @@ def run_repetition(seed: int = 0, n_tokens: int = 1500, n_chunks: int = 6, n_boo
         n_boot, n_boot_loo = 60, 30
     cfg = dict(seed=seed, n_tokens=n_tokens, n_chunks=n_chunks, n_boot=n_boot,
                n_boot_loo=n_boot_loo, quick=quick, calendar=list(CALENDAR),
+               k2_sampling="same_windows_exposure_v2",
                tablets=DEFAULT_SUBSET, genre_refs=list(GENRE_REFS), udhr_refs=list(UDHR_REFS))
     run = new_run("repetition", cfg)
     jobs = make_jobs(seed, n_boot, n_boot_loo)
@@ -389,8 +424,10 @@ def run_repetition(seed: int = 0, n_tokens: int = 1500, n_chunks: int = 6, n_boo
     out = {"config": cfg, "keys": list(KEYS), "summary": summ, "decisions": decisions,
            "ratios": ratio_table(raw), "texts": _text_info()}
     save(run, "repetition.json", _jsonable(out))
-    save(run, "replicates.json", _jsonable({k: {"real": r["real"], "shuffled": r["shuffled"],
-                                                 "distorted": r["distorted"]} for k, r in raw.items()}))
+    fields = ("real", "shuffled", "distorted", "matched", "matched_null", "exposure")
+    save(run, "replicates.json", _jsonable({
+        k: {f: r[f] for f in fields if f in r} for k, r in raw.items()
+    }))
     save(run, "report.md", report(out))
     mark_latest(run, "repetition")
     return str(run)
@@ -464,7 +501,7 @@ def report(out: dict) -> str:
           f"Seed {cfg['seed']}. Each value is the median and 95% interval over {cfg['n_boot']} "
           f"pseudo-texts of {cfg['n_tokens']} tokens ({cfg['n_chunks']} random contiguous windows). "
           "Tablets: glyph tokens of the default subset (A B C D E G N P R S); languages: syllables. "
-          "Pre-registered design and rules: `research/hypotheses/H4-excess-repetition.md`.", "",
+          "Design and deviations: `research/hypotheses/H4-excess-repetition.md`.", "",
           "`rep1_excess` / `rep2_excess`: P(sign repeated at distance 1 / 2) over the chance that "
           "two random tokens are identical (1 = chance). `long_run_share`: share of identical "
           "neighbours inside runs of 3+ signs. `adjacency`: the value over its value after "
@@ -528,7 +565,15 @@ def report(out: dict) -> str:
         f"{c} {summ[f'ref/{c}/word']['rep1_excess']['median']:.2f}/"
         f"{summ[f'ref/{c}/word']['rep2_excess']['median']:.2f}" for c in UDHR_REFS) + "."]
 
-    md += ["", "## 6. Pre-registered decision rules", ""]
+    md += ["", "## 6. Decision rules and paired K2 sensitivity analysis", "",
+           "K2 drops use the same windows before and after removing Ca6–Ca9 without refilling. "
+           "Draws missing these lines count as zero change, so the median may be zero even if the "
+           "passage matters. For draws touching the passage, the net drop subtracts the same "
+           "draw's within-line shuffled drop. These are descriptive 95% ranges over resampled "
+           "windows. Repeated draws of one passage cannot establish a calendar effect. "
+           "Reference overlap uses a separate length-matched sample and cannot establish causation. "
+           "Blank lines do not split the genre texts as originally proposed. The raw K5 decision "
+           "varied across the original seeds. Treat both tests as exploratory.", ""]
     for v in VERSIONS:
         d = dec[v]
         md += [f"### {v}", "",
@@ -544,9 +589,13 @@ def report(out: dict) -> str:
                ]
         for k in PRIMARY:
             k2 = d["K2"][k]
-            md.append(f"* **K2** {k}: drop when Ca6–Ca9 are masked {_f(k2['drop'])}; contributes: "
-                      f"{_yn(k2['calendar_contributes'])}; explains (masked overlaps the most repetitive "
-                      f"reference, {k2['most_repetitive_ref']}): {_yn(k2['calendar_explains'])}.")
+            md.append(f"* **K2** {k}: paired drop {_f(k2['drop'])}, shuffled drop "
+                      f"{_f(k2['shuffled_drop'])}, draws containing calendar lines "
+                      f"{k2['exposed']}/{cfg['n_boot']}. Among those draws, drop "
+                      f"{_f(k2['exposed_drop'])}, shuffled drop {_f(k2['exposed_shuffled_drop'])}, "
+                      f"paired net drop {_f(k2['exposed_net_drop'])} "
+                      f"(n={k2['exposed_net_drop']['n']}). Masked overlap with "
+                      f"{k2['most_repetitive_ref']} ({_yn(k2['masked_reference_overlap'])}).")
         md.append(f"* **K3** (atypical after masking, above every reference): rep1 "
                   f"{_yn(d['K3']['rep1_excess']['persists'])} (masked lower {d['K3']['rep1_excess']['masked_lo']:.2f} vs "
                   f"max reference upper {d['K3']['rep1_excess']['max_ref_hi']:.2f}), rep2 "

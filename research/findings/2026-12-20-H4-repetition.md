@@ -44,8 +44,10 @@ Written by Claude. Numbers come from the runs below.
 * [`results/20261220-163739-h4-review`](../../results/20261220-163739-h4-review/report.md): Codex's audit of all
   three seeds.
 
+The original analysis used independent draws for the calendar comparison. Reproduce it at `2eb75e6`. The later [paired comparison](../../results/20261220-221951-repetition/report.md) and [repeat](../../results/20261220-222000-repetition/report.md) are outside the scope of this review.
+
 **Command:** `bin/rongolab repetition --seed 0`. **Design and kill criteria:**
-[`research/hypotheses/H4-excess-repetition.md`](../hypotheses/H4-excess-repetition.md), written before the run.
+[`research/hypotheses/H4-excess-repetition.md`](../hypotheses/H4-excess-repetition.md).
 The design and the outcome were committed together (`2443e5b`), so git alone cannot show when the design was
 frozen.
 

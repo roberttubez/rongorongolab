@@ -1,0 +1,24 @@
+{
+  "sourceSHA256": "75119e5405e4388856cdd5bda6f8c27bcf3180014b66650455996c363b176533",
+  "input": "Studio-normalized lines, supplied identically to both calculations",
+  "samples": 39,
+  "maxAbsError": {
+    "h1": 3.552713678800501e-15,
+    "h_cond": 2.6645352591003757e-15,
+    "redundancy": 5.551115123125783e-16,
+    "evenness": 4.440892098500626e-16,
+    "log_types": 0,
+    "hapax_frac": 0,
+    "top10_cov": 0,
+    "top50_cov": 0,
+    "zipf_slope": 2.4424906541753444e-15,
+    "rep1": 0,
+    "rep2": 0,
+    "rep1_excess": 8.881784197001252e-16,
+    "rep2_excess": 3.552713678800501e-15,
+    "rep3gram": 5.551115123125783e-17,
+    "rep5gram": 5.551115123125783e-17
+  },
+  "tolerance": 1e-10,
+  "passed": true
+}

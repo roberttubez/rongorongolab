@@ -136,6 +136,11 @@ def _fake_raw(tab: float, masked: float, refs: dict[str, float], n: int = 300, s
         for unit in ("syllable", "word"):
             raw[f"ref/{c}/{unit}"] = {"real": series(refs.get(c, 0.5)), "shuffled": series(1.0),
                                       "distorted": series(0.5) if unit == "syllable" else None}
+    # Synthetic K2 pairs use the same index in the two known series.
+    for v in VERSIONS:
+        raw[f"tablets/{v}/unmasked"].update(
+            matched=raw[f"tablets/{v}/calendar_masked"]["real"],
+            matched_null=raw[f"tablets/{v}/calendar_masked"]["shuffled"], exposure=[True] * n)
     for r in raw.values():
         r.update(n_tokens_text=1, n_types_text=1, n_lines_text=1, substitution_invariant=True)
     return raw
@@ -147,8 +152,8 @@ def test_decision_rules_kill_genre_when_genre_texts_stay_low():
     assert d["K1"]["genre_rejected_by_SA"] and d["K1"]["genre_rejected_by_control"]
     assert not d["S1"]["genre_sufficient"]
     assert d["K3"]["persists_any"]
-    assert d["K2"]["rep2_excess"]["calendar_contributes"]
-    assert not d["K2"]["rep2_excess"]["calendar_explains"]
+    assert d["K2"]["rep2_excess"]["exposed_drop"]["lo"] > 0
+    assert not d["K2"]["rep2_excess"]["masked_reference_overlap"]
 
 
 def test_decision_rules_accept_genre_when_a_control_chant_matches():
@@ -194,6 +199,50 @@ def test_genre_corpora_load_and_are_large_enough():
         assert c.n_tokens() > 15000, code
         assert c.group == {"mri_chant": "polynesian", "haw_chant": "polynesian",
                            "quz_ritual": "south_american", "fin_chant": "control"}[code]
+
+@pytest.mark.parametrize("planted", [False, True])
+def test_k2_detects_planted_calendar_with_matched_windows(monkeypatch, planted):
+    from rongolab.experiments import repetition as rep
+
+    # Each full-length draw contains the same background in both arms.
+    # A planted line has many short runs of different signs.
+    background = [(str(i % 10),) for i in range(100)]
+    passage = [(str(i // 10),) for i in range(100)]
+    ids = ["A1", "Ca6" if planted else "A2", "B1"]
+    corpus = Corpus("synthetic", "rongorongo", [background, passage, background], {"line_ids": ids})
+    monkeypatch.setattr(rep, "job_corpus", lambda *_: corpus)
+    job = rep.Job("tablets", "raw", "unmasked", 100, False, 71)
+    result = rep.run_job(job, 300, 1)
+    raw = _fake_raw(2, 2, {}, n=100)
+    raw[job.key] = result
+    decision = decide(raw, summarise(raw), "raw")["K2"]
+    for k in rep.PRIMARY:
+        assert decision[k]["exposed_drop"]["n"] == (100 if planted else 0)
+        assert decision[k]["exposed"] == (100 if planted else 0)
+        if planted:
+            assert decision[k]["drop"]["lo"] > 0
+            assert result["matched"][k] == [0] * 100
+        else:
+            assert result["matched"][k] == result["real"][k]
+            assert result["matched_null"][k] == result["shuffled"][k]
+
+
+@pytest.mark.parametrize("shuffled_effect", [False, True])
+def test_sparse_exposure_separates_local_drop_from_shuffle(shuffled_effect):
+    raw = _fake_raw(2, 2, {}, n=100)
+    draws = raw["tablets/raw/unmasked"]
+    draws["exposure"] = [i % 4 == 0 for i in range(100)]
+    for k in ("rep1_excess", "rep2_excess"):
+        draws["real"][k] = [4 if hit else 2 for hit in draws["exposure"]]
+        draws["matched"][k] = [2] * 100
+        draws["shuffled"][k] = [3 if hit and shuffled_effect else 1 for hit in draws["exposure"]]
+        draws["matched_null"][k] = [1] * 100
+    for d in decide(raw, summarise(raw), "raw")["K2"].values():
+        assert d["drop"]["median"] == 0
+        assert d["exposed"] == d["exposed_net_drop"]["n"] == 25
+        assert d["exposed_drop"]["lo"] == 2
+        assert d["exposed_net_drop"]["median"] == (0 if shuffled_effect else 2)
+        assert "calendar_contributes" not in d
 
 
 # --- H4b: registered blank-line boundaries and Quechua cleaning ------------------------------
@@ -310,6 +359,21 @@ def test_b5_shuffle_claim_compares_bounds():
     assert out["raw"]["stands"] and out["raw"]["per_seed"] == [True, True, False]
     assert out["raw"]["top_ref"] == ["b", "b", "b"]
     assert not shuffle_claim([summ(2.0, 2.5)] * 3)["raw"]["stands"]
+
+
+@pytest.mark.parametrize("masked, contributes, explains", [(1.0, True, True), (6.0, False, False)])
+def test_h4b_applies_h4s_original_calendar_rule(masked, contributes, explains):
+    """`decide` now gives no yes/no answer on the calendar; H4b's frozen design still needs the registered one."""
+    from rongolab.experiments.boundary import flags, h4_decisions
+    raw = _fake_raw(tab=6.0, masked=masked, refs={"rap": 1.0})
+    out = h4_decisions(raw, summarise(raw))
+    assert set(out) == {"raw", "clean", "simple"}
+    for d in out.values():
+        for k in ("rep1_excess", "rep2_excess"):
+            assert d["K2"][k]["calendar_contributes"] is contributes
+            assert d["K2"][k]["calendar_explains"] is explains
+        assert isinstance(d["rule4"]["control_does_as_well"], bool)
+    assert len(flags(out)) == 81  # the yes/no results compared in the stored H4b run
 
 
 def test_replay_check_finds_a_changed_text():

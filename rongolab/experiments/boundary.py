@@ -19,8 +19,8 @@ from ..corpus.rongorongo import VERSIONS
 from ..paths import RESULTS, ROOT
 from ..results import mark_latest, new_run, save
 from .common import pmap
-from .repetition import (GENRE_REFS, PRIMARY, UDHR_REFS, Job, _benchmark_line, _f, _jsonable, _yn,
-                         decide, interval, make_jobs, run_job, summarise)
+from .repetition import (GENRE_REFS, PRIMARY, UDHR_REFS, Job, _benchmark_line, _f, _jsonable, _overlaps,
+                         _yn, decide, interval, make_jobs, paired, run_job, summarise)
 
 DESIGN = ROOT / "research" / "hypotheses" / "H4b-boundary-sensitivity.md"
 ARMS = {  # arm -> variant of the genre texts
@@ -96,6 +96,27 @@ def shuffle_claim(summs: list[dict]) -> dict:
         out[v] = {"stands": _majority(per_seed), "per_seed": per_seed, "tablets_lo": los,
                   "top_ref": tops, "top_ref_hi": his}
     return out
+
+
+def original_k2(raw: dict[str, dict], summ: dict[str, dict], version: str) -> dict:
+    """H4's calendar rule (K2) as registered, on independent draws with and without the calendar.
+    ``decide`` has since replaced it with a paired comparison that gives no yes/no answer. The H4b
+    design applies H4's rules unchanged, so the original is kept here."""
+    tab, masked = (f"tablets/{version}/{c}" for c in ("unmasked", "calendar_masked"))
+    out = {}
+    for k in PRIMARY:
+        top = max((f"ref/{c}/syllable" for c in REFS), key=lambda r: summ[r][k]["hi"])
+        drop = paired(raw[tab]["real"][k], raw[masked]["real"][k], "diff")
+        out[k] = {"drop": drop, "most_repetitive_ref": top.split("/")[1],
+                  "calendar_contributes": drop["lo"] > 0 or drop["hi"] < 0,
+                  "calendar_explains": _overlaps(summ[masked][k], summ[top][k])}
+    return out
+
+
+def h4_decisions(raw: dict[str, dict], summ: dict[str, dict]) -> dict:
+    """H4's registered decisions for every transcription."""
+    return with_rule4_flag({v: {**decide(raw, summ, v), "K2": original_k2(raw, summ, v)}
+                            for v in VERSIONS})
 
 
 def with_rule4_flag(d: dict) -> dict:
@@ -179,7 +200,7 @@ def run_boundary(seeds: tuple[int, ...] = (0, 1, 2), n_tokens: int = 1500, n_chu
             raw = {**base, **raws[arm]}
             s = summarise(raw)
             summ[arm].append(s)
-            dec[arm].append(with_rule4_flag({v: decide(raw, s, v) for v in VERSIONS}))
+            dec[arm].append(h4_decisions(raw, s))
             if arm != "original":
                 changed[f"{seed}|{arm}"] = {k: {x: r[x] for x in SERIES} for k, r in raws[arm].items()}
 

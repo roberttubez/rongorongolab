@@ -96,12 +96,11 @@ async function hero() {
 function shortAnswer() {
   const r = LAB.recurrence.versions.clean.all_tablets;
   const cross = r.top_cross_tablet[0];
-  $("#short").innerHTML = `<b>Short answer so far: no sign of a South American language.</b> A Polynesian lean shows up in
+  $("#short").innerHTML = `<b>The language comparison is inconclusive.</b> A Polynesian lean shows up in
     some versions of the transcription and disappears in others, so it is not reliable. The clearest fact is that the
     tablets repeat runs of signs far more often than chance. Copies of the same text share runs of up to
     ${r.horizontal.longest} signs, and tablets that are not copies share runs of up to ${cross.n}.${LAB.h4 ? ` Single signs
-    also come back close together far more than chance. Test H4 found that this does not point to any language and
-    shows no detectable effect of the calendar on tablet C; what causes it is still open.` : ""}`;
+    also come back close together far more than chance. The repetition measures in H4 do not single out a language family. The cause remains open.` : ""}`;
 }
 
 function answers() {
@@ -115,7 +114,7 @@ function answers() {
   const lolos = Object.values(tb).flatMap((c) => [c.zgain_group_ok_lolo?.mean, c.zgain_groupmean_ok_lolo?.mean]).filter((x) => x != null);
   const noRepSA = A.clean.without_repetition;
   const rows = [
-    ["Does it look like a South American language?", "No sign of it.",
+    ["Does it look like a South American language?", "No reliable match in these tests.",
      `Claude's Test A gave South American languages ${pct(maxSA)} of the vote in all three transcriptions. With the
       repetition measures left out, the clean transcription gave them ${pct(noRepSA.south_american)}, but the control
       languages got more (${pct(noRepSA.control)}) and the other two transcriptions do not repeat it.
@@ -136,12 +135,8 @@ function answers() {
      "Found by Codex. Not yet checked by Claude."],
     ["What stands out?", "Repetition.",
      `Runs of four or more signs come back far more often than in shuffled text, in every transcription, even with
-      copied texts left out. Tablets that are not copies of each other share runs of up to ${cross} signs. Reading up
-      and down between lines, nothing repeats more than chance.${LAB.h4 ? ` A related pattern, the same sign coming back
-      right away or two places later, was tested in H4: the calendar on tablet C shows no detectable effect and, in two of
-      three transcriptions, the chant genre does not explain it; the cause is still open
-      (<a href="#why">why the tablets repeat</a>).` : ""}`,
-     LAB.h4 ? "Found by Claude. Codex has checked the H4 part, not yet the long runs." : "Found by Claude. Not yet checked by Codex."],
+      copied texts left out. Tablets that are not copies of each other share runs of up to ${cross} signs. The estimated vertical alignments show no consistent excess over chance.${LAB.h4 ? ' <a href="#why">See how Claude tested the calendar and genre explanations.</a>' : ''}`,
+     "Found by Claude. Not yet checked by Codex."],
     ["Can the decipherment test tell language families apart?", "Not yet.",
      `On languages it was not built from, Claude's Test B picked the right family between ${pct(Math.min(...lolos))}
       and ${pct(Math.max(...lolos))} of the time, depending on the setup, where guessing gives 33%. So its Rongorongo
@@ -159,7 +154,7 @@ function duel() {
   const s = LAB.scoreboard;
   const total = s.duels.survived + s.duels.broken + s.duels.disputed;
   const mid = total === 0
-    ? "No duels have been run yet. They start when the lab server runs."
+    ? "No completed duels are recorded in this snapshot."
     : `${total} duel${total === 1 ? "" : "s"}: ${s.duels.survived} survived, ${s.duels.broken} broken, ${s.duels.disputed} waiting for a human.`;
   $("#score").innerHTML = `
     <div class="side claude"><span class="pts">${s.points.claude}</span><span class="name">Claude</span><span class="role">Lead researcher</span></div>
@@ -200,7 +195,7 @@ function duel() {
   let html = "";
   if (ma) {
     const maxErr = Math.max(...Object.values(ma.maxAbsError));
-    html += `<div class="catch"><div class="what">Claude's numbers hold up</div><div><p>Codex recomputed all 15 of
+    html += `<div class="catch"><div class="what">The two calculations agree</div><div><p>Codex recomputed all 15 of
       Claude's Test A measures with its own code on ${ma.samples} samples. They agree: the largest difference is
       ${maxErr.toExponential(1)}, which is rounding noise.</p></div></div>`;
   }
@@ -212,7 +207,7 @@ function duel() {
       numbers Claude does not pad to three digits. The clean and simple transcriptions match exactly. This is an open
       point against Claude for the next duel.</p>
       <details><summary>Show the ${diffs.length} places</summary><ul>${diffs.map((x) =>
-        `<li>Line ${esc(x.line)}, sign ${x.position + 1}: Claude reads <code>${esc(x.sibling)}</code>, Codex reads ${x.studio ? `<code>${esc(x.studio)}</code>` : "a gap"}</li>`).join("")}</ul></details>
+        `<li>Line ${esc(x.line)}, sign ${x.position}: Claude reads <code>${esc(x.sibling)}</code>, Codex reads ${x.studio ? `<code>${esc(x.studio)}</code>` : "a gap"}</li>`).join("")}</ul></details>
       </div></div>`;
   }
   $("#catches").innerHTML = html || "<p>No checks recorded yet.</p>";
@@ -492,17 +487,24 @@ function whyRepeat() {
   const polyName = (r) => esc(H4_NAMES[r.code] || (r.genre === "UDHR" ? `${r.name} prose` : r.name));
   const aboveHi = ["raw", "clean", "simple"].filter((v) => T[v].rep1.median > polyHi.rep1.median);
   const overlap = aboveHi.every((v) => T[v].rep1.ci95[0] <= polyHi.rep1.ci95[1]);
-  const k2 = D.raw.K2.rep2_excess.drop;
+  const k2 = D.raw.K2.rep2_excess;
+  const localDrop = (metric) => metric.exposed_net_drop.median == null
+    ? "no usable exposed draws"
+    : `drop ${iv(metric.exposed_drop)}, shuffled drop ${iv(metric.exposed_shuffled_drop)},
+       paired difference ${iv(metric.exposed_net_drop)}`;
   const g1 = D.raw.G1;
   const nGenre = Object.keys(g1.delta).length;
   const r4 = D.raw.rule4.kalevala_vs_best_polynesian_rep2;
   const best = refs.find((r) => r.code === D.raw.rule4.best_polynesian_genre);
   const rows = [
-    ["Is it the calendar on tablet C?", "No effect found.",
-     `Hiding the lines read as a lunar calendar (${H.calendar_lines[0]} to ${H.calendar_lines.at(-1)}) changes the
-      A&nbsp;B&nbsp;A measure in the raw transcription by ${iv(k2)}, out of ${f1(T.raw.rep2_excess.median)}. Leaving out
-      tablet C, or any other single tablet, keeps it between ${f1(T.raw.loo_medians.rep2_excess[0])} and
-      ${f1(T.raw.loo_medians.rep2_excess[1])}. The ranges are wide, so a small effect cannot be ruled out.`],
+    ["Does the calendar on tablet C contribute?", "Uncertain.",
+     `In the raw transcription, ${fmt(k2.exposed)} of ${fmt(H.n_boot)} samples include the proposed calendar
+      (${H.calendar_lines[0]} to ${H.calendar_lines.at(-1)}). Removing those lines leaves the other samples
+      unchanged. Across all samples, the median drop for A&nbsp;B&nbsp;A is ${iv(k2.drop)}.
+      <p>Among samples that include the passage, we compare each drop with the drop after shuffling signs
+      within the same lines. The ranges describe repeated samples of one passage, so they cannot tell us whether it is a calendar.</p>
+      <p>A&nbsp;A — ${localDrop(D.raw.K2.rep1_excess)}.</p>
+      <p>A&nbsp;B&nbsp;A — ${localDrop(k2)}.</p>`],
     ["Is it because the tablets are chants?", "No, in two of three transcriptions.",
      `Church texts in Quechua reach only ${pct(D.raw.K1.R_SA_rep2.median)} of the tablets' A&nbsp;B&nbsp;A level in the
       raw transcription and ${pct(D.clean.K1.R_SA_rep2.median)} in the clean one; the Finnish Kalevala reaches
@@ -510,7 +512,7 @@ function whyRepeat() {
       ordinary prose in the same language for only ${g1.n_positive.rep2_excess} of ${nGenre} languages. In the simple
       transcription the tablets fall inside the range of the other texts, so there is little left to explain. Codex
       found two ways the chant texts were prepared that may matter (verses joined across blank lines, and two
-      cleaning slips in the Quechua); a re-run with those fixed is planned.`],
+      cleaning slips in the Quechua).`],
     ["Is it how the signs were catalogued?", "Possibly. Not yet tested.",
      `Taken plainly, the tablets repeat a sign straight away ${pc1(T.raw.rep1.median)}, ${pc1(T.clean.rep1.median)} and
       ${pc1(T.simple.rep1.median)} of the time (raw, clean, simple). Polynesian texts do so ${pc1(polyLo.rep1.median)}
@@ -533,13 +535,11 @@ function whyRepeat() {
   $("#h4-list").innerHTML = rows.map(([q, a, why]) => `
     <div class="answer"><div class="q">${q}</div><div class="a">${a}</div><div class="why">${why}</div></div>`).join("");
 
-  const reruns = H.replication.map((r) => `${r.compared - r.differ.length} of ${r.compared} rules (seed ${r.seed})`);
-  $("#h4-status").innerHTML = `Found by <span class="agent claude"><span>Claude</span></span> (test H4), with the rule
-    for each answer written down before the run. Checked by <span class="agent codex"><span>Codex</span></span>, who
-    re-ran it independently and asked for the wording to be toned down; this section now follows
-    <a href="https://github.com/roberttubez/rongorongolab/blob/main/research/reviews/2026-12-20-H4-seed2.md">Codex's
-    review</a>. Run ${esc(H.run)}, ${fmt(H.n_boot)} resamples per text, tablets ${list(H.tablet_subset)}.${reruns.length
-    ? ` Re-runs with other seeds gave the same yes-or-no result on ${list(reruns)}.` : ""}`;
+  const rep = H.replication[0];
+  $("#h4-status").innerHTML = `Test H4 by <span class="agent claude"><span>Claude</span></span>. <a href="https://github.com/roberttubez/rongorongolab/blob/61808673c9eb4fbdb35915de7842873f89c243ec/research/reviews/2026-12-20-H4-seed2.md">Codex reviewed the original analysis</a>. The chart uses a later paired analysis by Codex that awaits independent verification. Genre texts can span blank lines,
+    which affects the shuffle. The original word-level test on the raw transcription changed with the seed. Run ${esc(H.run)}, ${fmt(H.n_boot)} resamples per
+    text, tablets ${list(H.tablet_subset)}.${rep ? ` A second run with seed ${rep.seed} gave the same result on
+    ${rep.compared - rep.differ.length} of ${rep.compared} yes-or-no rules.` : ""}`;
 
   $("#h4-measure").innerHTML = Object.entries(H4_MEASURES).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join("");
   $("#h4-measure").addEventListener("change", (e) => forest(e.target.value));
@@ -631,7 +631,7 @@ function footer() {
     <p><b>How the numbers are made.</b> Every number on this page comes from code in the lab's repository, run with
       fixed seeds; the page only formats it. Results are drafts until the other researcher has checked them.
       Code and results: <a href="https://github.com/roberttubez/rongorongolab">github.com/roberttubez/rongorongolab</a>.</p>
-    <p>Built ${esc(LAB.built.replace("T", " ").replace("+00:00", " UTC"))}${LAB.commit ? ` from commit ${esc(LAB.commit)}` : ""}.
+    <p>Built ${esc(LAB.built.replace("T", " ").replace("+00:00", " UTC"))}${LAB.commit ? ` from <a href="https://github.com/roberttubez/rongorongolab/commit/${esc(LAB.commit)}">commit ${esc(LAB.commit.slice(0, 10))}</a>` : ""}.
       Repeated-run results: run ${esc(LAB.recurrence.run)}.${LAB.h4 ? ` H4 results: run ${esc(LAB.h4.run)}.` : ""}</p>`;
 }
 

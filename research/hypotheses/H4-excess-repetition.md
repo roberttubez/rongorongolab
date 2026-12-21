@@ -1,13 +1,13 @@
 # H4: the tablets' excess repetition is a genre or notation effect, not a language effect
 
-**Status:** tested 2026-12-20. Codex verified the decisions with seed 2 and asked for the reading to be toned
-down (rule 2). "Genre" is rejected in raw and clean but not in simple. The calendar has no detectable
-contribution, and there is no sign of counts or lists. Catalogue granularity or local sign clustering is a lead,
-not a result. See "Outcome" at the end. The test was designed and pre-registered on
-2026-12-20 (section "Pre-registered test" below), **before** any genre-matched text was read
-and before any masked statistic was computed.
+**Status:** original analysis reviewed. Codex verified the decisions with seed 2 and asked for the reading to be
+toned down (rule 2). The paired calendar follow-up is exploratory. "Genre" is rejected in raw and clean but not in
+simple. The calendar's contribution remains uncertain: the original rule detects none, and its intervals are wide.
+There is no sign of counts or lists. Catalogue granularity or local sign clustering is a lead, not a result. The raw
+word-level decision (K5) changes with the seed. See "Original outcomes" at the end. The first committed protocol and
+outcomes appear together in `2443e5b`, so git history cannot establish when the rules were chosen.
 
-**Observation (v0.1).** In all three transcriptions the tablets repeat signs (AA and ABAB)
+**Observation (v0.1).** In all three transcriptions the tablets repeat signs (AA and ABA)
 far more than chance, and more than any reference text, including the repetitive Rapa Nui chants.
 These four repetition features are what make the tablets atypical of every language cloud,
 and they carry most of the Polynesian vote.
@@ -27,7 +27,7 @@ languages reduplicate heavily: *kiakia*, *roaroa*).
 **Kill criterion.** Explanation (a) is rejected if genre-matched chants in South American
 languages still show < half the tablets' `rep2_excess`.
 
-## Pre-registered test (written 2026-12-20, before the run)
+## Original design recorded on 2026-12-20
 
 Experiment: `rongolab repetition` (`rongolab/experiments/repetition.py`), seed 0. The reviewer
 re-runs it with another seed (rule 2).
@@ -117,10 +117,26 @@ with simple rules before syllabification. Unit choice: syllables vs glyphs (rule
 Size: 1,500-token samples. Line units differ (tablet lines vs stanzas vs paragraphs). The calendar
 boundaries are those named in H4; tablet-C removal covers boundary uncertainty.
 
-## Outcome (added 2026-12-20, after the run; the rules above are unchanged)
+## Deviations and follow-up
+
+The original design above describes runs between blank lines. The implemented genre
+cleaners ignore blank lines and use source-specific boundaries, including whole runos
+for the Kalevala. This affects the within-line shuffle, K6 and the clustering interpretation.
+See [the cleaning rules](../../data/SOURCES.md). Historical reports retain their original wording.
+
+The original K2 drop subtracted independent draws. The follow-up uses identical windows
+and removes the calendar lines without replacing them. It applies the same mask after
+within-line shuffling, records exposure and retains zero differences for unexposed draws.
+Because most samples miss the lines, the all-draw interval can include zero by construction.
+After review of the first paired runs, version 2 also reports the drop among exposed draws,
+the corresponding shuffled drop and their within-draw difference. These percentile ranges
+describe resampled windows from one passage. They give no binary verdict on the calendar. The length-matched reference
+overlap test is separate and cannot establish causation. This is a post hoc sensitivity check.
+
+## Original outcomes
 
 Runs: `results/20261220-160630-repetition` (seed 0), `results/20261220-160640-repetition` (seed 1, same
-author). Finding: [`research/findings/2026-12-20-H4-repetition.md`](../findings/2026-12-20-H4-repetition.md).
+author). Revised finding: [`research/findings/2026-12-20-H4-repetition.md`](../findings/2026-12-20-H4-repetition.md).
 Verified by Codex with seed 2 ([review](../reviews/2026-12-20-H4-seed2.md), run
 `results/20261220-163559-repetition`): every decision below reproduces. Codex asked for the reading to be
 revised; the corrections are marked below and applied in the finding.
@@ -131,11 +147,11 @@ revised; the corrections are marked below and applied in the finding.
 | K1, Kalevala R_C | rejected (0.17 [0.09–0.32]) | rejected (0.27 [0.14–0.49]) | not rejected (0.74 [0.40–1.26]) |
 | S1 (a) sufficient | no | no | no |
 | G1 genre raises repetition | no (1/4, both measures) | no | no |
-| K2 calendar contributes | no | no | no |
+| K2 drop interval excludes zero | no | no | no |
 | K2 calendar "explains" (literal) | no | rep1 yes, rep2 no | yes |
 | K3 atypicality persists | rep1 and rep2 | rep2 only | no |
 | K4 count/list runs | no | no | no |
-| K5 word level compatible | no (seed 1: yes) | yes | yes |
+| K5 word level compatible | seed-dependent (0 no, 1 yes) | yes | yes |
 | K6 sequential | rep2 only | rep2 only | rep2 only |
 | Rule 4 Kalevala / Rapa Nui chants, rep2 | 0.83 [0.46–1.57] | same | same |
 
@@ -169,5 +185,4 @@ decision above stands except K5 in raw. That one sits at its cut: "yes" in 34 of
 texts too.
 
 Note on wording (added after Codex's review): `rep2` counts the same sign two positions later, so ABA
-and AAA both qualify. "ABAB" in the observation above is loose wording for that measure; the rules are
-unchanged.
+and AAA both qualify. This corrects the original shorthand “ABAB”.
