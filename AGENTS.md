@@ -3,6 +3,23 @@
 This file is read by Codex (`AGENTS.md`) and imported by Claude Code (`CLAUDE.md`).
 Both agents work under the same rules.
 
+## Production safeguards
+
+**HTTP hold.** Keep Supabase `http` disabled pending a reply from Supabase
+support and a fresh explicit user decision. Do not replay the old migration
+or restart publication sync. A support reply alone does not authorize changes.
+
+**One production operator.** All chats and checkouts share a single lock.
+Before a production handoff, read `~/.local/state/rongorongolab/PRODUCTION.md`
+and run `~/.local/state/rongorongolab/production-guard status`. If unavailable,
+busy, or uncertain about any pending operation, keep production read-only.
+Claim the current generation for the exact approved scope. Check ownership
+before each step and keep the claim through verification. Stop on conflicting
+instructions. Reconcile outstanding requests before releasing a claim.
+Never work around a blocked tool via another client, shell, browser or agent.
+A human handles production changes and merges. Local tests, branch work and
+review can proceed independently.
+
 ## The question
 
 > Does Rongorongo show linguistic structure that is statistically more consistent with
