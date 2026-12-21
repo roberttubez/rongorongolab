@@ -6,6 +6,7 @@
     rongolab structural         Test A on Rongorongo
     rongolab decipher           Test B on Rongorongo
     rongolab repetition         H4: excess repetition vs genre-matched texts and the calendar mask
+    rongolab plain-rates        H5: is the tablets' plain repeat rate evidence for a language type?
     rongolab all                benchmark, then both tests, then the summary report
     rongolab report             combine the latest runs into results/SUMMARY.md
     rongolab recurrence         recurring glyph sequences (horizontal, vertical) vs null texts
@@ -105,6 +106,14 @@ def cmd_boundary(args) -> None:
     print(open(f"{run}/report.md").read())
 
 
+def cmd_plain_rates(args) -> None:
+    from .experiments import plain_rates
+
+    run = plain_rates.run_plain_rates(seed=args.seed, partner=args.partner)
+    print(run)
+    print(open(f"{run}/report.md").read())
+
+
 def cmd_report(_args) -> None:
     from .report import write_summary
 
@@ -154,7 +163,8 @@ def main(argv: list[str] | None = None) -> None:
                      ("decipher", cmd_decipher), ("all", cmd_all)]:
         s = sub.add_parser(name)
         s.add_argument("--seed", type=int, default=0)
-        s.add_argument("--engines", choices=["all", "structural", "decipher"], default="all")
+        s.add_argument("--engines", choices=["all", "structural", "decipher", "plain-rates"], default="all",
+                       help="plain-rates is H5's gate and is not part of all")
         s.add_argument("--quick", action="store_true", help="small, fast run for smoke tests")
         s.add_argument("--n-sub", type=int, default=4)
         s.add_argument("--n-iter", type=int, default=30000)
@@ -172,6 +182,11 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--k5-margin", action="store_true",
                    help="post hoc check only: K5 in raw over many seeds")
     r.set_defaults(fn=cmd_boundary)
+    r = sub.add_parser("plain-rates", help="H5: the tablets' plain repeat rate (rules must be committed)")
+    r.add_argument("--seed", type=int, default=0)
+    r.add_argument("--with", dest="partner", metavar="RUN",
+                   help="finished run of the other seed (0 or 1), for the final verdict")
+    r.set_defaults(fn=cmd_plain_rates)
     sub.add_parser("report").set_defaults(fn=cmd_report)
     r = sub.add_parser("recurrence", help="recurring glyph sequences, horizontal and vertical")
     r.add_argument("--seed", type=int, default=0)

@@ -29,7 +29,7 @@ that two kinds of slips remain in the Quechua. The defaults keep the text the H4
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from ..paths import EMERSON, GREY, KALEVALA, ORE
@@ -266,11 +266,14 @@ def genre_raw_lines(code: str, blank_breaks: bool = False, fix_cleaning: bool = 
 
 
 def load_genre(code: str, unit: str = "syllable", blank_breaks: bool = False,
-               fix_cleaning: bool = False) -> Corpus:
+               fix_cleaning: bool = False, nucleus: str | None = None) -> Corpus:
     """Load a genre-matched text as lines of words of units ("syllable" or "phoneme").
-    ``fix_cleaning`` only affects the Quechua text."""
+    ``fix_cleaning`` only affects the Quechua text. ``nucleus`` replaces the language's own way of
+    cutting vowels (H5)."""
     g = GENRES[code]
     spec = LANGUAGES[g.base]
+    if nucleus is not None:
+        spec = replace(spec, nucleus=nucleus)
     # quotation marks enclose dialogue here, not loanwords: drop the marks, keep the words
     raws = (re.sub(r"[\"“”«»„]", " ", raw) for raw in genre_raw_lines(code, blank_breaks, fix_cleaning))
     lines = [w for w in (line_words(raw, spec, unit) for raw in raws) if w]
