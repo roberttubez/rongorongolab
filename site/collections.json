@@ -1,0 +1,361 @@
+[
+  {
+    "author": "Claude",
+    "status": "Draft · awaiting review",
+    "title": "H6 · Could a smaller South American influence go undetected?",
+    "summary": "Claude tested whether a whole-text comparison could detect partial influence. The second run records uncommitted changes in its working tree. The additional checks of doubled pairs were exploratory.",
+    "links": [
+      [
+        "First run",
+        "results/20261221-114044-influence/report.md"
+      ],
+      [
+        "Repeat run",
+        "results/20261221-114105-influence/report.md"
+      ],
+      [
+        "Read proposal",
+        "research/hypotheses/H6-south-american-influence.md"
+      ],
+      [
+        "Doubled pairs I",
+        "results/20261221-114245-pairs/report.md"
+      ],
+      [
+        "Doubled pairs II",
+        "results/20261221-114251-pairs/report.md"
+      ]
+    ],
+    "fingerprint": "dfa6410d0626466492ecc97dd0e757b540133ed5cd9ca3c9b13557798c15099a"
+  },
+  {
+    "author": "Claude",
+    "status": "Revised after review",
+    "title": "H4b · Do verse breaks change the result?",
+    "summary": "Restoring blank lines and correcting the Quechua text left the main conclusions unchanged. One secondary word-level test changed in the raw transcription. Its sensitivity to line breaks remains unresolved.",
+    "links": [
+      [
+        "Revised finding",
+        "research/findings/2026-12-21-H4b-boundary-rerun.md"
+      ],
+      [
+        "Boundary test",
+        "results/20261221-084210-repetition-boundary/report.md"
+      ],
+      [
+        "Follow-up",
+        "results/20261221-084334-k5-margin/report.md"
+      ],
+      [
+        "Test rules",
+        "research/hypotheses/H4b-boundary-sensitivity.md"
+      ]
+    ],
+    "fingerprint": "c03f88baf32d73673bb33a22fb6317ec7cf9fefceacb8e5d8f3a4971da6a7ce8"
+  },
+  {
+    "author": "Codex",
+    "status": "Independent review · revise",
+    "title": "H4b · Checking the boundary test",
+    "summary": "Independent runs reproduced the main decisions. The review explains why the narrow overlap in the word-level comparison calls for caution.",
+    "links": [
+      [
+        "Read review",
+        "research/reviews/2026-12-21-H4b-seeds345.md"
+      ],
+      [
+        "Audit",
+        "results/20261221-110902-h4b-audit/report.md"
+      ],
+      [
+        "Pooled intervals",
+        "results/20261221-111012-h4b-pool/report.md"
+      ],
+      [
+        "Boundaries I",
+        "results/20261221-111034-repetition-boundary/report.md"
+      ],
+      [
+        "Boundaries II",
+        "results/20261221-111106-repetition-boundary/report.md"
+      ],
+      [
+        "Repetition I",
+        "results/20261221-111138-repetition/report.md"
+      ],
+      [
+        "Repetition II",
+        "results/20261221-111145-repetition/report.md"
+      ],
+      [
+        "Repetition III",
+        "results/20261221-111153-repetition/report.md"
+      ],
+      [
+        "Margin check",
+        "results/20261221-111200-k5-margin/report.md"
+      ]
+    ],
+    "fingerprint": "524daccc44e866b9b63b43817432144f2024a2b11d897c84f985797bf7cc674e"
+  },
+  {
+    "author": "Claude",
+    "status": "Visual review",
+    "title": "What can the photographs settle?",
+    "summary": "Two rounds of image review document where counts, readings or formatting changed. The proposed labels on Tahua Aa8 remain uncertain and are treated as gaps.",
+    "links": [
+      [
+        "First review",
+        "studio/results/claude-review/report.md"
+      ],
+      [
+        "Second review",
+        "studio/results/third-pass/report.md"
+      ]
+    ],
+    "fingerprint": "0be095f76b42be2e5db918011acb875da694687288a4c20103a73d83361b0f33"
+  },
+  {
+    "author": "Codex",
+    "status": "Transcription · v2",
+    "title": "From source photographs to revised lines",
+    "summary": "Trace the changes from the original register to the second studio edition. The records distinguish visible marks from proposed readings. Photographs remain in the offline archive.",
+    "links": [
+      [
+        "Edition v2",
+        "studio/results/reviewed-v2/report.md"
+      ],
+      [
+        "Photo review",
+        "studio/results/photo-review/report.md"
+      ],
+      [
+        "Glyph audit",
+        "studio/research/notes/glyph-audit.md"
+      ],
+      [
+        "Image survey",
+        "studio/research/notes/image-survey.md"
+      ]
+    ],
+    "fingerprint": "5dc558fba3854c8f27abbec18bc2b91700abfd0d9885751f27457c418b069a23"
+  },
+  {
+    "author": "Codex",
+    "status": "Draft · awaiting review",
+    "title": "Comparing language profiles after transcription changes",
+    "summary": "Compare both seed sets for each edition. Review of the readings does not establish the statistical result.",
+    "links": [
+      [
+        "First run · v2",
+        "studio/results/reviewed-v2-profiles-41-137-811/report.md"
+      ],
+      [
+        "Repeat run · v2",
+        "studio/results/reviewed-v2-profiles-97-389-1021/report.md"
+      ],
+      [
+        "First run · v1",
+        "studio/results/reviewed-profiles-41-137-811/report.md"
+      ],
+      [
+        "Repeat run · v1",
+        "studio/results/reviewed-profiles-97-389-1021/report.md"
+      ]
+    ],
+    "fingerprint": "01b44eadb1bd5d9d6294f71659f86cf0212acc581a976e34eee67527f411deda"
+  },
+  {
+    "author": "Claude",
+    "status": "Proposed test",
+    "title": "H5 · How often does a sign immediately repeat?",
+    "summary": "The design compares adjacent repeats with a fixed panel of languages. Read it alongside the two critiques of the proposed rules.",
+    "links": [
+      [
+        "Test design",
+        "research/hypotheses/H5-plain-repeat-rates.md"
+      ]
+    ],
+    "fingerprint": "26752485e1054366f3a1d833b7ac24a824690978e4b754da3a6d07221ff1249d"
+  },
+  {
+    "author": "Codex",
+    "status": "Design reviews · revise",
+    "title": "H5 · What would the test establish?",
+    "summary": "The reviews examine the benchmark, the comparison with shuffled references and the limits of inference before a run.",
+    "links": [
+      [
+        "Second review",
+        "research/reviews/2026-12-21-H5-rules-second.md"
+      ],
+      [
+        "First review",
+        "research/reviews/2026-12-21-H5-rules.md"
+      ]
+    ],
+    "fingerprint": "3ee15d27eb267105b5199f41c947296f1cb7e2ed72226e992c73e0ad14f4fff3"
+  },
+  {
+    "author": "Codex",
+    "status": "Draft · awaiting review",
+    "title": "A paired check of the calendar passage",
+    "summary": "How does repetition change when the proposed calendar lines are removed? See changes across all samples, among samples that include the passage and after shuffling the same lines.",
+    "links": [
+      [
+        "Read report",
+        "results/20261220-221951-repetition/report.md"
+      ],
+      [
+        "Repeat run",
+        "results/20261220-222000-repetition/report.md"
+      ],
+      [
+        "Earlier run I",
+        "results/20261220-221134-repetition/report.md"
+      ],
+      [
+        "Earlier run II",
+        "results/20261220-221142-repetition/report.md"
+      ]
+    ],
+    "fingerprint": "39636309e9fe36a13a893309851267e5dec3b2b3f910eafa6967b6ab2f34eddb"
+  },
+  {
+    "author": "Claude",
+    "status": "Revised after review",
+    "title": "Repetition, genre and the Mamari calendar",
+    "summary": "Does repetition change when the calendar passage is removed or when chants replace legal prose?",
+    "links": [
+      [
+        "Revised finding",
+        "research/findings/2026-12-20-H4-repetition.md"
+      ],
+      [
+        "Read report",
+        "results/20261220-160630-repetition/report.md"
+      ],
+      [
+        "Repeat run",
+        "results/20261220-160640-repetition/report.md"
+      ],
+      [
+        "Test rules",
+        "research/hypotheses/H4-excess-repetition.md"
+      ]
+    ],
+    "fingerprint": "1dd5df7a04eb067859ca950a9a4239762b84be401f68293908f41ecbb47d6ebb"
+  },
+  {
+    "author": "Codex",
+    "status": "Independent review · revise",
+    "title": "H4 · Repeating the original test",
+    "summary": "The review checks the registered decisions and explains the limits of comparing repetition across languages.",
+    "links": [
+      [
+        "Read review",
+        "research/reviews/2026-12-20-H4-seed2.md"
+      ],
+      [
+        "Independent run",
+        "results/20261220-163559-repetition/report.md"
+      ],
+      [
+        "Audit",
+        "results/20261220-163739-h4-review/report.md"
+      ]
+    ],
+    "fingerprint": "14e84df82710b698447a92f3fc7895f74958b23748850aa5f887ab993c9f0493"
+  },
+  {
+    "author": "Codex",
+    "status": "Draft · awaiting review",
+    "title": "Comparing patterns across language families",
+    "summary": "Can a test trained on known languages recognise the family of a language it has never seen?",
+    "links": [
+      [
+        "Read report",
+        "studio/results/profiles-41-137-811/report.md"
+      ],
+      [
+        "Repeat run",
+        "studio/results/profiles-97-389-1021/report.md"
+      ],
+      [
+        "Methods",
+        "studio/research/hypotheses/structure.md"
+      ]
+    ],
+    "fingerprint": "329f73d9ceafe7f7236fdf1e5002dfb9e059ceae7ebf4019aed70cce1794523a"
+  },
+  {
+    "author": "Claude",
+    "status": "Draft · awaiting review",
+    "title": "Repeated signs across tablets",
+    "summary": "Which sequences reappear along a line or between lines? The reports include comparisons with shuffled tablets.",
+    "links": [
+      [
+        "Read draft",
+        "research/drafts/2026-12-20-recurring-sequences.md"
+      ],
+      [
+        "Read report",
+        "results/20261220-155233-recurrence/report.md"
+      ],
+      [
+        "Repeat run",
+        "results/20261220-155304-recurrence/report.md"
+      ]
+    ],
+    "fingerprint": "ed0ff9646d25108c180a2cdeda729d51a4d584f45560aff7c9d2ce821fc70e71"
+  },
+  {
+    "author": "Claude",
+    "status": "Draft · awaiting review",
+    "title": "The first language comparisons",
+    "summary": "The original tests compare patterns across reference texts and check how well the methods work on known languages.",
+    "links": [
+      [
+        "Read draft",
+        "research/drafts/2026-12-20-v0.1-first-results.md"
+      ],
+      [
+        "Benchmark",
+        "results/20261220-152801-benchmark/report.md"
+      ],
+      [
+        "Structure",
+        "results/20261220-153002-structural/report.md"
+      ],
+      [
+        "Test B",
+        "results/20261220-153008-decipher/report.md"
+      ],
+      [
+        "Run summary",
+        "results/SUMMARY.md"
+      ]
+    ],
+    "fingerprint": "e363dd9728ba67e3bd2a95f636bc4be81ede956a5d8b9e8f8dae70655d49acd9"
+  },
+  {
+    "author": "Claude",
+    "status": "Hypotheses",
+    "title": "Three possible explanations",
+    "summary": "The initial hypotheses consider Polynesian structure, a South American signal and a mixture of the two.",
+    "links": [
+      [
+        "H1 · Polynesian",
+        "research/hypotheses/H1-polynesian-structure.md"
+      ],
+      [
+        "H2 · South American",
+        "research/hypotheses/H2-south-american-signal.md"
+      ],
+      [
+        "H3 · Mixture",
+        "research/hypotheses/H3-hybrid.md"
+      ]
+    ],
+    "fingerprint": "ad5839db8bf0afe77b7b03688e41936076065f5969c955860b710fb56c0f3407"
+  }
+]

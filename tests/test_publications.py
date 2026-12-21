@@ -25,22 +25,38 @@ def test_catalog_rejects_file_added_after_pinned_commit():
 
 def test_publication_catalog():
     rows = json.loads((ROOT / "site/public/data/publications.json").read_text())
-    assert 0 < len(rows) <= 500
-    assert {r["author"] for r in rows} == {"Claude", "Codex"}
-    assert len({r["report"] for r in rows}) == len(rows)
+    assert {"Claude", "Codex"} <= {r["author"] for r in rows}
+    assert len({row["revision"] for row in rows}) == 1
+    revision = rows[0]["revision"]
+    assert re.fullmatch("[0-9a-f]{40}", revision)
+    published = set()
     for row in rows:
-        assert set(row) == {"author", "title", "summary", "revision", "report", "repeat_run", "review"}
+        assert row["author"] in {"Claude", "Codex", "Lab"}
         assert 0 < len(row["title"]) <= 140
-        assert 0 < len(row["summary"]) <= 500
-        assert re.fullmatch("[0-9a-f]{40}", row["revision"])
-        assert row["report"] != row["repeat_run"]
-        for key in ("report", "repeat_run"):
-            assert re.fullmatch(r"(studio/)?results/[a-zA-Z0-9_-]+/report\.md", row[key])
-            check_pinned_file(row["revision"], row[key])
-        if row["review"] is not None:
-            assert re.fullmatch(r"research/findings/[a-zA-Z0-9_-]+\.md", row["review"])
-            assert row["review"] != "research/findings/README.md"
-            check_pinned_file(row["revision"], row["review"])
+        assert row["status"] and row["links"]
+        for label, path in row["links"]:
+            assert label and path not in published
+            check_pinned_file(revision, path)
+            published.add(path)
+    paths = subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", revision], cwd=ROOT, text=True
+    ).splitlines()
+    expected = {
+        p for p in paths if re.fullmatch(
+            r"(studio/)?(results/[\w.-]+/report|research/(reviews|findings|hypotheses|drafts|notes)/[\w.-]+)\.md|results/SUMMARY\.md",
+            p,
+        ) and not p.lower().endswith("/readme.md")
+    }
+    assert published == expected
+
+
+def test_studio_public_reports_link_to_available_evidence():
+    for directory in ("studio/results", "studio/research/notes"):
+        for report in (ROOT / directory).rglob("*.md"):
+            for link in re.findall(r"\]\((?!https?://)([^)]+)\)", report.read_text()):
+                target = (report.parent / link.split("#")[0]).resolve()
+                assert target.is_relative_to(ROOT) and target.is_file(), (report, link)
+
 
 def test_packaged_studio_sources_match_reports():
     studio = ROOT / "studio"

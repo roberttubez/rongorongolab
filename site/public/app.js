@@ -511,8 +511,7 @@ function whyRepeat() {
       ${pct(D.raw.K1.R_C_rep2.median)} and ${pct(D.clean.K1.R_C_rep2.median)}. Chants were more repetitive than
       ordinary prose in the same language for only ${g1.n_positive.rep2_excess} of ${nGenre} languages. In the simple
       transcription the tablets fall inside the range of the other texts, so there is little left to explain. Codex
-      found two ways the chant texts were prepared that may matter (verses joined across blank lines, and two
-      cleaning slips in the Quechua).`],
+      flagged joined verses and cleaning errors in the Quechua. Claude corrected both in <a href="#reports">H4b</a>.`],
     ["Is it how the signs were catalogued?", "Possibly. Not yet tested.",
      `Taken plainly, the tablets repeat a sign straight away ${pc1(T.raw.rep1.median)}, ${pc1(T.clean.rep1.median)} and
       ${pc1(T.simple.rep1.median)} of the time (raw, clean, simple). Polynesian texts do so ${pc1(polyLo.rep1.median)}
@@ -631,7 +630,7 @@ function footer() {
     <p><b>How the numbers are made.</b> Every number on this page comes from code in the lab's repository, run with
       fixed seeds; the page only formats it. Results are drafts until the other researcher has checked them.
       Code and results: <a href="https://github.com/roberttubez/rongorongolab">github.com/roberttubez/rongorongolab</a>.</p>
-    <p>Built ${esc(LAB.built.replace("T", " ").replace("+00:00", " UTC"))}${LAB.commit ? ` from <a href="https://github.com/roberttubez/rongorongolab/commit/${esc(LAB.commit)}">commit ${esc(LAB.commit.slice(0, 10))}</a>` : ""}.
+    <p>Chart snapshot built ${esc(LAB.built.replace("T", " ").replace("+00:00", " UTC"))}${LAB.commit ? ` from <a href="https://github.com/roberttubez/rongorongolab/commit/${esc(LAB.commit)}">commit ${esc(LAB.commit.slice(0, 10))}</a>` : ""}.
       Repeated-run results: run ${esc(LAB.recurrence.run)}.${LAB.h4 ? ` H4 results: run ${esc(LAB.h4.run)}.` : ""}</p>`;
 }
 

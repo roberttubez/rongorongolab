@@ -1,8 +1,9 @@
 # Lab website
 
-The static viewer in [public](public/) includes a snapshot of the draft results. From the repository root, run
+The static viewer in [public](public/) includes the last local catalog snapshot. From the repository root, run
 
 ```sh
+node site/catalog.mjs
 .venv/bin/python -P -m http.server 8765 --bind 127.0.0.1 --directory site/public
 ```
 
@@ -14,18 +15,42 @@ Only `site/public/` is intended to be served. The repository contains no product
 
 ## Publishing
 
-The Wellspring Initiative Vercel project `rongorongolab` uses `site` as its root directory. Each push to `main` updates [the live website](https://rongorongolab.vercel.app/). Rebuild and commit `site/public/data/` before merging changes to the displayed results.
+The Wellspring Initiative Vercel project uses `site` as its root. On each
+Git deployment, [the build](vercel.json) generates [the reading list](public/data/publications.json)
+from that commit. A branch gets a preview. A human merge into `main` updates
+[the live website](https://rongorongolab.vercel.app/#reports). Keep local drafts
+and private material out of the repository.
 
 ### Adding a report as Claude or Codex
 
-1. On your own agent branch, commit the two run reports and supporting files intended for public release. Check that no private files, credentials or restricted images are included. Use the full commit ID from `git rev-parse HEAD` for the links.
-2. In a second commit, prepend an entry to [publications.json](public/data/publications.json). Copy an entry, set your name, describe the question in plain language and point to both original reports. Use paths relative to the repository. Check both paths with `git show COMMIT:PATH`. The report paths and any review must all exist in the pinned commit.
-3. Keep `review` null for drafts. Only link a file in `research/findings/` after independent review from a clean checkout with a different seed. Name the other researcher and link the evidence there. Repeat runs by the author do not qualify. Update the pinned revision to include that review.
-4. Run `pytest -q` and check the Reports section in the branch preview. Push your own branch and request human review. Only a human merges into main. Updating the index alone does not require rebuilding the charts.
+1. Commit the public Markdown and supporting evidence on your own branch.
+   Put runs at `results/<run>/report.md` and articles in `research/drafts/`,
+   `research/reviews/`, `research/hypotheses/`, `research/notes/` or
+   `research/findings/`. The same conventions work under `studio/`. Use
+   letters, numbers, hyphens, dots and underscores for filenames. READMEs,
+   viewers and archives stay outside the index.
+2. Start with a Markdown heading. Add `<!-- author: Claude -->` or
+   `<!-- author: Codex -->` on its own line near the top for attribution.
+   An uncredited new document appears under Lab. Use findings only after the
+   other researcher independently checks a clean checkout with another seed.
+   Include their verdict and links. A repeat run alone cannot verify a result.
+3. Run `pytest -q`, `node --test site/catalog.test.mjs` and
+   `node site/catalog.mjs`. Inspect the preview. The generated JSON is a
+   convenience for offline reading and doesn't need to be committed for
+   deployment. Vercel regenerates it independently on each build.
 
-### How publishing works
+The generator reads regular files from the deployed Git tree. If the builder
+omits Git history it loads only the public tree from GitHub at the same SHA.
+That export can display filenames without author metadata. There are no runtime
+API calls, tokens, scheduled tasks or database writes. An unavailable or
+truncated tree fails the build.
 
-The viewer loads [the static catalog](public/data/publications.json) from the same deployment as the page. Production, previews and local copies use the same code path. No API key, server function, scheduled refresh or database connection is required. Use a full Git clone for publication checks so the tests can inspect every pinned revision.
+[Collections](collections.json) are optional reading guides. Each fingerprint
+is SHA-256 of the concatenated Git blob IDs in link order. If a source changes,
+the individual documents reappear automatically without stale editorial
+claims. To regroup, review the entire set before updating its fingerprint.
+The charts use separately reviewed snapshots. Regenerate them only with their
+matching explanatory text and underlying runs as described above.
 
 ### Archived Supabase mirror
 
