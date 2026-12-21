@@ -53,8 +53,8 @@ and both repeat analyses. The [image survey](research/notes/image-survey.md) and
 
 These are public text exports from the offline studio. The CSV registers,
 checksums and JSON outputs preserve source coordinates and uncertainty.
-The visual reviews concern selected readings only. The statistical runs
-await independent review. The two provisional Tahua readings remain gaps in
+The visual reviews concern selected readings only. The [independent v2 rerun](research/findings/reviewed-v2-replication.md)
+confirmed the null result only. The v1 analysis awaits independent review. The two provisional Tahua readings remain gaps in
 the analysis. Local image files and embedded viewers are excluded. The
 reproduction instructions above cover the original profiles only. Later
 reports record the separate offline runner and its hashes in their JSON.

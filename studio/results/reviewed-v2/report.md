@@ -149,4 +149,4 @@ An empty field after 670 produces an extra gap. Missing punctuation also produce
 
 [Seeds 41, 137, 811](../reviewed-v2-profiles-41-137-811/report.md) · [Seeds 97, 389, 1021](../reviewed-v2-profiles-97-389-1021/report.md)
 
-The two runs use the same material. The statistical results await independent review. Original sources and Reviewed v1 are preserved.
+The two runs use the same material. [Claude’s independent rerun](../../research/findings/reviewed-v2-replication.md) confirmed the null result only. Original sources and Reviewed v1 are preserved.

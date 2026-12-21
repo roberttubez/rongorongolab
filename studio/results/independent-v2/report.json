@@ -1,0 +1,2343 @@
+{
+  "edition": "reviewed-v2",
+  "editionHashes": {
+    "raw": "47f069ddb8496d35548aa8ec1c194238a0efe396ac82e946cd8c6ce6fd3bbab0",
+    "clean": "65311fe5ecf19cfaf3029839cadd0a6f3567324e0693033160f57968e0f34280",
+    "simple": "72f5667aef667ff7c3f1696969354f2ed436c5312c17dd772671fc37bcfb9737"
+  },
+  "review": {
+    "date": "2026-12-21",
+    "reviewer": "Claude Opus 5.5 Extra",
+    "session": "Rongorongo Reviewed v2 independent rerun",
+    "environment": "Claude Desktop, local Code session",
+    "branch": "agent/claude",
+    "commit": "aabbd63e2d48a77e583720c5dde2de331b0c2d4a",
+    "initialCommit": "7dc08414b0025e01bb767a2944b2f11ec89fcac8",
+    "cleanStart": true,
+    "trackedFilesChanged": false,
+    "seeds": [
+      7193,
+      264071,
+      880603
+    ],
+    "verdict": "confirm",
+    "scope": "Claude confirmed the null result only. None of the three units established a language affiliation or reliable mixture.",
+    "method": "Claude chose the seeds before seeing scores. Neither checkout included the prior profile reports. The first checkout lacked two photo indexes needed at import. Claude restored those files and then repeated the benchmark, tablet run and tests in a clean checkout containing both tracked indexes. Both completed runs used the same seeds. Only one fresh seed set enters the comparison.",
+    "tests": "Claude reported 16 passed and 3 deselected. Those three cases used the withheld earlier reports.",
+    "limits": "The reviewer used the same implementation, machine, Python environment and documents. Claude also participated in the earlier editorial review. This checks the stability of the conclusion under resampling. It provides no independent new inscriptions or independent implementation.",
+    "editionManifest": "cc9f48996d5f5eefd2f25439f1373cb72ece2f19b081dc50e4460c49935c73a0",
+    "bundleHash": "e16cabb1bd4bbb49d0d4a9d0a546f07db14ed2977a8f439db6e53010ba3e082b",
+    "reviewerHashes": {
+      "report.json": "916449193ee29974d6e795c133a87aa5ffb891be36996edab9518e9ee5022799",
+      "benchmark.json": "f2cdb1313a15150d333b121cce0eb2ae4d6967a04ccbde3e8afef8810f8f088e",
+      "report.md": "42fafbe8db7c744c221788b602898659755ffcdc420c56b0e16009d09348a96e"
+    },
+    "earlierReports": {
+      "41-137-811": "32ab434a039c16fcfc01b3486aa346d1552aa4f507e665724b69dc6385482b3f",
+      "97-389-1021": "4b08ccc63384440c8f36f51b406445ab38113ce62b419d18f42dc078cb0bac63"
+    }
+  },
+  "screen": {
+    "raw": {
+      "sharedEightGrams": 0,
+      "tablets": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "G",
+        "P",
+        "R",
+        "S"
+      ],
+      "windows": 51
+    },
+    "clean": {
+      "sharedEightGrams": 0,
+      "tablets": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "G",
+        "P",
+        "R",
+        "S"
+      ],
+      "windows": 108
+    },
+    "simple": {
+      "sharedEightGrams": 0,
+      "tablets": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "G",
+        "P",
+        "R",
+        "S"
+      ],
+      "windows": 151
+    }
+  },
+  "runs": [
+    {
+      "label": "Primary",
+      "seeds": [
+        41,
+        137,
+        811
+      ],
+      "directory": "reviewed-v2-profiles-41-137-811",
+      "reportSHA256": "32ab434a039c16fcfc01b3486aa346d1552aa4f507e665724b69dc6385482b3f",
+      "units": {
+        "syllable": {
+          "exact": 0.6222222222222222,
+          "exactCI": [
+            0.4222222222222222,
+            0.8
+          ],
+          "chance": 0.06666666666666667,
+          "exactP": 0.0002,
+          "randomLanguage": [
+            0.0,
+            0.2
+          ],
+          "balanced": 0.7333333333333333,
+          "unseen": 0.45555555555555555,
+          "unseenCI": [
+            0.3611111111111111,
+            0.5888888888888889
+          ],
+          "reasons": [
+            "The direction changes across transcriptions.",
+            "Shuffling can bring the leading panel just as close or closer.",
+            "At least one tablet interval includes zero."
+          ],
+          "blend": false,
+          "status": "Inconclusive",
+          "versions": {
+            "raw": {
+              "delta": -0.01573900049886623,
+              "deltaCI": [
+                -0.38653621447953335,
+                0.3151956395718083
+              ],
+              "p": 0.005,
+              "blendGain": 0.0998473289263846,
+              "blendCI": [
+                -0.1352029187689991,
+                0.14558651681192403
+              ],
+              "blendP": 0.0025,
+              "blendNull": [
+                -0.012044420410164108,
+                0.02202175225834116
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": -0.2318218850661582,
+              "shuffleCI": [
+                -0.27174249434222564,
+                -0.185084869259749
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 0.8104863561248501,
+                  "ci": [
+                    0.5632575389840082,
+                    1.0419033812069884
+                  ],
+                  "shuffled": 0.6352015146610148,
+                  "shuffledCI": [
+                    0.5913268383459584,
+                    0.6885384917628551
+                  ]
+                },
+                "eus": {
+                  "distance": 0.7908572908477961,
+                  "ci": [
+                    0.5413871233899787,
+                    1.0238209415134292
+                  ],
+                  "shuffled": 0.6357481533733993,
+                  "shuffledCI": [
+                    0.5908982678419984,
+                    0.687003906193225
+                  ]
+                },
+                "tur": {
+                  "distance": 0.9258323116213019,
+                  "ci": [
+                    0.5986691505272284,
+                    1.2178632043261082
+                  ],
+                  "shuffled": 0.7220129730241888,
+                  "shuffledCI": [
+                    0.6824880448443985,
+                    0.7711939678133067
+                  ]
+                },
+                "jpn": {
+                  "distance": 0.7573897000760006,
+                  "ci": [
+                    0.5559029201781964,
+                    0.9642180960217825
+                  ],
+                  "shuffled": 0.6456869153979989,
+                  "shuffledCI": [
+                    0.6049867868016234,
+                    0.6948372099741531
+                  ]
+                }
+              },
+              "nearest": "mri"
+            },
+            "clean": {
+              "delta": 0.5608210969249006,
+              "deltaCI": [
+                0.34359796369649953,
+                0.7450429196240587
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 0.0025,
+              "blendNull": [
+                -0.01912101809967779,
+                -0.00626559366452521
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.39076070257090845,
+              "shuffleCI": [
+                0.3636438100052126,
+                0.4221949180128691
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.3078863770182445,
+                  "ci": [
+                    0.996693863459103,
+                    1.6113195934310014
+                  ],
+                  "shuffled": 1.013586209766283,
+                  "shuffledCI": [
+                    0.9697099728953235,
+                    1.0589179786582688
+                  ]
+                },
+                "eus": {
+                  "distance": 1.2860831610803443,
+                  "ci": [
+                    0.980370163038234,
+                    1.5867662131728955
+                  ],
+                  "shuffled": 1.0202217551065027,
+                  "shuffledCI": [
+                    0.9757503098150279,
+                    1.0663933198992164
+                  ]
+                },
+                "tur": {
+                  "distance": 1.528407618998099,
+                  "ci": [
+                    1.2123379869374162,
+                    1.8292472034696672
+                  ],
+                  "shuffled": 1.2364914565824066,
+                  "shuffledCI": [
+                    1.2002309990560889,
+                    1.2752255233180312
+                  ]
+                },
+                "jpn": {
+                  "distance": 1.182105270945089,
+                  "ci": [
+                    0.8894206579815364,
+                    1.4698331351096525
+                  ],
+                  "shuffled": 0.9313504659580419,
+                  "shuffledCI": [
+                    0.8878395637281487,
+                    0.9768492790144473
+                  ]
+                }
+              },
+              "nearest": "ton"
+            },
+            "simple": {
+              "delta": 0.862458209107248,
+              "deltaCI": [
+                0.8322033010254489,
+                0.8956501672455858
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.7614592198214789,
+              "shuffleCI": [
+                0.741761128824399,
+                0.7816015315559276
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.7290767084049925,
+                  "ci": [
+                    1.453520060592682,
+                    2.014840679607793
+                  ],
+                  "shuffled": 1.5454768210323373,
+                  "shuffledCI": [
+                    1.5086950685005482,
+                    1.5817558424373808
+                  ]
+                },
+                "eus": {
+                  "distance": 1.7328704571379738,
+                  "ci": [
+                    1.4525530755466256,
+                    2.022057810285446
+                  ],
+                  "shuffled": 1.5563753854960383,
+                  "shuffledCI": [
+                    1.5171514794875371,
+                    1.5936074282540487
+                  ]
+                },
+                "tur": {
+                  "distance": 1.9958633557299066,
+                  "ci": [
+                    1.7218029719493209,
+                    2.274216113540504
+                  ],
+                  "shuffled": 1.7875767429045897,
+                  "shuffledCI": [
+                    1.7534732359338874,
+                    1.820164746533272
+                  ]
+                },
+                "jpn": {
+                  "distance": 1.5885207479460086,
+                  "ci": [
+                    1.3097392329915638,
+                    1.874560184967739
+                  ],
+                  "shuffled": 1.4330502829457608,
+                  "shuffledCI": [
+                    1.3938050287814774,
+                    1.4714857905360135
+                  ]
+                }
+              },
+              "nearest": "smo"
+            }
+          }
+        },
+        "letter": {
+          "exact": 0.9111111111111111,
+          "exactCI": [
+            0.7777777777777779,
+            1.0
+          ],
+          "chance": 0.06666666666666667,
+          "exactP": 0.0002,
+          "randomLanguage": [
+            0.0,
+            0.2
+          ],
+          "balanced": 0.8703703703703703,
+          "unseen": 0.4925925925925925,
+          "unseenCI": [
+            0.3333333333333333,
+            0.6814814814814815
+          ],
+          "reasons": [
+            "The control panel is at least as close as both candidate panels."
+          ],
+          "blend": false,
+          "status": "Inconclusive",
+          "versions": {
+            "raw": {
+              "delta": -0.6662839228160868,
+              "deltaCI": [
+                -0.7104649045595657,
+                -0.6201652224689846
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": true,
+              "closerThanShuffle": true,
+              "shuffle": -0.7025488348163091,
+              "shuffleCI": [
+                -0.712736405302635,
+                -0.6908688007424786
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.2479824299495337,
+                  "ci": [
+                    1.0445444907621257,
+                    1.45564299313654
+                  ],
+                  "shuffled": 1.2638143359486356,
+                  "shuffledCI": [
+                    1.2396182780488503,
+                    1.2887018651249122
+                  ]
+                },
+                "eus": {
+                  "distance": 1.0580191473071132,
+                  "ci": [
+                    0.8592178267012869,
+                    1.2405456419952627
+                  ],
+                  "shuffled": 1.0581154409275808,
+                  "shuffledCI": [
+                    1.0409165802267202,
+                    1.076970908640085
+                  ]
+                },
+                "tur": {
+                  "distance": 0.9214463183094289,
+                  "ci": [
+                    0.7310464120275549,
+                    1.1103144241792282
+                  ],
+                  "shuffled": 0.9590564763230175,
+                  "shuffledCI": [
+                    0.9363068431824119,
+                    0.9821392419641004
+                  ]
+                },
+                "jpn": {
+                  "distance": 1.1440474797070879,
+                  "ci": [
+                    0.9364093119417969,
+                    1.342145448936573
+                  ],
+                  "shuffled": 1.2025396615741382,
+                  "shuffledCI": [
+                    1.1852674910685543,
+                    1.2203896013595537
+                  ]
+                }
+              },
+              "nearest": "gug"
+            },
+            "clean": {
+              "delta": -0.5257190193685273,
+              "deltaCI": [
+                -0.6187965985286308,
+                -0.4119620068400534
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": true,
+              "closerThanShuffle": true,
+              "shuffle": -0.6286104874689821,
+              "shuffleCI": [
+                -0.6451721956510253,
+                -0.6111829423467167
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 0.9631215239332387,
+                  "ci": [
+                    0.8111392550639812,
+                    1.087885260343302
+                  ],
+                  "shuffled": 0.7894523391885618,
+                  "shuffledCI": [
+                    0.7639560080206427,
+                    0.8133946966594188
+                  ]
+                },
+                "eus": {
+                  "distance": 0.7841114423631644,
+                  "ci": [
+                    0.6733075002819475,
+                    0.8872251672389009
+                  ],
+                  "shuffled": 0.6882531447365274,
+                  "shuffledCI": [
+                    0.6633012163224355,
+                    0.7153432264613667
+                  ]
+                },
+                "tur": {
+                  "distance": 0.6312939196244057,
+                  "ci": [
+                    0.540769899548527,
+                    0.7238723444783316
+                  ],
+                  "shuffled": 0.6444381979609503,
+                  "shuffledCI": [
+                    0.6126275680719998,
+                    0.6782576145350113
+                  ]
+                },
+                "jpn": {
+                  "distance": 0.7605300000376983,
+                  "ci": [
+                    0.6243564135884012,
+                    0.8950446277123346
+                  ],
+                  "shuffled": 0.8229408905467818,
+                  "shuffledCI": [
+                    0.7984834523164792,
+                    0.8481276453087904
+                  ]
+                }
+              },
+              "nearest": "gug"
+            },
+            "simple": {
+              "delta": -0.3030892082286948,
+              "deltaCI": [
+                -0.5083643089637419,
+                -0.08532940286151006
+              ],
+              "p": 0.005,
+              "blendGain": -0.02174025875684793,
+              "blendCI": [
+                -0.06389355149664548,
+                0.021094419560468352
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": true,
+              "closerThanShuffle": true,
+              "shuffle": -0.4087060383641181,
+              "shuffleCI": [
+                -0.4275234705589224,
+                -0.38907331802297984
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 0.6620006406113076,
+                  "ci": [
+                    0.6053717756026457,
+                    0.7242965801657414
+                  ],
+                  "shuffled": 0.4243669295983153,
+                  "shuffledCI": [
+                    0.4013025954835755,
+                    0.44990329839973503
+                  ]
+                },
+                "eus": {
+                  "distance": 0.6032229239386978,
+                  "ci": [
+                    0.4517719751821022,
+                    0.7706552328736521
+                  ],
+                  "shuffled": 0.5572492355933641,
+                  "shuffledCI": [
+                    0.518729797336834,
+                    0.5921977590980166
+                  ]
+                },
+                "tur": {
+                  "distance": 0.558688996852484,
+                  "ci": [
+                    0.36743708091325045,
+                    0.7681777134472777
+                  ],
+                  "shuffled": 0.6147901253655605,
+                  "shuffledCI": [
+                    0.5748726071658861,
+                    0.6510925683398124
+                  ]
+                },
+                "jpn": {
+                  "distance": 0.5470140080557286,
+                  "ci": [
+                    0.43525496660564444,
+                    0.678725177396646
+                  ],
+                  "shuffled": 0.6341827138665287,
+                  "shuffledCI": [
+                    0.5975507863956968,
+                    0.6685855046115968
+                  ]
+                }
+              },
+              "nearest": "quy"
+            }
+          }
+        },
+        "word": {
+          "exact": 0.16666666666666666,
+          "exactCI": [
+            0.07142857142857142,
+            0.2857142857142857
+          ],
+          "chance": 0.07142857142857142,
+          "exactP": 0.043,
+          "randomLanguage": [
+            0.0,
+            0.16666666666666666
+          ],
+          "balanced": 0.7814814814814816,
+          "unseen": 0.4407407407407408,
+          "unseenCI": [
+            0.3444444444444445,
+            0.5444444444444444
+          ],
+          "reasons": [
+            "Shuffling can bring the leading panel just as close or closer."
+          ],
+          "blend": false,
+          "status": "Inconclusive",
+          "versions": {
+            "raw": {
+              "delta": 0.30025688015794194,
+              "deltaCI": [
+                0.03876713468985667,
+                0.5143385031424282
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 0.0025,
+              "blendNull": [
+                -0.032313783593468995,
+                -0.0141278415615591
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.2207496125365968,
+              "shuffleCI": [
+                0.19571064107547126,
+                0.2495991719074474
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.3610115273127092,
+                  "ci": [
+                    0.8953924794057146,
+                    1.8123094385305345
+                  ],
+                  "shuffled": 0.8529997276919853,
+                  "shuffledCI": [
+                    0.8041927904471959,
+                    0.9197589292059712
+                  ]
+                },
+                "eus": {
+                  "distance": 1.3445724880831174,
+                  "ci": [
+                    0.8503650921528211,
+                    1.831137363325116
+                  ],
+                  "shuffled": 0.934364801119582,
+                  "shuffledCI": [
+                    0.8981016553266185,
+                    0.9867977002760145
+                  ]
+                },
+                "tur": {
+                  "distance": 1.3616044194364547,
+                  "ci": [
+                    0.9041386589809651,
+                    1.8074325325649157
+                  ],
+                  "shuffled": 0.8049053453322632,
+                  "shuffledCI": [
+                    0.7545492562973223,
+                    0.8763898046508027
+                  ]
+                }
+              },
+              "nearest": "rar"
+            },
+            "clean": {
+              "delta": 0.5421697206730398,
+              "deltaCI": [
+                0.5126951602552342,
+                0.5726110774955921
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.6226200415266955,
+              "shuffleCI": [
+                0.6097360441959296,
+                0.6368269846765072
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 2.374782154353822,
+                  "ci": [
+                    1.8469792482638934,
+                    2.9031850446459195
+                  ],
+                  "shuffled": 1.4725390390862785,
+                  "shuffledCI": [
+                    1.4308684281681365,
+                    1.5150956979492554
+                  ]
+                },
+                "eus": {
+                  "distance": 2.3779206688572754,
+                  "ci": [
+                    1.848696732259758,
+                    2.90353156950264
+                  ],
+                  "shuffled": 1.5624477084165755,
+                  "shuffledCI": [
+                    1.531514057980744,
+                    1.5965414101330002
+                  ]
+                },
+                "tur": {
+                  "distance": 2.365708615582105,
+                  "ci": [
+                    1.834981546695025,
+                    2.900582808971109
+                  ],
+                  "shuffled": 1.421450451331772,
+                  "shuffledCI": [
+                    1.37754967225604,
+                    1.4696721083666815
+                  ]
+                }
+              },
+              "nearest": "rar"
+            },
+            "simple": {
+              "delta": 0.6254096919524574,
+              "deltaCI": [
+                0.6066873206720109,
+                0.6472104001872029
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.6750681841565744,
+              "shuffleCI": [
+                0.667563138014438,
+                0.6822834284717605
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 2.8775456893544065,
+                  "ci": [
+                    2.506994796356525,
+                    3.2450242261299143
+                  ],
+                  "shuffled": 2.150936619667005,
+                  "shuffledCI": [
+                    2.1096680999917212,
+                    2.199537411476339
+                  ]
+                },
+                "eus": {
+                  "distance": 2.9322478097674742,
+                  "ci": [
+                    2.562069282581958,
+                    3.30156216869455
+                  ],
+                  "shuffled": 2.2335246504033677,
+                  "shuffledCI": [
+                    2.199196413811229,
+                    2.2754738280621347
+                  ]
+                },
+                "tur": {
+                  "distance": 2.861937513447535,
+                  "ci": [
+                    2.4865963298385028,
+                    3.2334216681265278
+                  ],
+                  "shuffled": 2.1066477347672903,
+                  "shuffledCI": [
+                    2.063060740767456,
+                    2.1551146473051124
+                  ]
+                }
+              },
+              "nearest": "tah"
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "Second",
+      "seeds": [
+        97,
+        389,
+        1021
+      ],
+      "directory": "reviewed-v2-profiles-97-389-1021",
+      "reportSHA256": "4b08ccc63384440c8f36f51b406445ab38113ce62b419d18f42dc078cb0bac63",
+      "units": {
+        "syllable": {
+          "exact": 0.5333333333333333,
+          "exactCI": [
+            0.37777777777777766,
+            0.6666666666666666
+          ],
+          "chance": 0.06666666666666667,
+          "exactP": 0.0002,
+          "randomLanguage": [
+            0.0,
+            0.2
+          ],
+          "balanced": 0.7555555555555555,
+          "unseen": 0.6222222222222221,
+          "unseenCI": [
+            0.48333333333333334,
+            0.7444444444444445
+          ],
+          "reasons": [
+            "Shuffling can bring the leading panel just as close or closer.",
+            "At least one tablet interval includes zero."
+          ],
+          "blend": false,
+          "status": "Inconclusive",
+          "versions": {
+            "raw": {
+              "delta": 0.0015829791126245052,
+              "deltaCI": [
+                -0.36946401507055343,
+                0.3258914799340331
+              ],
+              "p": 0.005,
+              "blendGain": 0.10051478352445697,
+              "blendCI": [
+                -0.13560214387766964,
+                0.13729021559184593
+              ],
+              "blendP": 0.0025,
+              "blendNull": [
+                -0.008894187463727181,
+                0.027204705949466917
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": true,
+              "shuffle": -0.20567633300668267,
+              "shuffleCI": [
+                -0.24568371595463004,
+                -0.16107787060156956
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 0.8025673613962341,
+                  "ci": [
+                    0.5502282183504881,
+                    1.0521486454362805
+                  ],
+                  "shuffled": 0.6086366746515233,
+                  "shuffledCI": [
+                    0.5599320406522909,
+                    0.6585023682648229
+                  ]
+                },
+                "eus": {
+                  "distance": 0.7944043961659093,
+                  "ci": [
+                    0.5284341025804008,
+                    1.0587134818548891
+                  ],
+                  "shuffled": 0.6221746448002248,
+                  "shuffledCI": [
+                    0.5744921233571413,
+                    0.6753095000708285
+                  ]
+                },
+                "tur": {
+                  "distance": 0.9343508606016667,
+                  "ci": [
+                    0.5837530539350811,
+                    1.2354078233282704
+                  ],
+                  "shuffled": 0.7181617266479765,
+                  "shuffledCI": [
+                    0.6780980721525117,
+                    0.7640874601848722
+                  ]
+                },
+                "jpn": {
+                  "distance": 0.7811590312354934,
+                  "ci": [
+                    0.5348625093923587,
+                    1.0280350365354227
+                  ],
+                  "shuffled": 0.617187826298878,
+                  "shuffledCI": [
+                    0.5706025738569768,
+                    0.669263533042438
+                  ]
+                }
+              },
+              "nearest": "mri"
+            },
+            "clean": {
+              "delta": 0.5560357803623269,
+              "deltaCI": [
+                0.3599825413753066,
+                0.7242990669303562
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 0.0025,
+              "blendNull": [
+                -0.02167711125667201,
+                -0.010127852904558232
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.41180726474192464,
+              "shuffleCI": [
+                0.38629808222725304,
+                0.437344085573933
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.3005779943924178,
+                  "ci": [
+                    0.9619480735572803,
+                    1.5962384096029303
+                  ],
+                  "shuffled": 0.9574931319611061,
+                  "shuffledCI": [
+                    0.9154836501458204,
+                    0.9984623519568125
+                  ]
+                },
+                "eus": {
+                  "distance": 1.301878051099444,
+                  "ci": [
+                    0.9709523473632409,
+                    1.5987725694116797
+                  ],
+                  "shuffled": 1.000538251318191,
+                  "shuffledCI": [
+                    0.9586389649470817,
+                    1.0419965623700853
+                  ]
+                },
+                "tur": {
+                  "distance": 1.5577477497206331,
+                  "ci": [
+                    1.22103705410609,
+                    1.8649769092560478
+                  ],
+                  "shuffled": 1.2377372552027566,
+                  "shuffledCI": [
+                    1.2016152287063342,
+                    1.2699513678453942
+                  ]
+                },
+                "jpn": {
+                  "distance": 1.2606248684203798,
+                  "ci": [
+                    0.9303207437467833,
+                    1.558179815519038
+                  ],
+                  "shuffled": 0.9510780767134056,
+                  "shuffledCI": [
+                    0.9081755053629549,
+                    0.9933362906943939
+                  ]
+                }
+              },
+              "nearest": "rar"
+            },
+            "simple": {
+              "delta": 0.8473725805056699,
+              "deltaCI": [
+                0.8180350695785741,
+                0.8759884004511193
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.7736168656774908,
+              "shuffleCI": [
+                0.7560027245565193,
+                0.7930364119429459
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.719588944243804,
+                  "ci": [
+                    1.436750582670432,
+                    2.013656809061563
+                  ],
+                  "shuffled": 1.4948335894894533,
+                  "shuffledCI": [
+                    1.4532389416597968,
+                    1.5379425987707882
+                  ]
+                },
+                "eus": {
+                  "distance": 1.7562778169168427,
+                  "ci": [
+                    1.4702209087310865,
+                    2.051841392550245
+                  ],
+                  "shuffled": 1.5436712138863373,
+                  "shuffledCI": [
+                    1.50049653480539,
+                    1.587927876539591
+                  ]
+                },
+                "tur": {
+                  "distance": 2.0344508329023547,
+                  "ci": [
+                    1.7581309715286837,
+                    2.3183406433490537
+                  ],
+                  "shuffled": 1.7949987145917354,
+                  "shuffledCI": [
+                    1.7574044938748277,
+                    1.8316677979399911
+                  ]
+                },
+                "jpn": {
+                  "distance": 1.697747004432293,
+                  "ci": [
+                    1.41060279237873,
+                    1.993319337703768
+                  ],
+                  "shuffled": 1.4810609348446766,
+                  "shuffledCI": [
+                    1.4381807454332816,
+                    1.525406512020028
+                  ]
+                }
+              },
+              "nearest": "smo"
+            }
+          }
+        },
+        "letter": {
+          "exact": 0.9333333333333333,
+          "exactCI": [
+            0.8,
+            1.0
+          ],
+          "chance": 0.06666666666666667,
+          "exactP": 0.0002,
+          "randomLanguage": [
+            0.0,
+            0.2
+          ],
+          "balanced": 0.7611111111111111,
+          "unseen": 0.45,
+          "unseenCI": [
+            0.24444444444444444,
+            0.6722222222222222
+          ],
+          "reasons": [
+            "The control panel is at least as close as both candidate panels."
+          ],
+          "blend": false,
+          "status": "Inconclusive",
+          "versions": {
+            "raw": {
+              "delta": -0.6688185739258607,
+              "deltaCI": [
+                -0.7144456748034045,
+                -0.6186037297213105
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": true,
+              "closerThanShuffle": true,
+              "shuffle": -0.7069878657815851,
+              "shuffleCI": [
+                -0.7180498155530995,
+                -0.694907102480749
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.219593615282969,
+                  "ci": [
+                    1.0322431174647808,
+                    1.4120671040618407
+                  ],
+                  "shuffled": 1.2241656477300096,
+                  "shuffledCI": [
+                    1.1968232138806487,
+                    1.2484059375662715
+                  ]
+                },
+                "eus": {
+                  "distance": 1.0404084855199942,
+                  "ci": [
+                    0.8549397105723776,
+                    1.231825329367561
+                  ],
+                  "shuffled": 1.0400419800343481,
+                  "shuffledCI": [
+                    1.0232713588583726,
+                    1.0611857376075389
+                  ]
+                },
+                "tur": {
+                  "distance": 0.9258027850263226,
+                  "ci": [
+                    0.7404657118395213,
+                    1.1195548761043588
+                  ],
+                  "shuffled": 0.9580060730292083,
+                  "shuffledCI": [
+                    0.9359315745447844,
+                    0.9830257998834013
+                  ]
+                },
+                "jpn": {
+                  "distance": 1.1530955239142704,
+                  "ci": [
+                    0.957474552929141,
+                    1.3564294868246614
+                  ],
+                  "shuffled": 1.2061372975699616,
+                  "shuffledCI": [
+                    1.1900957860039543,
+                    1.2242136383759576
+                  ]
+                }
+              },
+              "nearest": "gug"
+            },
+            "clean": {
+              "delta": -0.5282421013992833,
+              "deltaCI": [
+                -0.6315178596366935,
+                -0.42811752138087056
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": true,
+              "closerThanShuffle": true,
+              "shuffle": -0.6349074103101481,
+              "shuffleCI": [
+                -0.651652318133685,
+                -0.6191065914072934
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 0.9470681933996066,
+                  "ci": [
+                    0.813933502848207,
+                    1.0617194812513506
+                  ],
+                  "shuffled": 0.7455609517551928,
+                  "shuffledCI": [
+                    0.7220497680662288,
+                    0.7706764431462623
+                  ]
+                },
+                "eus": {
+                  "distance": 0.7744605230784761,
+                  "ci": [
+                    0.6646670412366912,
+                    0.8774720331945939
+                  ],
+                  "shuffled": 0.6831809066834234,
+                  "shuffledCI": [
+                    0.6574273963314717,
+                    0.7116333167426359
+                  ]
+                },
+                "tur": {
+                  "distance": 0.6347826317139313,
+                  "ci": [
+                    0.5461642973793344,
+                    0.7248229386457467
+                  ],
+                  "shuffled": 0.6385929077199202,
+                  "shuffledCI": [
+                    0.6081089431760537,
+                    0.670992801447438
+                  ]
+                },
+                "jpn": {
+                  "distance": 0.7692637741287449,
+                  "ci": [
+                    0.6378904045448311,
+                    0.8986935368536212
+                  ],
+                  "shuffled": 0.8190552624230967,
+                  "shuffledCI": [
+                    0.7974348480708002,
+                    0.8417263442991582
+                  ]
+                }
+              },
+              "nearest": "gug"
+            },
+            "simple": {
+              "delta": -0.30945495724483874,
+              "deltaCI": [
+                -0.5215460249215325,
+                -0.08423921040712458
+              ],
+              "p": 0.005,
+              "blendGain": -0.02191289472627833,
+              "blendCI": [
+                -0.06543941865221803,
+                0.020148154097093314
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": true,
+              "closerThanShuffle": true,
+              "shuffle": -0.4178139212740403,
+              "shuffleCI": [
+                -0.4376574695123367,
+                -0.39675498104339524
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 0.6685324862281732,
+                  "ci": [
+                    0.6165139225605287,
+                    0.7261945404923198
+                  ],
+                  "shuffled": 0.380019976494366,
+                  "shuffledCI": [
+                    0.3580489379587453,
+                    0.4044837934131048
+                  ]
+                },
+                "eus": {
+                  "distance": 0.6070724266667344,
+                  "ci": [
+                    0.4404456516239971,
+                    0.7890361663080504
+                  ],
+                  "shuffled": 0.5739808886176716,
+                  "shuffledCI": [
+                    0.5357155391534164,
+                    0.6155804132705673
+                  ]
+                },
+                "tur": {
+                  "distance": 0.5587239209786735,
+                  "ci": [
+                    0.3695725996244065,
+                    0.7684498892210777
+                  ],
+                  "shuffled": 0.6024197659521071,
+                  "shuffledCI": [
+                    0.5601807458380136,
+                    0.6461524722901744
+                  ]
+                },
+                "jpn": {
+                  "distance": 0.5448795740387273,
+                  "ci": [
+                    0.43485916989064044,
+                    0.6731111317964428
+                  ],
+                  "shuffled": 0.6162672935437914,
+                  "shuffledCI": [
+                    0.5758751506400809,
+                    0.6564508006324401
+                  ]
+                }
+              },
+              "nearest": "quy"
+            }
+          }
+        },
+        "word": {
+          "exact": 0.21428571428571427,
+          "exactCI": [
+            0.09523809523809523,
+            0.33333333333333337
+          ],
+          "chance": 0.07142857142857142,
+          "exactP": 0.0038,
+          "randomLanguage": [
+            0.0,
+            0.16666666666666666
+          ],
+          "balanced": 0.5814814814814815,
+          "unseen": 0.4296296296296296,
+          "unseenCI": [
+            0.3333333333333333,
+            0.5259259259259259
+          ],
+          "reasons": [
+            "Shuffling can bring the leading panel just as close or closer.",
+            "The panel contrast does not consistently clear the order-shuffle test."
+          ],
+          "blend": false,
+          "status": "Inconclusive",
+          "versions": {
+            "raw": {
+              "delta": 0.28114315385815525,
+              "deltaCI": [
+                0.05108199351161891,
+                0.4684732936358458
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 0.0025,
+              "blendNull": [
+                -0.02037543432293255,
+                -0.007899958006572567
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.19734837809605446,
+              "shuffleCI": [
+                0.16627769424089778,
+                0.22976586999034734
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.7790919733927224,
+                  "ci": [
+                    1.2189373024981969,
+                    2.325558496241716
+                  ],
+                  "shuffled": 1.3498747938987194,
+                  "shuffledCI": [
+                    1.1736888796486595,
+                    1.549366372167531
+                  ]
+                },
+                "eus": {
+                  "distance": 1.8437010690878881,
+                  "ci": [
+                    1.261500719625967,
+                    2.41024462666574
+                  ],
+                  "shuffled": 1.3912341853771992,
+                  "shuffledCI": [
+                    1.2201790451562113,
+                    1.5901401003550963
+                  ]
+                },
+                "tur": {
+                  "distance": 1.8487553225585918,
+                  "ci": [
+                    1.278777222567232,
+                    2.4079811037795165
+                  ],
+                  "shuffled": 1.3674453539279794,
+                  "shuffledCI": [
+                    1.1919330340786363,
+                    1.5739019248911954
+                  ]
+                }
+              },
+              "nearest": "smo"
+            },
+            "clean": {
+              "delta": 0.511759980025893,
+              "deltaCI": [
+                0.4618750518538271,
+                0.5550938157769926
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.5378946180280991,
+              "shuffleCI": [
+                0.5200083583744702,
+                0.5574027632515639
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 2.731199337396043,
+                  "ci": [
+                    2.198500272392468,
+                    3.1752652260443983
+                  ],
+                  "shuffled": 2.2255283165035444,
+                  "shuffledCI": [
+                    2.06991954366997,
+                    2.3764803855267815
+                  ]
+                },
+                "eus": {
+                  "distance": 2.835751891544106,
+                  "ci": [
+                    2.2977174781338694,
+                    3.2963705471097007
+                  ],
+                  "shuffled": 2.323759391348266,
+                  "shuffledCI": [
+                    2.169945922242872,
+                    2.4751070887334343
+                  ]
+                },
+                "tur": {
+                  "distance": 2.8253840719722176,
+                  "ci": [
+                    2.2897696085740065,
+                    3.283803428372408
+                  ],
+                  "shuffled": 2.2903382947449926,
+                  "shuffledCI": [
+                    2.135431537872897,
+                    2.441622783176581
+                  ]
+                }
+              },
+              "nearest": "tah"
+            },
+            "simple": {
+              "delta": 0.6069438635123556,
+              "deltaCI": [
+                0.5870459585453928,
+                0.6275011870354844
+              ],
+              "p": 0.015,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.5918844665026196,
+              "shuffleCI": [
+                0.5806659040242794,
+                0.604240092026246
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 3.3844512791024917,
+                  "ci": [
+                    2.876684010772477,
+                    3.981371124756507
+                  ],
+                  "shuffled": 3.213012202375143,
+                  "shuffledCI": [
+                    3.0583576904215604,
+                    3.3844695931170174
+                  ]
+                },
+                "eus": {
+                  "distance": 3.52709599429111,
+                  "ci": [
+                    3.009694246971864,
+                    4.132346304059086
+                  ],
+                  "shuffled": 3.3274996846717277,
+                  "shuffledCI": [
+                    3.1728804540123456,
+                    3.497711921555204
+                  ]
+                },
+                "tur": {
+                  "distance": 3.4963012768161494,
+                  "ci": [
+                    2.977476692434155,
+                    4.103606655275795
+                  ],
+                  "shuffled": 3.291668680334882,
+                  "shuffledCI": [
+                    3.1339488843799157,
+                    3.4641402367421317
+                  ]
+                }
+              },
+              "nearest": "tah"
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "Claude",
+      "seeds": [
+        7193,
+        264071,
+        880603
+      ],
+      "directory": "reviewed-v2-profiles-7193-264071-880603",
+      "reportSHA256": "916449193ee29974d6e795c133a87aa5ffb891be36996edab9518e9ee5022799",
+      "units": {
+        "syllable": {
+          "exact": 0.6444444444444445,
+          "exactCI": [
+            0.4666666666666667,
+            0.8222222222222221
+          ],
+          "chance": 0.06666666666666667,
+          "exactP": 0.0002,
+          "randomLanguage": [
+            0.0,
+            0.2
+          ],
+          "balanced": 0.7833333333333333,
+          "unseen": 0.6277777777777778,
+          "unseenCI": [
+            0.4888888888888889,
+            0.7666666666666666
+          ],
+          "reasons": [
+            "Shuffling can bring the leading panel just as close or closer.",
+            "At least one tablet interval includes zero."
+          ],
+          "blend": false,
+          "status": "Inconclusive",
+          "versions": {
+            "raw": {
+              "delta": 0.008154425004138766,
+              "deltaCI": [
+                -0.3261806415355609,
+                0.3263044738722934
+              ],
+              "p": 0.005,
+              "blendGain": 0.09437004761736878,
+              "blendCI": [
+                -0.12428459288902449,
+                0.1321706833683814
+              ],
+              "blendP": 0.0025,
+              "blendNull": [
+                -0.005648635845906761,
+                0.025793823092350895
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": true,
+              "shuffle": -0.1892360161105474,
+              "shuffleCI": [
+                -0.22708020101710175,
+                -0.14898100572716358
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 0.8081926287261523,
+                  "ci": [
+                    0.5652447144441936,
+                    1.063726384210875
+                  ],
+                  "shuffled": 0.6125848291211529,
+                  "shuffledCI": [
+                    0.566202116547665,
+                    0.6651750192831118
+                  ]
+                },
+                "eus": {
+                  "distance": 0.8058240499387559,
+                  "ci": [
+                    0.5535842273738291,
+                    1.0707891855887954
+                  ],
+                  "shuffled": 0.6226869131568645,
+                  "shuffledCI": [
+                    0.576906222166388,
+                    0.6757614444118752
+                  ]
+                },
+                "tur": {
+                  "distance": 0.9628082507381348,
+                  "ci": [
+                    0.6325809370450665,
+                    1.276461342858256
+                  ],
+                  "shuffled": 0.7433420978156917,
+                  "shuffledCI": [
+                    0.7069056496209684,
+                    0.7867000603672977
+                  ]
+                },
+                "jpn": {
+                  "distance": 0.7700650732352481,
+                  "ci": [
+                    0.5584870886058746,
+                    0.9760518168411104
+                  ],
+                  "shuffled": 0.6464954466526844,
+                  "shuffledCI": [
+                    0.6011337706247687,
+                    0.6992257267693146
+                  ]
+                }
+              },
+              "nearest": "ton"
+            },
+            "clean": {
+              "delta": 0.5583898016850731,
+              "deltaCI": [
+                0.3742541458248575,
+                0.7203082088754337
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 0.0025,
+              "blendNull": [
+                -0.022423392311122226,
+                -0.01120486360133716
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.43724638933849874,
+              "shuffleCI": [
+                0.40825268390871544,
+                0.46594572020440483
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.3220793904459356,
+                  "ci": [
+                    1.0076751179899468,
+                    1.635429263541837
+                  ],
+                  "shuffled": 0.9919411124389794,
+                  "shuffledCI": [
+                    0.9476827160786749,
+                    1.0361661953371104
+                  ]
+                },
+                "eus": {
+                  "distance": 1.332918490925264,
+                  "ci": [
+                    1.0171650988760932,
+                    1.6454346345017232
+                  ],
+                  "shuffled": 1.0282307372884394,
+                  "shuffledCI": [
+                    0.9849511366712977,
+                    1.0699495138166137
+                  ]
+                },
+                "tur": {
+                  "distance": 1.597225589379515,
+                  "ci": [
+                    1.2899468029856216,
+                    1.9017834075153506
+                  ],
+                  "shuffled": 1.2799615576121663,
+                  "shuffledCI": [
+                    1.2444443480848877,
+                    1.3147233554321063
+                  ]
+                },
+                "jpn": {
+                  "distance": 1.2065710402595509,
+                  "ci": [
+                    0.9102512296911478,
+                    1.5021127555087463
+                  ],
+                  "shuffled": 0.9319608391046249,
+                  "shuffledCI": [
+                    0.8857697199292123,
+                    0.9722227754846167
+                  ]
+                }
+              },
+              "nearest": "rar"
+            },
+            "simple": {
+              "delta": 0.8423356846241193,
+              "deltaCI": [
+                0.8121356968088221,
+                0.8723888676212226
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.7928009361023941,
+              "shuffleCI": [
+                0.7751237130897085,
+                0.8094144934905333
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.7758013742356402,
+                  "ci": [
+                    1.495678820078004,
+                    2.041499639518503
+                  ],
+                  "shuffled": 1.5437048374005775,
+                  "shuffledCI": [
+                    1.5056338995876057,
+                    1.5829387621760829
+                  ]
+                },
+                "eus": {
+                  "distance": 1.8073723106260309,
+                  "ci": [
+                    1.5285353400912587,
+                    2.0732063648864196
+                  ],
+                  "shuffled": 1.5836840939077765,
+                  "shuffledCI": [
+                    1.5458598427602075,
+                    1.6216845053855669
+                  ]
+                },
+                "tur": {
+                  "distance": 2.0897964098812274,
+                  "ci": [
+                    1.8194488989882982,
+                    2.3480025567988774
+                  ],
+                  "shuffled": 1.8453490572276847,
+                  "shuffledCI": [
+                    1.8125167452515,
+                    1.8775370207668756
+                  ]
+                },
+                "jpn": {
+                  "distance": 1.6376738529403196,
+                  "ci": [
+                    1.3609236348487417,
+                    1.901892295343189
+                  ],
+                  "shuffled": 1.4471974633898237,
+                  "shuffledCI": [
+                    1.4078367015673936,
+                    1.4855003129327167
+                  ]
+                }
+              },
+              "nearest": "smo"
+            }
+          }
+        },
+        "letter": {
+          "exact": 0.9333333333333333,
+          "exactCI": [
+            0.8666666666666666,
+            0.9777777777777777
+          ],
+          "chance": 0.06666666666666667,
+          "exactP": 0.0002,
+          "randomLanguage": [
+            0.0,
+            0.2
+          ],
+          "balanced": 0.7203703703703704,
+          "unseen": 0.5425925925925926,
+          "unseenCI": [
+            0.3703703703703703,
+            0.7314814814814815
+          ],
+          "reasons": [
+            "A control matches or beats the closest candidate.",
+            "The control panel is at least as close as both candidate panels."
+          ],
+          "blend": false,
+          "status": "Inconclusive",
+          "versions": {
+            "raw": {
+              "delta": -0.6518507005054179,
+              "deltaCI": [
+                -0.6924558863318554,
+                -0.6098656137509957
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": true,
+              "closerThanShuffle": true,
+              "shuffle": -0.6871924537492624,
+              "shuffleCI": [
+                -0.696677607081439,
+                -0.6758497002828762
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.2157493843677663,
+                  "ci": [
+                    1.0315885928328625,
+                    1.3991179846435227
+                  ],
+                  "shuffled": 1.2243072066075305,
+                  "shuffledCI": [
+                    1.200166570042742,
+                    1.2489375042053414
+                  ]
+                },
+                "eus": {
+                  "distance": 1.0489196975176933,
+                  "ci": [
+                    0.8596901064373684,
+                    1.23631601103675
+                  ],
+                  "shuffled": 1.0498484220236797,
+                  "shuffledCI": [
+                    1.0339795829526404,
+                    1.0675471878231542
+                  ]
+                },
+                "tur": {
+                  "distance": 0.9328520096154646,
+                  "ci": [
+                    0.7413693567525103,
+                    1.1216440592267685
+                  ],
+                  "shuffled": 0.9722946307030453,
+                  "shuffledCI": [
+                    0.9474309312067514,
+                    0.9953421412512412
+                  ]
+                },
+                "jpn": {
+                  "distance": 1.1402414992167265,
+                  "ci": [
+                    0.9364253177125021,
+                    1.3437364886526035
+                  ],
+                  "shuffled": 1.1984573477833889,
+                  "shuffledCI": [
+                    1.181069374305656,
+                    1.2162164064600838
+                  ]
+                }
+              },
+              "nearest": "gug"
+            },
+            "clean": {
+              "delta": -0.5186987056164453,
+              "deltaCI": [
+                -0.6101508594120828,
+                -0.4176172275081152
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": true,
+              "closerThanShuffle": true,
+              "shuffle": -0.6183887057968227,
+              "shuffleCI": [
+                -0.6350654972768613,
+                -0.6032132614805443
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 0.9386505845691806,
+                  "ci": [
+                    0.8025834672280995,
+                    1.0492643184732184
+                  ],
+                  "shuffled": 0.7483555708441794,
+                  "shuffledCI": [
+                    0.7260828783262968,
+                    0.7745485381894097
+                  ]
+                },
+                "eus": {
+                  "distance": 0.7722785209024441,
+                  "ci": [
+                    0.6683984490417584,
+                    0.8692548132145971
+                  ],
+                  "shuffled": 0.6733386023497381,
+                  "shuffledCI": [
+                    0.6478273225255838,
+                    0.7010148074881324
+                  ]
+                },
+                "tur": {
+                  "distance": 0.6332349607755404,
+                  "ci": [
+                    0.5481013284797809,
+                    0.7187713015848214
+                  ],
+                  "shuffled": 0.6518660852461341,
+                  "shuffledCI": [
+                    0.6178705049066965,
+                    0.6840337003125501
+                  ]
+                },
+                "jpn": {
+                  "distance": 0.7555785783425486,
+                  "ci": [
+                    0.6262164006963256,
+                    0.8830243813429542
+                  ],
+                  "shuffled": 0.8124287030632119,
+                  "shuffledCI": [
+                    0.7892594066480952,
+                    0.8367843901383427
+                  ]
+                }
+              },
+              "nearest": "gug"
+            },
+            "simple": {
+              "delta": -0.31339657413332245,
+              "deltaCI": [
+                -0.5168250146793103,
+                -0.12051093754538518
+              ],
+              "p": 0.005,
+              "blendGain": -0.023041698034341085,
+              "blendCI": [
+                -0.05713500314588127,
+                0.007370985262957426
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": true,
+              "panelControlWins": true,
+              "closerThanShuffle": true,
+              "shuffle": -0.40982207622016636,
+              "shuffleCI": [
+                -0.42880898819328717,
+                -0.39295851867193704
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 0.6595107649490705,
+                  "ci": [
+                    0.6080491381108311,
+                    0.7154610384592364
+                  ],
+                  "shuffled": 0.3893616660816207,
+                  "shuffledCI": [
+                    0.3672366092097007,
+                    0.413219274517719
+                  ]
+                },
+                "eus": {
+                  "distance": 0.5880170668328107,
+                  "ci": [
+                    0.42310608884713496,
+                    0.7403860346991951
+                  ],
+                  "shuffled": 0.5405060535439222,
+                  "shuffledCI": [
+                    0.502414939400099,
+                    0.5781885081249835
+                  ]
+                },
+                "tur": {
+                  "distance": 0.549865056039182,
+                  "ci": [
+                    0.3643591126124511,
+                    0.7321665506196319
+                  ],
+                  "shuffled": 0.6137485902055926,
+                  "shuffledCI": [
+                    0.5746972784927258,
+                    0.6545453254728504
+                  ]
+                },
+                "jpn": {
+                  "distance": 0.5318008225408608,
+                  "ci": [
+                    0.4172281096609307,
+                    0.6542442046163948
+                  ],
+                  "shuffled": 0.6182513734815934,
+                  "shuffledCI": [
+                    0.5859968239933199,
+                    0.6540952364227344
+                  ]
+                }
+              },
+              "nearest": "jpn"
+            }
+          }
+        },
+        "word": {
+          "exact": 0.16666666666666666,
+          "exactCI": [
+            0.09464285714285717,
+            0.23809523809523814
+          ],
+          "chance": 0.07142857142857142,
+          "exactP": 0.0278,
+          "randomLanguage": [
+            0.0,
+            0.16666666666666666
+          ],
+          "balanced": 0.6814814814814815,
+          "unseen": 0.6,
+          "unseenCI": [
+            0.44814814814814813,
+            0.7370370370370369
+          ],
+          "reasons": [
+            "Shuffling can bring the leading panel just as close or closer.",
+            "The panel contrast does not consistently clear the order-shuffle test."
+          ],
+          "blend": false,
+          "status": "Inconclusive",
+          "versions": {
+            "raw": {
+              "delta": 0.24317976155343857,
+              "deltaCI": [
+                0.04725168660679484,
+                0.4126841275950966
+              ],
+              "p": 0.005,
+              "blendGain": -0.00165729200784126,
+              "blendCI": [
+                -0.004239581946658083,
+                0.0
+              ],
+              "blendP": 0.04,
+              "blendNull": [
+                -0.017777909563863648,
+                -0.0010547186218282823
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.18058368851788376,
+              "shuffleCI": [
+                0.1463840683773453,
+                0.21339234712145272
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 1.7829601722661992,
+                  "ci": [
+                    1.2856682205455512,
+                    2.2962197052653917
+                  ],
+                  "shuffled": 1.314933972872911,
+                  "shuffledCI": [
+                    1.1479901720875545,
+                    1.5038796771025351
+                  ]
+                },
+                "eus": {
+                  "distance": 1.8312160312291321,
+                  "ci": [
+                    1.2738899207508245,
+                    2.3933489039077274
+                  ],
+                  "shuffled": 1.3243116835492952,
+                  "shuffledCI": [
+                    1.146584434961716,
+                    1.5254309966536177
+                  ]
+                },
+                "tur": {
+                  "distance": 1.9596863797617867,
+                  "ci": [
+                    1.4000538768257749,
+                    2.5315322014650627
+                  ],
+                  "shuffled": 1.3714345724404655,
+                  "shuffledCI": [
+                    1.2097321586267844,
+                    1.561013761229781
+                  ]
+                }
+              },
+              "nearest": "mri"
+            },
+            "clean": {
+              "delta": 0.4436431052244214,
+              "deltaCI": [
+                0.4074372247821863,
+                0.4826760530416972
+              ],
+              "p": 0.005,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.49680472022861266,
+              "shuffleCI": [
+                0.47854754611013034,
+                0.5186857796388161
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 2.7603162956037814,
+                  "ci": [
+                    2.2113865258538183,
+                    3.2463628567667038
+                  ],
+                  "shuffled": 2.106360582221095,
+                  "shuffledCI": [
+                    1.9510568185413202,
+                    2.2534026200442434
+                  ]
+                },
+                "eus": {
+                  "distance": 2.8787910391896085,
+                  "ci": [
+                    2.301656602192825,
+                    3.4114119393340694
+                  ],
+                  "shuffled": 2.220337465663951,
+                  "shuffledCI": [
+                    2.0662394888438067,
+                    2.378709577216522
+                  ]
+                },
+                "tur": {
+                  "distance": 3.0245462119725626,
+                  "ci": [
+                    2.4505355881958244,
+                    3.556019972038243
+                  ],
+                  "shuffled": 2.272693318766251,
+                  "shuffledCI": [
+                    2.123516540332817,
+                    2.417171609788547
+                  ]
+                }
+              },
+              "nearest": "mri"
+            },
+            "simple": {
+              "delta": 0.538330438178034,
+              "deltaCI": [
+                0.5193140196957153,
+                0.5602625309483643
+              ],
+              "p": 0.26,
+              "blendGain": 0.0,
+              "blendCI": [
+                0.0,
+                0.0
+              ],
+              "blendP": 1.0,
+              "blendNull": [
+                0.0,
+                0.0
+              ],
+              "controlWins": false,
+              "panelControlWins": false,
+              "closerThanShuffle": false,
+              "shuffle": 0.5452825001444982,
+              "shuffleCI": [
+                0.5313565793402839,
+                0.5587413223816269
+              ],
+              "controls": {
+                "fin": {
+                  "distance": 3.318857038747942,
+                  "ci": [
+                    2.812873343116593,
+                    3.829671490272436
+                  ],
+                  "shuffled": 3.0650928134110687,
+                  "shuffledCI": [
+                    2.9145149012645217,
+                    3.218904509490553
+                  ]
+                },
+                "eus": {
+                  "distance": 3.5342939916345015,
+                  "ci": [
+                    2.9973356925956782,
+                    4.0555913847275376
+                  ],
+                  "shuffled": 3.2038294638484732,
+                  "shuffledCI": [
+                    3.0569534357766455,
+                    3.357283618949044
+                  ]
+                },
+                "tur": {
+                  "distance": 3.644798485033128,
+                  "ci": [
+                    3.118073330959173,
+                    4.157939041839059
+                  ],
+                  "shuffled": 3.2568190104567556,
+                  "shuffledCI": [
+                    3.108565046305512,
+                    3.4025713557700943
+                  ]
+                }
+              },
+              "nearest": "mri"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "draws": 399,
+  "boot": 1000,
+  "controls": {
+    "fin": "Finnish",
+    "eus": "Basque",
+    "tur": "Turkish",
+    "jpn": "Japanese"
+  },
+  "reviewHash": "d30073c1e68f2aafa009741bbe94b8c92eca8899b231a59b01bfa2da677c154a"
+}
