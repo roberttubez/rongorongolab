@@ -120,6 +120,13 @@ def cmd_recurrence(args) -> None:
 
 
 def cmd_influence(args) -> None:
+    if args.pairs:
+        from .experiments.pairs import run_pairs
+
+        run = run_pairs(seed=args.seed, n=10 if args.quick else 200)
+        print(run)
+        print(open(f"{run}/report.md").read())
+        return
     from .experiments.influence import run_influence
 
     small = dict(n_ref=20, n_mix=2, n_cal=5, n_gate=3, n_tablets=5, n_shuffles=50) if args.quick else {}
@@ -173,6 +180,7 @@ def main(argv: list[str] | None = None) -> None:
     r = sub.add_parser("influence", help="H6: mixing test and doubled sequences")
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--quick", action="store_true", help="small, fast run for smoke tests")
+    r.add_argument("--pairs", action="store_true", help="post hoc check only: doubled pairs in every text")
     r.set_defaults(fn=cmd_influence)
     args = p.parse_args(argv)
     RESULTS.mkdir(exist_ok=True)

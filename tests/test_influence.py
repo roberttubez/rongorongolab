@@ -122,3 +122,15 @@ def test_catalogue_finds_places():
         for it in r["items"]:
             k, line = it["place"] - 1, lines[it["line"]]
             assert line[k:k + p] == line[k + p:k + 2 * p] == it["block"].split("-")
+
+
+def test_pairs_count_each_pair_once():
+    from rongolab.experiments.pairs import pair_stats
+
+    filler = [f"f{i}" for i in range(96)]
+    one = [["A", "B", "A", "B"], ["A", "B", "A", "B"], ["B", "A", "B", "A"], filler]
+    s = pair_stats(one, np.random.default_rng(0))
+    assert abs(s["rate"] - 1000 * 3 / 108) < 1e-9
+    assert abs(s["distinct"] - 1000 * 1 / 108) < 1e-9
+    none = pair_stats([filler], np.random.default_rng(0))
+    assert none["rate"] == 0 and none["excess"] == 0

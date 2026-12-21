@@ -1,0 +1,15 @@
+{
+  "created": "2026-12-21T10:42:45+00:00",
+  "rongolab_version": "0.1.0",
+  "git_commit": "896dd2d62c8ee810a779f575060be2040b467972",
+  "git_dirty": true,
+  "data_fingerprint": "0a2dfb3c16838564",
+  "python": "3.13.18",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "config": {
+    "seed": 0,
+    "n": 200,
+    "n_tokens": 1500,
+    "post_hoc": true
+  }
+}
