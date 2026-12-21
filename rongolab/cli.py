@@ -9,6 +9,7 @@
     rongolab all                benchmark, then both tests, then the summary report
     rongolab report             combine the latest runs into results/SUMMARY.md
     rongolab recurrence         recurring glyph sequences (horizontal, vertical) vs null texts
+    rongolab influence          H6: would South American loans be noticed, and doubled sequences
 """
 
 from __future__ import annotations
@@ -118,6 +119,15 @@ def cmd_recurrence(args) -> None:
     print(open(f"{run}/report.md").read())
 
 
+def cmd_influence(args) -> None:
+    from .experiments.influence import run_influence
+
+    small = dict(n_ref=20, n_mix=2, n_cal=5, n_gate=3, n_tablets=5, n_shuffles=50) if args.quick else {}
+    run = run_influence(seed=args.seed, **small)
+    print(run)
+    print(open(f"{run}/report.md").read())
+
+
 def cmd_all(args) -> None:
     cmd_benchmark(args)
     cmd_structural(args)
@@ -160,6 +170,10 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--n-null", type=int, default=200)
     r.set_defaults(fn=cmd_recurrence)
+    r = sub.add_parser("influence", help="H6: mixing test and doubled sequences")
+    r.add_argument("--seed", type=int, default=0)
+    r.add_argument("--quick", action="store_true", help="small, fast run for smoke tests")
+    r.set_defaults(fn=cmd_influence)
     args = p.parse_args(argv)
     RESULTS.mkdir(exist_ok=True)
     args.fn(args)
