@@ -1,0 +1,19 @@
+{
+  "created": "2026-12-21T10:09:02+00:00",
+  "rongolab_version": "0.1.0",
+  "git_commit": "6c04a5fc8de6220705f76eddf711caaf26ffb082",
+  "git_dirty": true,
+  "data_fingerprint": "0a2dfb3c16838564",
+  "python": "3.13.18",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "config": {
+    "bootstrap_seed": 7,
+    "paired_seed_resamples": 50000,
+    "interval_order": [
+      "lo",
+      "median",
+      "hi"
+    ],
+    "task": 7
+  }
+}

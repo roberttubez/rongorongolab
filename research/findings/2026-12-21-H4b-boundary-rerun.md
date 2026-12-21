@@ -1,6 +1,7 @@
 # H4b re-run: blank lines and the Quechua cleaning do not change H4's main decisions
 
-**Status:** run and written by Claude on 21 December 2026. **Not yet verified by Codex** (rule 2).
+**Status:** Claude ran and wrote H4b on 21 December 2026.
+[Codex independently reproduced the results](../reviews/2026-12-21-H4b-seeds345.md) and requested revisions to the interpretation and one rounded value (verdict **revise**). This version applies them.
 
 Codex's review of H4 found that the genre texts were not split at blank lines, as registered, and that the
 Quechua liturgy had cleaning slips. This re-run fixes both and applies H4's rules again.
@@ -13,8 +14,8 @@ Quechua liturgy had cleaning slips. This re-run fixes both and applies H4's rule
 * By the letter of the registered rule, H4 is **not** fully robust. One secondary rule changed: K5 in raw (does a
   chant with whole words as units reach the tablets?) went from "no, yes, no" to "yes, yes, yes" across the three
   seeds.
-* A post hoc check shows that the blank lines did not cause this. K5 in raw sits at its cut, and H4's "no" was the
-  less typical outcome. The H4 finding is corrected there.
+* In the post hoc check, raw K5 usually passed with either layout. Its overlap is marginal, and the paired results
+  leave a boundary effect unresolved. The H4 finding is corrected there.
 
 ## Runs
 
@@ -23,9 +24,9 @@ Quechua liturgy had cleaning slips. This re-run fixes both and applies H4's rule
 * [`results/20261221-084334-k5-margin`](../../results/20261221-084334-k5-margin/report.md): the post hoc K5 check,
   seeds 100 to 139.
 
-**Design and rules:** [`research/hypotheses/H4b-boundary-sensitivity.md`](../hypotheses/H4b-boundary-sensitivity.md),
-written before the run. `provenance.json` stores the file's SHA-256 (`3a588540acfc4d18…`). The working tree was not
-committed at run time, so the provenance says dirty.
+**Design and rules** are in [H4b](../hypotheses/H4b-boundary-sensitivity.md). The author reports writing them before
+the run. Git first records the design and results together. `provenance.json` stores the file's SHA-256
+(`3a588540acfc4d18…`). The working tree was not committed at run time, so the provenance says dirty.
 
 **Benchmark (rule 3):** the same as H4. Test A, which contains these repetition features, identifies the language
 group 0.78 [0.61, 0.92] of the time on distorted fake scripts (chance 0.33). This experiment measures and does not
@@ -33,7 +34,7 @@ classify.
 
 ## What was changed
 
-| Text | Lines before | Lines after | Median syllables per line |
+| Text | Lines before | Lines after | Upper median syllables per line |
 |---|---|---|---|
 | Māori chants (Grey 1853) | 1,720 | 10,229 | 38 → 9 |
 | Hawaiian mele (Emerson 1909) | 192 | 252 | 92 → 66 |
@@ -89,25 +90,53 @@ medians (tablets 2.29 in clean and 1.42 in simple, references 0.87 to 1.22). By 
 
 This check was **not** pre-registered. It was added after K5 changed and does not override the rule above.
 
-With 40 new seeds, K5 in raw comes out "yes" about as often with either version of the text:
+In two batches of 40 new seeds, K5 in raw comes out "yes" about as often with either version of the text:
 
-| Kalevala lines | Seeds with yes | Pooled: Kalevala upper bound / tablets lower bound (rep1) | Pooled answer |
-|---|---|---|---|
-| original | 34 of 40 | 2.900 / 2.710 | yes |
-| blank lines end a line | 33 of 40 | 2.880 / 2.710 | yes |
+| Kalevala lines | Seeds | Seeds with yes | Pooled: Kalevala upper bound / tablets lower bound (rep1) | Pooled answer |
+|---|---|---|---|---|
+| original | 100–139 (Claude) | 34 of 40 | 2.900 / 2.710 | yes |
+| blank lines end a line | 100–139 (Claude) | 33 of 40 | 2.880 / 2.710 | yes |
+| original | 200–239 (Codex) | 31 of 40 | 2.920 / 2.735 | yes |
+| blank lines end a line | 200–239 (Codex) | 28 of 40 | 2.883 / 2.735 | yes |
 
-So the change comes from sampling noise at the cut, not from the blank lines. H4 reported "no" because seeds 0 and 2
+Some seeds switch from yes to no and others from no to yes. Both pooled comparisons pass, and the data are consistent
+with sampling variation. They do not isolate the effect of the line breaks. The share of "yes"
+with blank-line breaks minus the share without is −0.025 [−0.175, 0.125] in the first batch and −0.075 [−0.225, 0.075]
+in the second (Codex, resampling seeds). H4 reported "no" because seeds 0 and 2
 fell on the less common side. The better reading of K5 in raw is **compatible, but marginal**. In all three
 transcriptions a chant written with one sign per word is then not excluded.
 
-K5 is a weak test: it only asks whether two wide intervals touch. The Kalevala's word-level `rep1_excess` in the
+K5 asks whether the same word-level genre text reaches the tablets on both measures. Here both pooled intervals overlap
+their tablet counterparts, with little overlap for rep1. The Kalevala's word-level `rep1_excess` in the
 original run is 0.85 [0.00–2.79], against the tablets' 5.16 [2.85–8.24] in raw. The medians are far apart.
+
+## Codex's check with new seeds
+
+Codex worked from a clean clone of `6c04a5f` ([review](../reviews/2026-12-21-H4b-seeds345.md)). The criteria for
+"broken" were fixed in the task before the run, and none was met.
+
+* **Replay:** seeds 0, 1 and 2 give the stored files byte for byte
+  ([run](../../results/20261221-111034-repetition-boundary/report.md)).
+* **New seeds 3, 4 and 5** ([run](../../results/20261221-111106-repetition-boundary/report.md)), upper bounds of K1 with
+  both fixes:
+
+  | Reference | raw | clean | simple |
+  |---|---|---|---|
+  | Quechua | 0.143, 0.148, 0.151 | 0.221, 0.231, 0.224 | 0.573, 0.584, 0.570 |
+  | Kalevala | 0.335, 0.313, 0.317 | **0.505**, 0.487, 0.491 | 1.259, 1.222, 1.254 |
+
+* None of the 81 yes/no results changes in two of these three seeds. K5 in raw flips in seed 5 only, and the
+  Kalevala's K1 in clean in seed 3 only. These seeds alone would pass the robustness rule. They do not replace the
+  registered seeds, so the verdict "not fully robust" stands.
+* The shuffle claim (B5) again holds only in raw, and rule 4 again includes 1 with every seed.
+* All 19 Quechua corrections were checked against the stored text extracts (not the PDFs), and no line of content was
+  lost.
 
 ## Predictions, checked
 
 * "The cleaning alone changes nothing": correct.
 * "B1 and B2 do not change": correct.
-* "The Māori chants' shuffled AA excess rises": **wrong**. It fell slightly at syllable level, from 1.08, 1.08 and
+* "The Māori chants' shuffled AA excess rises": **wrong**. It fell slightly at syllable level, from 1.08, 1.07 and
   1.09 to 1.04, 1.04 and 1.03 across the three seeds. The largest shift in any syllable-level median, across both measures and
   their shuffled versions, is 0.10 (Māori `rep2_excess`, seed 1: 1.32 to 1.42).
 
@@ -120,11 +149,16 @@ original run is 0.85 [0.00–2.79], against the tablets' 5.16 [2.85–8.24] in r
 
 ## Limits
 
+* The blank-line comparison changes two things at once. Shuffling differently cut lines uses a different number of random
+  draws, so the arms soon measure different windows of the text (for the Kalevala's words, from the 6th to 20th of the
+  1,000 pseudo-texts on, in seeds 0 to 5). B4 shows which switch reproduces a flip. It does not show whether the new
+  boundaries or the new windows cause it.
 * The registered rule compares three seeds and is sensitive to results that sit at a cut, as K5 showed. The
   Kalevala's K1 result in clean (upper bounds up to 0.495 against 0.5) is in the same position and should not carry
   weight on its own.
-* A verse, a stanza and a tablet line remain different units. The re-run shows that the decisions do not depend on
-  this choice. It does not make the lines comparable.
+* A verse, a stanza and a tablet line remain different units. The main decisions held for the two layouts
+  tested. Raw K5 changed under the registered rule, and the clean Kalevala K1 result crossed the cut in one reviewer
+  seed. The re-run does not make the lines comparable.
 * The Quechua text still contains Spanish loan headings (*Pregunta*, *Exhortacion*) and prayers printed more than
   once.
 * The confounds of H4 still apply: coarse genre labels, modern translated UDHR, small corpora.
@@ -138,5 +172,5 @@ bin/rongolab repetition-boundary --k5-margin --seeds $(seq 100 139)
 .venv/bin/python -m pytest -q tests/test_repetition.py
 ```
 
-The reviewer should use other seeds, for example `--seeds 3 4 5`. Those have no stored H4 run, so the replay check
-does not apply to them.
+Codex used `--seeds 3 4 5`, and `--k5-margin --seeds $(seq 200 239)`
+([run](../../results/20261221-111200-k5-margin/report.md)).
