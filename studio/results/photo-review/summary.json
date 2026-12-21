@@ -1,0 +1,152 @@
+{
+  "all": {
+    "fields": 11167,
+    "photo": 9078,
+    "window": 7069,
+    "newlyPlaced": 3345,
+    "withoutWindow": 4098,
+    "both": 31,
+    "attempted": 10230,
+    "partial": 143,
+    "byStatus": {
+      "Row search": 7069,
+      "Unresolved code": 449,
+      "No aligned scan": 488,
+      "Indirect only": 1152,
+      "Unplaced search": 2009
+    }
+  },
+  "layers": {
+    "raw": {
+      "fields": 8949,
+      "photo": 7092,
+      "window": 7069,
+      "newlyPlaced": 3345,
+      "withoutWindow": 1880,
+      "both": 31,
+      "attempted": 8242,
+      "partial": 142,
+      "byStatus": {
+        "Row search": 7069,
+        "Unresolved code": 292,
+        "No aligned scan": 415,
+        "Indirect only": 1150,
+        "Unplaced search": 23
+      }
+    },
+    "supplement": {
+      "fields": 1942,
+      "photo": 1819,
+      "window": 0,
+      "newlyPlaced": 0,
+      "withoutWindow": 1942,
+      "both": 0,
+      "attempted": 1819,
+      "partial": 0,
+      "byStatus": {
+        "Unplaced search": 1819,
+        "Unresolved code": 123
+      }
+    },
+    "digital": {
+      "fields": 276,
+      "photo": 167,
+      "window": 0,
+      "newlyPlaced": 0,
+      "withoutWindow": 276,
+      "both": 0,
+      "attempted": 169,
+      "partial": 1,
+      "byStatus": {
+        "Indirect only": 2,
+        "Unresolved code": 34,
+        "Unplaced search": 167,
+        "No aligned scan": 73
+      }
+    }
+  },
+  "remaining": {
+    "fields": 7069,
+    "photo": 5187,
+    "window": 3345,
+    "newlyPlaced": 3345,
+    "withoutWindow": 3724,
+    "both": 1,
+    "attempted": 6337,
+    "partial": 70,
+    "byStatus": {
+      "Row search": 3345,
+      "No aligned scan": 401,
+      "Unresolved code": 331,
+      "Indirect only": 1150,
+      "Unplaced search": 1842
+    }
+  },
+  "scanImages": 74,
+  "photoImages": 53,
+  "runs": 1147,
+  "outlineFiles": 49,
+  "outlineRecords": 31270,
+  "outlineRows": 611,
+  "distinctScannedOutlines": 28339,
+  "upgraded": 24,
+  "upgradesByType": {
+    "Enhanced view": 3,
+    "Photograph": 15,
+    "Tracing": 2,
+    "Rubbing": 1,
+    "Drawing on slide": 1,
+    "Reversed slide": 1,
+    "Lantern slide": 1
+  },
+  "reviewed": {
+    "Image support": 4,
+    "Enhanced only": 2,
+    "Open reading": 7,
+    "Keep local": 1,
+    "Data conversion": 3,
+    "Text only": 3
+  },
+  "reviewCount": 20,
+  "reopened": 8,
+  "rawLines": 230,
+  "ceippDiff": [
+    "Aa1",
+    "Aa2",
+    "Bv7",
+    "Ca8",
+    "Er4",
+    "Er8",
+    "Ev6",
+    "Pr11",
+    "Pr6",
+    "Pr8",
+    "Pv7"
+  ],
+  "casesWithBoth": 20,
+  "seeds": [
+    73,
+    313,
+    1021
+  ],
+  "controls": [
+    [
+      73,
+      20,
+      1.0,
+      1.0
+    ],
+    [
+      313,
+      20,
+      1.0,
+      1.0
+    ],
+    [
+      1021,
+      20,
+      1.0,
+      1.0
+    ]
+  ]
+}

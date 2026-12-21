@@ -332,3 +332,18 @@ table.nums tr.thead td { font-weight: 700; color: var(--ink-2); padding-top: 1re
   .byline { margin-bottom: .5rem; }
   .report-links { margin-top: .8rem; justify-self: start; }
 }
+
+#report-tools:not([hidden]) { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; }
+#report-tools label { display: grid; gap: .25rem; font-size: 1rem; font-weight: 600; max-width: 100%; }
+#report-search { font-family: var(--sans); width: min(22rem, 100%); min-width: 0; }
+#reports-status { margin: .85rem 0; }
+#reports-list article[hidden] { display: none; }
+#reports-list article { overflow-wrap: anywhere; }
+.report-links { justify-self: start; }
+.report-links summary { cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+.report-links details a { display: block; margin-top: .3rem; }
+#reports-more {
+  font: 600 1rem var(--sans); cursor: pointer; color: var(--sheet); background: var(--ink);
+  padding: .75rem 1.1rem; border: none; border-radius: .4rem;
+}
+#reports-more:hover { background: var(--ink-2); }

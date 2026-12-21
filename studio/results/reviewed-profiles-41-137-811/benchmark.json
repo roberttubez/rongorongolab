@@ -1,0 +1,1569 @@
+{
+  "syllable": {
+    "unseen": 0.45555555555555555,
+    "unseenCI": [
+      0.3611111111111111,
+      0.5888888888888889
+    ],
+    "exactCI": [
+      0.4222222222222222,
+      0.8
+    ],
+    "codes": [
+      "mri",
+      "tah",
+      "rar",
+      "ton",
+      "smo",
+      "haw",
+      "quz",
+      "quy",
+      "ayr",
+      "arn",
+      "gug",
+      "fin",
+      "eus",
+      "tur",
+      "jpn"
+    ],
+    "labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "trials": [
+      {
+        "seed": 41,
+        "rows": [
+          {
+            "code": "mri",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 33,
+            "intactAfterDamage": 29
+          },
+          {
+            "code": "tah",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 33,
+            "intactAfterDamage": 22
+          },
+          {
+            "code": "rar",
+            "unseen": 0,
+            "predicted": "rar",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "rar",
+            "test": 33,
+            "intactAfterDamage": 20
+          },
+          {
+            "code": "ton",
+            "unseen": 0,
+            "predicted": "mri",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "mri",
+            "test": 33,
+            "intactAfterDamage": 26
+          },
+          {
+            "code": "smo",
+            "unseen": 0,
+            "predicted": "smo",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "rar",
+            "test": 33,
+            "intactAfterDamage": 20
+          },
+          {
+            "code": "haw",
+            "unseen": 0,
+            "predicted": "haw",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "ton",
+            "test": 33,
+            "intactAfterDamage": 13
+          },
+          {
+            "code": "quz",
+            "unseen": 1,
+            "predicted": "ayr",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "eus",
+            "test": 33,
+            "intactAfterDamage": 3
+          },
+          {
+            "code": "quy",
+            "unseen": 2,
+            "predicted": "quy",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "quy",
+            "test": 33,
+            "intactAfterDamage": 13
+          },
+          {
+            "code": "ayr",
+            "unseen": 2,
+            "predicted": "eus",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "quy",
+            "test": 33,
+            "intactAfterDamage": 12
+          },
+          {
+            "code": "arn",
+            "unseen": 2,
+            "predicted": "quy",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "tur",
+            "test": 33,
+            "intactAfterDamage": 13
+          },
+          {
+            "code": "gug",
+            "unseen": 2,
+            "predicted": "gug",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "fin",
+            "test": 33,
+            "intactAfterDamage": 17
+          },
+          {
+            "code": "fin",
+            "unseen": 2,
+            "predicted": "gug",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "gug",
+            "test": 33,
+            "intactAfterDamage": 17
+          },
+          {
+            "code": "eus",
+            "unseen": 2,
+            "predicted": "eus",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "gug",
+            "test": 33,
+            "intactAfterDamage": 18
+          },
+          {
+            "code": "tur",
+            "unseen": 1,
+            "predicted": "tur",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "tur",
+            "test": 33,
+            "intactAfterDamage": 10
+          },
+          {
+            "code": "jpn",
+            "unseen": 1,
+            "predicted": "jpn",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "jpn",
+            "test": 33,
+            "intactAfterDamage": 16
+          }
+        ],
+        "damaged": 0.3333333333333333,
+        "mixtureError": 0.11468918894409892
+      },
+      {
+        "seed": 137,
+        "rows": [
+          {
+            "code": "mri",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 33,
+            "intactAfterDamage": 21
+          },
+          {
+            "code": "tah",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 33,
+            "intactAfterDamage": 22
+          },
+          {
+            "code": "rar",
+            "unseen": 0,
+            "predicted": "rar",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "rar",
+            "test": 33,
+            "intactAfterDamage": 23
+          },
+          {
+            "code": "ton",
+            "unseen": 0,
+            "predicted": "ton",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "ton",
+            "test": 33,
+            "intactAfterDamage": 21
+          },
+          {
+            "code": "smo",
+            "unseen": 0,
+            "predicted": "ton",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "smo",
+            "test": 33,
+            "intactAfterDamage": 23
+          },
+          {
+            "code": "haw",
+            "unseen": 0,
+            "predicted": "haw",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "haw",
+            "test": 33,
+            "intactAfterDamage": 18
+          },
+          {
+            "code": "quz",
+            "unseen": 1,
+            "predicted": "quz",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "jpn",
+            "test": 33,
+            "intactAfterDamage": 9
+          },
+          {
+            "code": "quy",
+            "unseen": 2,
+            "predicted": "quy",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "fin",
+            "test": 33,
+            "intactAfterDamage": 9
+          },
+          {
+            "code": "ayr",
+            "unseen": 2,
+            "predicted": "ayr",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "jpn",
+            "test": 33,
+            "intactAfterDamage": 10
+          },
+          {
+            "code": "arn",
+            "unseen": 2,
+            "predicted": "fin",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "tur",
+            "test": 33,
+            "intactAfterDamage": 9
+          },
+          {
+            "code": "gug",
+            "unseen": 2,
+            "predicted": "gug",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "gug",
+            "test": 33,
+            "intactAfterDamage": 15
+          },
+          {
+            "code": "fin",
+            "unseen": 1,
+            "predicted": "ayr",
+            "panel": 1,
+            "actual": 2,
+            "damaged": "fin",
+            "test": 33,
+            "intactAfterDamage": 15
+          },
+          {
+            "code": "eus",
+            "unseen": 1,
+            "predicted": "ayr",
+            "panel": 1,
+            "actual": 2,
+            "damaged": "jpn",
+            "test": 33,
+            "intactAfterDamage": 12
+          },
+          {
+            "code": "tur",
+            "unseen": 1,
+            "predicted": "tur",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "tur",
+            "test": 33,
+            "intactAfterDamage": 9
+          },
+          {
+            "code": "jpn",
+            "unseen": 1,
+            "predicted": "jpn",
+            "panel": 1,
+            "actual": 2,
+            "damaged": "gug",
+            "test": 33,
+            "intactAfterDamage": 18
+          }
+        ],
+        "damaged": 0.5333333333333333,
+        "mixtureError": 0.1360969284578513
+      },
+      {
+        "seed": 811,
+        "rows": [
+          {
+            "code": "mri",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "mri",
+            "test": 33,
+            "intactAfterDamage": 27
+          },
+          {
+            "code": "tah",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 33,
+            "intactAfterDamage": 24
+          },
+          {
+            "code": "rar",
+            "unseen": 0,
+            "predicted": "rar",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "rar",
+            "test": 33,
+            "intactAfterDamage": 26
+          },
+          {
+            "code": "ton",
+            "unseen": 0,
+            "predicted": "mri",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "ton",
+            "test": 33,
+            "intactAfterDamage": 27
+          },
+          {
+            "code": "smo",
+            "unseen": 0,
+            "predicted": "smo",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "smo",
+            "test": 33,
+            "intactAfterDamage": 22
+          },
+          {
+            "code": "haw",
+            "unseen": 0,
+            "predicted": "haw",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "rar",
+            "test": 33,
+            "intactAfterDamage": 14
+          },
+          {
+            "code": "quz",
+            "unseen": 1,
+            "predicted": "jpn",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "jpn",
+            "test": 33,
+            "intactAfterDamage": 8
+          },
+          {
+            "code": "quy",
+            "unseen": 2,
+            "predicted": "quy",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "quy",
+            "test": 33,
+            "intactAfterDamage": 12
+          },
+          {
+            "code": "ayr",
+            "unseen": 2,
+            "predicted": "ayr",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "fin",
+            "test": 33,
+            "intactAfterDamage": 11
+          },
+          {
+            "code": "arn",
+            "unseen": 2,
+            "predicted": "quy",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "ayr",
+            "test": 33,
+            "intactAfterDamage": 12
+          },
+          {
+            "code": "gug",
+            "unseen": 2,
+            "predicted": "gug",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "gug",
+            "test": 33,
+            "intactAfterDamage": 22
+          },
+          {
+            "code": "fin",
+            "unseen": 1,
+            "predicted": "fin",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "quz",
+            "test": 33,
+            "intactAfterDamage": 12
+          },
+          {
+            "code": "eus",
+            "unseen": 1,
+            "predicted": "fin",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "eus",
+            "test": 33,
+            "intactAfterDamage": 17
+          },
+          {
+            "code": "tur",
+            "unseen": 1,
+            "predicted": "tur",
+            "panel": 1,
+            "actual": 2,
+            "damaged": "tur",
+            "test": 33,
+            "intactAfterDamage": 5
+          },
+          {
+            "code": "jpn",
+            "unseen": 1,
+            "predicted": "eus",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "gug",
+            "test": 33,
+            "intactAfterDamage": 20
+          }
+        ],
+        "damaged": 0.6,
+        "mixtureError": 0.11824321400363626
+      }
+    ],
+    "size": 33,
+    "exact": 0.6222222222222222,
+    "balanced": 0.7333333333333333,
+    "chance": 0.06666666666666667,
+    "exactP": 0.0002,
+    "panelP": 0.0002,
+    "randomLanguage": [
+      0.0,
+      0.2
+    ],
+    "randomPanel": [
+      0.15555555555555556,
+      0.5222222222222223
+    ],
+    "passed": true
+  },
+  "letter": {
+    "unseen": 0.4925925925925925,
+    "unseenCI": [
+      0.3333333333333333,
+      0.6814814814814815
+    ],
+    "exactCI": [
+      0.7777777777777779,
+      1.0
+    ],
+    "codes": [
+      "mri",
+      "tah",
+      "rar",
+      "ton",
+      "smo",
+      "haw",
+      "quz",
+      "quy",
+      "ayr",
+      "arn",
+      "gug",
+      "fin",
+      "eus",
+      "tur",
+      "jpn"
+    ],
+    "labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "trials": [
+      {
+        "seed": 41,
+        "rows": [
+          {
+            "code": "mri",
+            "unseen": 0,
+            "predicted": "mri",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "mri",
+            "test": 90,
+            "intactAfterDamage": 46
+          },
+          {
+            "code": "tah",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 90,
+            "intactAfterDamage": 48
+          },
+          {
+            "code": "rar",
+            "unseen": 0,
+            "predicted": "rar",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "rar",
+            "test": 90,
+            "intactAfterDamage": 33
+          },
+          {
+            "code": "ton",
+            "unseen": 0,
+            "predicted": "ton",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "haw",
+            "test": 90,
+            "intactAfterDamage": 36
+          },
+          {
+            "code": "smo",
+            "unseen": 0,
+            "predicted": "smo",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "smo",
+            "test": 90,
+            "intactAfterDamage": 34
+          },
+          {
+            "code": "haw",
+            "unseen": 0,
+            "predicted": "haw",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "haw",
+            "test": 90,
+            "intactAfterDamage": 24
+          },
+          {
+            "code": "quz",
+            "unseen": 0,
+            "predicted": "quz",
+            "panel": 0,
+            "actual": 1,
+            "damaged": "quz",
+            "test": 90,
+            "intactAfterDamage": 19
+          },
+          {
+            "code": "quy",
+            "unseen": 1,
+            "predicted": "quy",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "quy",
+            "test": 90,
+            "intactAfterDamage": 34
+          },
+          {
+            "code": "ayr",
+            "unseen": 0,
+            "predicted": "ayr",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "ayr",
+            "test": 90,
+            "intactAfterDamage": 27
+          },
+          {
+            "code": "arn",
+            "unseen": 2,
+            "predicted": "gug",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "arn",
+            "test": 90,
+            "intactAfterDamage": 35
+          },
+          {
+            "code": "gug",
+            "unseen": 2,
+            "predicted": "arn",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "tur",
+            "test": 90,
+            "intactAfterDamage": 25
+          },
+          {
+            "code": "fin",
+            "unseen": 2,
+            "predicted": "fin",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "fin",
+            "test": 90,
+            "intactAfterDamage": 27
+          },
+          {
+            "code": "eus",
+            "unseen": 1,
+            "predicted": "eus",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "eus",
+            "test": 90,
+            "intactAfterDamage": 32
+          },
+          {
+            "code": "tur",
+            "unseen": 1,
+            "predicted": "tur",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "tur",
+            "test": 90,
+            "intactAfterDamage": 36
+          },
+          {
+            "code": "jpn",
+            "unseen": 1,
+            "predicted": "jpn",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "jpn",
+            "test": 90,
+            "intactAfterDamage": 31
+          }
+        ],
+        "damaged": 0.8666666666666667,
+        "mixtureError": 0.23688903056666277
+      },
+      {
+        "seed": 137,
+        "rows": [
+          {
+            "code": "mri",
+            "unseen": 0,
+            "predicted": "mri",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "mri",
+            "test": 90,
+            "intactAfterDamage": 41
+          },
+          {
+            "code": "tah",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 90,
+            "intactAfterDamage": 38
+          },
+          {
+            "code": "rar",
+            "unseen": 0,
+            "predicted": "rar",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "rar",
+            "test": 90,
+            "intactAfterDamage": 39
+          },
+          {
+            "code": "ton",
+            "unseen": 0,
+            "predicted": "ton",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "ton",
+            "test": 90,
+            "intactAfterDamage": 37
+          },
+          {
+            "code": "smo",
+            "unseen": 0,
+            "predicted": "smo",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "smo",
+            "test": 90,
+            "intactAfterDamage": 30
+          },
+          {
+            "code": "haw",
+            "unseen": 0,
+            "predicted": "haw",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "haw",
+            "test": 90,
+            "intactAfterDamage": 28
+          },
+          {
+            "code": "quz",
+            "unseen": 0,
+            "predicted": "quz",
+            "panel": 0,
+            "actual": 1,
+            "damaged": "mri",
+            "test": 90,
+            "intactAfterDamage": 18
+          },
+          {
+            "code": "quy",
+            "unseen": 1,
+            "predicted": "quy",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "quy",
+            "test": 90,
+            "intactAfterDamage": 41
+          },
+          {
+            "code": "ayr",
+            "unseen": 0,
+            "predicted": "ayr",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "ayr",
+            "test": 90,
+            "intactAfterDamage": 32
+          },
+          {
+            "code": "arn",
+            "unseen": 2,
+            "predicted": "arn",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "gug",
+            "test": 90,
+            "intactAfterDamage": 27
+          },
+          {
+            "code": "gug",
+            "unseen": 2,
+            "predicted": "arn",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "arn",
+            "test": 90,
+            "intactAfterDamage": 33
+          },
+          {
+            "code": "fin",
+            "unseen": 2,
+            "predicted": "fin",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "fin",
+            "test": 90,
+            "intactAfterDamage": 35
+          },
+          {
+            "code": "eus",
+            "unseen": 2,
+            "predicted": "eus",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "eus",
+            "test": 90,
+            "intactAfterDamage": 30
+          },
+          {
+            "code": "tur",
+            "unseen": 1,
+            "predicted": "tur",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "tur",
+            "test": 90,
+            "intactAfterDamage": 30
+          },
+          {
+            "code": "jpn",
+            "unseen": 1,
+            "predicted": "jpn",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "jpn",
+            "test": 90,
+            "intactAfterDamage": 40
+          }
+        ],
+        "damaged": 0.8,
+        "mixtureError": 0.24393902123652458
+      },
+      {
+        "seed": 811,
+        "rows": [
+          {
+            "code": "mri",
+            "unseen": 0,
+            "predicted": "mri",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "haw",
+            "test": 90,
+            "intactAfterDamage": 47
+          },
+          {
+            "code": "tah",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 90,
+            "intactAfterDamage": 47
+          },
+          {
+            "code": "rar",
+            "unseen": 0,
+            "predicted": "rar",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "rar",
+            "test": 90,
+            "intactAfterDamage": 32
+          },
+          {
+            "code": "ton",
+            "unseen": 1,
+            "predicted": "ton",
+            "panel": 1,
+            "actual": 0,
+            "damaged": "ton",
+            "test": 90,
+            "intactAfterDamage": 38
+          },
+          {
+            "code": "smo",
+            "unseen": 0,
+            "predicted": "smo",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "smo",
+            "test": 90,
+            "intactAfterDamage": 39
+          },
+          {
+            "code": "haw",
+            "unseen": 0,
+            "predicted": "haw",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "haw",
+            "test": 90,
+            "intactAfterDamage": 22
+          },
+          {
+            "code": "quz",
+            "unseen": 0,
+            "predicted": "quz",
+            "panel": 0,
+            "actual": 1,
+            "damaged": "mri",
+            "test": 90,
+            "intactAfterDamage": 18
+          },
+          {
+            "code": "quy",
+            "unseen": 1,
+            "predicted": "quy",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "quy",
+            "test": 90,
+            "intactAfterDamage": 40
+          },
+          {
+            "code": "ayr",
+            "unseen": 0,
+            "predicted": "ayr",
+            "panel": 0,
+            "actual": 1,
+            "damaged": "ayr",
+            "test": 90,
+            "intactAfterDamage": 29
+          },
+          {
+            "code": "arn",
+            "unseen": 2,
+            "predicted": "arn",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "arn",
+            "test": 90,
+            "intactAfterDamage": 23
+          },
+          {
+            "code": "gug",
+            "unseen": 2,
+            "predicted": "arn",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "gug",
+            "test": 90,
+            "intactAfterDamage": 24
+          },
+          {
+            "code": "fin",
+            "unseen": 2,
+            "predicted": "fin",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "fin",
+            "test": 90,
+            "intactAfterDamage": 37
+          },
+          {
+            "code": "eus",
+            "unseen": 1,
+            "predicted": "eus",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "eus",
+            "test": 90,
+            "intactAfterDamage": 30
+          },
+          {
+            "code": "tur",
+            "unseen": 1,
+            "predicted": "tur",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "tur",
+            "test": 90,
+            "intactAfterDamage": 40
+          },
+          {
+            "code": "jpn",
+            "unseen": 1,
+            "predicted": "jpn",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "jpn",
+            "test": 90,
+            "intactAfterDamage": 31
+          }
+        ],
+        "damaged": 0.8666666666666667,
+        "mixtureError": 0.2452079986463202
+      }
+    ],
+    "size": 90,
+    "exact": 0.9111111111111111,
+    "balanced": 0.8703703703703703,
+    "chance": 0.06666666666666667,
+    "exactP": 0.0002,
+    "panelP": 0.0002,
+    "randomLanguage": [
+      0.0,
+      0.2
+    ],
+    "randomPanel": [
+      0.12222222222222223,
+      0.5777777777777778
+    ],
+    "passed": true
+  },
+  "word": {
+    "unseen": 0.4407407407407408,
+    "unseenCI": [
+      0.3444444444444445,
+      0.5444444444444444
+    ],
+    "exactCI": [
+      0.07142857142857142,
+      0.2857142857142857
+    ],
+    "codes": [
+      "mri",
+      "tah",
+      "rar",
+      "ton",
+      "smo",
+      "haw",
+      "quz",
+      "quy",
+      "ayr",
+      "arn",
+      "gug",
+      "fin",
+      "eus",
+      "tur"
+    ],
+    "labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "trials": [
+      {
+        "seed": 41,
+        "rows": [
+          {
+            "code": "mri",
+            "unseen": 0,
+            "predicted": "smo",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "haw",
+            "test": 4,
+            "intactAfterDamage": 10
+          },
+          {
+            "code": "tah",
+            "unseen": 0,
+            "predicted": "haw",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 4,
+            "intactAfterDamage": 14
+          },
+          {
+            "code": "rar",
+            "unseen": 0,
+            "predicted": "rar",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "haw",
+            "test": 4,
+            "intactAfterDamage": 8
+          },
+          {
+            "code": "ton",
+            "unseen": 0,
+            "predicted": "haw",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "smo",
+            "test": 4,
+            "intactAfterDamage": 11
+          },
+          {
+            "code": "smo",
+            "unseen": 0,
+            "predicted": "mri",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "smo",
+            "test": 4,
+            "intactAfterDamage": 6
+          },
+          {
+            "code": "haw",
+            "unseen": 0,
+            "predicted": "smo",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "smo",
+            "test": 4,
+            "intactAfterDamage": 6
+          },
+          {
+            "code": "quz",
+            "unseen": 2,
+            "predicted": "eus",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "ton",
+            "test": 4,
+            "intactAfterDamage": 2
+          },
+          {
+            "code": "quy",
+            "unseen": 1,
+            "predicted": "eus",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "ayr",
+            "test": 4,
+            "intactAfterDamage": 3
+          },
+          {
+            "code": "ayr",
+            "unseen": 2,
+            "predicted": "quz",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "quz",
+            "test": 4,
+            "intactAfterDamage": 2
+          },
+          {
+            "code": "arn",
+            "unseen": 2,
+            "predicted": "smo",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "tur",
+            "test": 4,
+            "intactAfterDamage": 3
+          },
+          {
+            "code": "gug",
+            "unseen": 2,
+            "predicted": "tur",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "quz",
+            "test": 4,
+            "intactAfterDamage": 5
+          },
+          {
+            "code": "fin",
+            "unseen": 1,
+            "predicted": "tur",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "arn",
+            "test": 4,
+            "intactAfterDamage": 4
+          },
+          {
+            "code": "eus",
+            "unseen": 2,
+            "predicted": "tur",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "tur",
+            "test": 4,
+            "intactAfterDamage": 6
+          },
+          {
+            "code": "tur",
+            "unseen": 1,
+            "predicted": "tur",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "quz",
+            "test": 4,
+            "intactAfterDamage": 2
+          }
+        ],
+        "damaged": 0.14285714285714285,
+        "mixtureError": 0.3002270122883204
+      },
+      {
+        "seed": 137,
+        "rows": [
+          {
+            "code": "mri",
+            "unseen": 0,
+            "predicted": "arn",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "arn",
+            "test": 4,
+            "intactAfterDamage": 13
+          },
+          {
+            "code": "tah",
+            "unseen": 0,
+            "predicted": "mri",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "mri",
+            "test": 4,
+            "intactAfterDamage": 7
+          },
+          {
+            "code": "rar",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 4,
+            "intactAfterDamage": 4
+          },
+          {
+            "code": "ton",
+            "unseen": 0,
+            "predicted": "rar",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "haw",
+            "test": 4,
+            "intactAfterDamage": 12
+          },
+          {
+            "code": "smo",
+            "unseen": 1,
+            "predicted": "tur",
+            "panel": 1,
+            "actual": 0,
+            "damaged": "arn",
+            "test": 4,
+            "intactAfterDamage": 10
+          },
+          {
+            "code": "haw",
+            "unseen": 0,
+            "predicted": "mri",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "arn",
+            "test": 4,
+            "intactAfterDamage": 5
+          },
+          {
+            "code": "quz",
+            "unseen": 1,
+            "predicted": "eus",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "quy",
+            "test": 4,
+            "intactAfterDamage": 1
+          },
+          {
+            "code": "quy",
+            "unseen": 2,
+            "predicted": "gug",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "eus",
+            "test": 4,
+            "intactAfterDamage": 4
+          },
+          {
+            "code": "ayr",
+            "unseen": 2,
+            "predicted": "ayr",
+            "panel": 2,
+            "actual": 1,
+            "damaged": "quz",
+            "test": 4,
+            "intactAfterDamage": 3
+          },
+          {
+            "code": "arn",
+            "unseen": 2,
+            "predicted": "quy",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "tur",
+            "test": 4,
+            "intactAfterDamage": 6
+          },
+          {
+            "code": "gug",
+            "unseen": 2,
+            "predicted": "tur",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "gug",
+            "test": 4,
+            "intactAfterDamage": 7
+          },
+          {
+            "code": "fin",
+            "unseen": 1,
+            "predicted": "quy",
+            "panel": 1,
+            "actual": 2,
+            "damaged": "arn",
+            "test": 4,
+            "intactAfterDamage": 1
+          },
+          {
+            "code": "eus",
+            "unseen": 1,
+            "predicted": "eus",
+            "panel": 1,
+            "actual": 2,
+            "damaged": "arn",
+            "test": 4,
+            "intactAfterDamage": 4
+          },
+          {
+            "code": "tur",
+            "unseen": 1,
+            "predicted": "gug",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "gug",
+            "test": 4,
+            "intactAfterDamage": 2
+          }
+        ],
+        "damaged": 0.07142857142857142,
+        "mixtureError": 0.2882726305729581
+      },
+      {
+        "seed": 811,
+        "rows": [
+          {
+            "code": "mri",
+            "unseen": 0,
+            "predicted": "haw",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "rar",
+            "test": 4,
+            "intactAfterDamage": 10
+          },
+          {
+            "code": "tah",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 4,
+            "intactAfterDamage": 11
+          },
+          {
+            "code": "rar",
+            "unseen": 0,
+            "predicted": "tah",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "tah",
+            "test": 4,
+            "intactAfterDamage": 7
+          },
+          {
+            "code": "ton",
+            "unseen": 0,
+            "predicted": "smo",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "mri",
+            "test": 4,
+            "intactAfterDamage": 9
+          },
+          {
+            "code": "smo",
+            "unseen": 0,
+            "predicted": "rar",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "arn",
+            "test": 4,
+            "intactAfterDamage": 6
+          },
+          {
+            "code": "haw",
+            "unseen": 0,
+            "predicted": "rar",
+            "panel": 0,
+            "actual": 0,
+            "damaged": "arn",
+            "test": 4,
+            "intactAfterDamage": 6
+          },
+          {
+            "code": "quz",
+            "unseen": 2,
+            "predicted": "fin",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "gug",
+            "test": 4,
+            "intactAfterDamage": 2
+          },
+          {
+            "code": "quy",
+            "unseen": 1,
+            "predicted": "gug",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "gug",
+            "test": 4,
+            "intactAfterDamage": 1
+          },
+          {
+            "code": "ayr",
+            "unseen": 2,
+            "predicted": "ayr",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "arn",
+            "test": 4,
+            "intactAfterDamage": 1
+          },
+          {
+            "code": "arn",
+            "unseen": 2,
+            "predicted": "arn",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "smo",
+            "test": 4,
+            "intactAfterDamage": 8
+          },
+          {
+            "code": "gug",
+            "unseen": 1,
+            "predicted": "fin",
+            "panel": 1,
+            "actual": 1,
+            "damaged": "tur",
+            "test": 4,
+            "intactAfterDamage": 8
+          },
+          {
+            "code": "fin",
+            "unseen": 1,
+            "predicted": "tur",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "arn",
+            "test": 4,
+            "intactAfterDamage": 1
+          },
+          {
+            "code": "eus",
+            "unseen": 1,
+            "predicted": "haw",
+            "panel": 1,
+            "actual": 2,
+            "damaged": "tur",
+            "test": 4,
+            "intactAfterDamage": 4
+          },
+          {
+            "code": "tur",
+            "unseen": 1,
+            "predicted": "gug",
+            "panel": 2,
+            "actual": 2,
+            "damaged": "tur",
+            "test": 4,
+            "intactAfterDamage": 3
+          }
+        ],
+        "damaged": 0.14285714285714285,
+        "mixtureError": 0.2339437965048626
+      }
+    ],
+    "size": 4,
+    "exact": 0.16666666666666666,
+    "balanced": 0.7814814814814816,
+    "chance": 0.07142857142857142,
+    "exactP": 0.043,
+    "panelP": 0.0002,
+    "randomLanguage": [
+      0.0,
+      0.16666666666666666
+    ],
+    "randomPanel": [
+      0.14074074074074075,
+      0.5518518518518518
+    ],
+    "passed": true
+  }
+}

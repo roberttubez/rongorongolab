@@ -41,3 +41,20 @@ The shared raw data come from [Jonas Gregorio de Souza’s rongopy](https://gith
 Each run records the hashes of the studio Python files, its hypothesis and the shared inputs. The original snapshot at `dd6223e` used an earlier entry point that included a private archive renderer. The public runner regenerates both profiles from the packaged sources. Compare reasons across seed sets as well as the overall verdict. Individual control and order tests can change with the seed.
 
 The three tablet files are related encodings. They are not independent witnesses. The syllable proxy splits after written vowels and retains final codas. Letters include internal apostrophes. Japanese uses Hepburn romanization and is omitted for words. Modern legal translations and Rapa Nui recitations differ in age, topic and genre. Recitations are an auxiliary reference only. This design addresses structural transfer. It does not replicate the mapping study by [Korovina (2026)](https://lrec.elra.info/lrec2026-ws-lt4hala-16), test actual contact, or propose a reading.
+
+## Later transcription reviews
+
+Start with the [v2 editorial record](results/reviewed-v2/report.md). It links the
+[first edition](results/claude-review/report.md), [second visual review](results/third-pass/report.md)
+and both repeat analyses. The [image survey](research/notes/image-survey.md) and
+[glyph audit](research/notes/glyph-audit.md) describe earlier stages. Compare the
+[first v1 run](results/reviewed-profiles-41-137-811/report.md) and its
+[repeat](results/reviewed-profiles-97-389-1021/report.md) before assessing v2.
+
+These are public text exports from the offline studio. The CSV registers,
+checksums and JSON outputs preserve source coordinates and uncertainty.
+The visual reviews concern selected readings only. The [independent v2 rerun](research/findings/reviewed-v2-replication.md)
+confirmed the null result only. The v1 analysis awaits independent review. The two provisional Tahua readings remain gaps in
+the analysis. Local image files and embedded viewers are excluded. The
+reproduction instructions above cover the original profiles only. Later
+reports record the separate offline runner and its hashes in their JSON.

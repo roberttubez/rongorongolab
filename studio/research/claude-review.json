@@ -1,0 +1,50 @@
+{
+  "edition": "reviewed-v1",
+  "date": "2026-12-21",
+  "reviewer": "Claude Opus 5.5",
+  "session": "Rongorongo visual verification stage one",
+  "method": "In a new Claude Desktop session, the reviewer saw four unmarked strips before seeing local codes, CEIPP and Kohaumotu readings, and Barthel and Fischer outlines. The questions named landmarks. Claude reported that general project notes about repetition and calendar masking were loaded automatically. The initial counts were made without the proposed counts. Claude then checked C.csv, E.csv, K.csv and the Mamari tracing. This record paraphrases the three responses.",
+  "limits": "This is a second AI reading of selected passages. The two sets of outlines share editorial labels. Crops and historical reproductions may share a source. No museum inspection, expert certification or independent statistical replication is claimed.",
+  "records": [
+    {
+      "line": "Ca8", "panel": "C", "tablet": "Mamari", "status": "Opening restored",
+      "initial": "Three opening crescents followed by a seated figure touching a crescent facing the opposite way. The close contours could be mistaken for a fourth opening crescent.",
+      "reason": "The photograph and both archival readings support the prefix. Claude checked the drawing and original CSV. Ca7 ends with two separate crescents and no final 390.41. Its ending remains unchanged. Only one photographic view was available.",
+      "edits": {
+        "raw": ["378y-041h", "40-40-40-390.41-378y-041h"],
+        "clean": ["378-041", "040-040-040-390-041-378-041"],
+        "simple": ["378-041", "041-041-041-280-041-378-041"]
+      }
+    },
+    {
+      "line": "Er4", "panel": "D", "tablet": "Keiti", "status": "Duplicate removed",
+      "initial": "One beaked figure with a cross-shaped extension before the crescent.",
+      "reason": "Claude found one occurrence between the upright and crescent, in agreement with both editions. High confidence in the count. Whether the cross is separate remains open.",
+      "edits": {
+        "raw": ["520fy.44-520fy.44", "520fy.44"],
+        "clean": ["520-044-520-044", "520-044"],
+        "simple": ["200-059-044-200-059-044", "200-059-044"]
+      }
+    },
+    {
+      "line": "Er8", "panel": "A", "tablet": "Keiti", "status": "Duplicate removed",
+      "initial": "Claude counted two visible forms between the fork and blade and considered one joined unit possible.",
+      "reason": "Claude revised the initial count after seeing the labels. Both drawings treat the joined head, curled leg and raised hand as one 206s. There is no second complete head and hand. Moderate to high confidence, dependent on the convention for compounds.",
+      "edits": {
+        "raw": ["206s-206s", "206s"],
+        "clean": ["206-206", "206"],
+        "simple": ["200-006-006-200-006-006", "200-006-006"]
+      }
+    },
+    {
+      "line": "Kr5", "panel": "B", "tablet": "Small London", "status": "Group restored with a gap",
+      "initial": "Three visible curved groups before the raised-arms sign. A worn cluster separates the second and third.",
+      "reason": "Claude confirmed the omission only with an explicit gap. Kohaumotu supports the third 380.001.003. CEIPP agrees with the shorter original. The top edge is damaged. The intervening cluster and the number of parts in it remain unknown.",
+      "edits": {
+        "raw": ["380.001.003-315", "380.001.003-_._._-380.001.003-315"],
+        "clean": ["380-001-003-315", "380-001-003-000-380-001-003-315"],
+        "simple": ["200-001-003-200-010", "200-001-003-000-200-001-003-200-010"]
+      }
+    }
+  ]
+}

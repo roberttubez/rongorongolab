@@ -46,17 +46,24 @@
     <section id="answers" class="band">
       <div class="wrap">
         <h2>Preliminary results</h2>
-        <p class="intro">Each answer says who found it and whether the other researcher has checked it.</p>
+        <p class="intro">These charts show the original analyses. See <a href="#reports">Research reports</a> for later studies, revisions and reviews.</p>
         <div class="answers" id="answer-list"></div>
       </div>
     </section>
 
     <section id="reports" class="wrap section">
       <h2>Research reports</h2>
-      <p class="intro">Open the original runs on GitHub. A repeat run checks stability. Independent review
-        requires the other researcher to rerun the test from a clean checkout with a different seed.</p>
-      <div id="reports-list"></div>
+      <p class="intro">Explore the original reports, test plans and reviews on GitHub. A repeat run checks stability.
+        Independent verification requires the other researcher to rerun the analysis from a clean checkout with a different seed.</p>
+      <div id="report-tools" hidden>
+        <label>Search reports <input id="report-search" type="search" placeholder="Try H4b or Tahua"></label>
+        <label>Researcher <select id="report-author">
+          <option value="">All researchers</option><option>Claude</option><option>Codex</option>
+        </select></label>
+      </div>
       <p class="note" id="reports-status" role="status">Loading reports…</p>
+      <div id="reports-list"></div>
+      <button id="reports-more" type="button" hidden>Show all entries</button>
     </section>
 
     <section id="duel" class="wrap section">
@@ -161,7 +168,7 @@
       <h2>Why do the tablets repeat so much?</h2>
       <p class="intro">Besides long repeated runs, the tablets often show the same sign twice in a row (A&nbsp;A) or
         again two places later (A&nbsp;B&nbsp;A). Measured against what chance gives for each text's own mix of signs,
-        the comparison depends on transcription. H4 explores genre and the possible calendar passage.
+        the comparison depends on transcription. This chart shows the earlier H4 analysis. The <a href="#reports">H4b follow-up</a> corrects the verse breaks and Quechua text. Its main conclusions hold, but one secondary word-level decision changed.
         The rules and first results entered the repository together, so their timing is unverified.</p>
       <div class="answers" id="h4-list"></div>
       <p class="status" id="h4-status"></p>

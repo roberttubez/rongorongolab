@@ -1,0 +1,533 @@
+{
+  "known": {
+    "votes": {
+      "rap": {
+        "share": {
+          "polynesian": 0.890066782897469,
+          "south_american": 0.08645341600000286,
+          "control": 0.023479801102528113
+        },
+        "wins": {
+          "polynesian": 0.875,
+          "south_american": 0.125,
+          "control": 0.0
+        }
+      },
+      "mri": {
+        "share": {
+          "polynesian": 0.9178372757604512,
+          "south_american": 0.0498093627672364,
+          "control": 0.03235336147231248
+        },
+        "wins": {
+          "polynesian": 0.925,
+          "south_american": 0.025,
+          "control": 0.05
+        }
+      },
+      "tah": {
+        "share": {
+          "polynesian": 0.7946413891264755,
+          "south_american": 0.1813724864697192,
+          "control": 0.023986124403805337
+        },
+        "wins": {
+          "polynesian": 0.8,
+          "south_american": 0.2,
+          "control": 0.0
+        }
+      },
+      "haw": {
+        "share": {
+          "polynesian": 0.6053025226989905,
+          "south_american": 0.36253945265601634,
+          "control": 0.03215802464499304
+        },
+        "wins": {
+          "polynesian": 0.6,
+          "south_american": 0.4,
+          "control": 0.0
+        }
+      },
+      "rar": {
+        "share": {
+          "polynesian": 0.9579420907176812,
+          "south_american": 0.04205790928231874,
+          "control": 0.0
+        },
+        "wins": {
+          "polynesian": 0.95,
+          "south_american": 0.05,
+          "control": 0.0
+        }
+      },
+      "smo": {
+        "share": {
+          "polynesian": 0.996484375,
+          "south_american": 0.0035156250000000014,
+          "control": 0.0
+        },
+        "wins": {
+          "polynesian": 1.0,
+          "south_american": 0.0,
+          "control": 0.0
+        }
+      },
+      "ton": {
+        "share": {
+          "polynesian": 0.8620020060910342,
+          "south_american": 0.05032426400845565,
+          "control": 0.08767372990051
+        },
+        "wins": {
+          "polynesian": 0.9,
+          "south_american": 0.0,
+          "control": 0.1
+        }
+      },
+      "quz": {
+        "share": {
+          "polynesian": 0.1291836206980436,
+          "south_american": 0.4210345511985739,
+          "control": 0.44978182810338263
+        },
+        "wins": {
+          "polynesian": 0.125,
+          "south_american": 0.55,
+          "control": 0.325
+        }
+      },
+      "quy": {
+        "share": {
+          "polynesian": 0.016159967353601305,
+          "south_american": 0.41474556213017755,
+          "control": 0.5690944705162212
+        },
+        "wins": {
+          "polynesian": 0.0,
+          "south_american": 0.35,
+          "control": 0.65
+        }
+      },
+      "ayr": {
+        "share": {
+          "polynesian": 0.02056386864966709,
+          "south_american": 0.599823159056708,
+          "control": 0.3796129722936249
+        },
+        "wins": {
+          "polynesian": 0.0,
+          "south_american": 0.675,
+          "control": 0.325
+        }
+      },
+      "arn": {
+        "share": {
+          "polynesian": 0.0,
+          "south_american": 0.257,
+          "control": 0.743
+        },
+        "wins": {
+          "polynesian": 0.0,
+          "south_american": 0.1,
+          "control": 0.9
+        }
+      },
+      "gug": {
+        "share": {
+          "polynesian": 0.2264318159651828,
+          "south_american": 0.3571467219136597,
+          "control": 0.4164214621211576
+        },
+        "wins": {
+          "polynesian": 0.25,
+          "south_american": 0.275,
+          "control": 0.475
+        }
+      },
+      "fin": {
+        "share": {
+          "polynesian": 0.0005813953488372092,
+          "south_american": 0.49257042581035054,
+          "control": 0.5068481788408123
+        },
+        "wins": {
+          "polynesian": 0.0,
+          "south_american": 0.375,
+          "control": 0.625
+        }
+      },
+      "eus": {
+        "share": {
+          "polynesian": 0.033955186796189585,
+          "south_american": 0.5511896400787959,
+          "control": 0.41485517312501463
+        },
+        "wins": {
+          "polynesian": 0.0,
+          "south_american": 0.575,
+          "control": 0.425
+        }
+      },
+      "tur": {
+        "share": {
+          "polynesian": 0.09895017343058633,
+          "south_american": 0.6566345322796157,
+          "control": 0.24441529428979797
+        },
+        "wins": {
+          "polynesian": 0.0,
+          "south_american": 0.775,
+          "control": 0.225
+        }
+      },
+      "jpn": {
+        "share": {
+          "polynesian": 0.00937488258079754,
+          "south_american": 0.7083994575063646,
+          "control": 0.2822256599128378
+        },
+        "wins": {
+          "polynesian": 0.0,
+          "south_american": 0.825,
+          "control": 0.175
+        }
+      }
+    },
+    "accuracy": {
+      "rap": 0.875,
+      "mri": 0.925,
+      "tah": 0.8,
+      "haw": 0.6,
+      "rar": 0.95,
+      "smo": 1.0,
+      "ton": 0.9,
+      "quz": 0.55,
+      "quy": 0.35,
+      "ayr": 0.675,
+      "arn": 0.1,
+      "gug": 0.275,
+      "fin": 0.625,
+      "eus": 0.425,
+      "tur": 0.225,
+      "jpn": 0.175
+    },
+    "balanced_accuracy": [
+      0.5389285714285715,
+      0.4561696428571429,
+      0.6269255952380952
+    ]
+  },
+  "shuffled": {
+    "votes": {
+      "rap": {
+        "share": {
+          "polynesian": 0.836922996442506,
+          "south_american": 0.09568422825852822,
+          "control": 0.06739277529896578
+        },
+        "wins": {
+          "polynesian": 0.9,
+          "south_american": 0.1,
+          "control": 0.0
+        }
+      },
+      "mri": {
+        "share": {
+          "polynesian": 0.7720748601558624,
+          "south_american": 0.11095484122471318,
+          "control": 0.11697029861942436
+        },
+        "wins": {
+          "polynesian": 0.8,
+          "south_american": 0.1,
+          "control": 0.1
+        }
+      },
+      "tah": {
+        "share": {
+          "polynesian": 0.6810408164639602,
+          "south_american": 0.16205076849244485,
+          "control": 0.15690841504359498
+        },
+        "wins": {
+          "polynesian": 0.875,
+          "south_american": 0.075,
+          "control": 0.05
+        }
+      },
+      "haw": {
+        "share": {
+          "polynesian": 0.8611148464123206,
+          "south_american": 0.07385410289810043,
+          "control": 0.06503105068957893
+        },
+        "wins": {
+          "polynesian": 0.975,
+          "south_american": 0.025,
+          "control": 0.0
+        }
+      },
+      "rar": {
+        "share": {
+          "polynesian": 0.8122282598873569,
+          "south_american": 0.08833392552584277,
+          "control": 0.09943781458680041
+        },
+        "wins": {
+          "polynesian": 0.925,
+          "south_american": 0.075,
+          "control": 0.0
+        }
+      },
+      "smo": {
+        "share": {
+          "polynesian": 0.8586650930389439,
+          "south_american": 0.0696204127885533,
+          "control": 0.07171449417250282
+        },
+        "wins": {
+          "polynesian": 0.95,
+          "south_american": 0.05,
+          "control": 0.0
+        }
+      },
+      "ton": {
+        "share": {
+          "polynesian": 0.6844567301582613,
+          "south_american": 0.08149329699976936,
+          "control": 0.23404997284196946
+        },
+        "wins": {
+          "polynesian": 0.85,
+          "south_american": 0.0,
+          "control": 0.15
+        }
+      },
+      "quz": {
+        "share": {
+          "polynesian": 0.3844854906502432,
+          "south_american": 0.04911072320667732,
+          "control": 0.5664037861430795
+        },
+        "wins": {
+          "polynesian": 0.35,
+          "south_american": 0.025,
+          "control": 0.625
+        }
+      },
+      "quy": {
+        "share": {
+          "polynesian": 0.28488233719897516,
+          "south_american": 0.17710510148935943,
+          "control": 0.5380125613116655
+        },
+        "wins": {
+          "polynesian": 0.2,
+          "south_american": 0.15,
+          "control": 0.65
+        }
+      },
+      "ayr": {
+        "share": {
+          "polynesian": 0.37244333103527866,
+          "south_american": 0.1805946080239794,
+          "control": 0.446962060940742
+        },
+        "wins": {
+          "polynesian": 0.375,
+          "south_american": 0.075,
+          "control": 0.55
+        }
+      },
+      "arn": {
+        "share": {
+          "polynesian": 0.34265129678290546,
+          "south_american": 0.1766418888184949,
+          "control": 0.48070681439859964
+        },
+        "wins": {
+          "polynesian": 0.275,
+          "south_american": 0.125,
+          "control": 0.6
+        }
+      },
+      "gug": {
+        "share": {
+          "polynesian": 0.35773868564283956,
+          "south_american": 0.20201780539521966,
+          "control": 0.44024350896194075
+        },
+        "wins": {
+          "polynesian": 0.3,
+          "south_american": 0.15,
+          "control": 0.55
+        }
+      },
+      "fin": {
+        "share": {
+          "polynesian": 0.011282759461459353,
+          "south_american": 0.1852951286088548,
+          "control": 0.8034221119296857
+        },
+        "wins": {
+          "polynesian": 0.0,
+          "south_american": 0.125,
+          "control": 0.875
+        }
+      },
+      "eus": {
+        "share": {
+          "polynesian": 0.21295153932444477,
+          "south_american": 0.17498567273816698,
+          "control": 0.6120627879373883
+        },
+        "wins": {
+          "polynesian": 0.15,
+          "south_american": 0.1,
+          "control": 0.75
+        }
+      },
+      "tur": {
+        "share": {
+          "polynesian": 0.22978212437067488,
+          "south_american": 0.7063300139743114,
+          "control": 0.0638878616550137
+        },
+        "wins": {
+          "polynesian": 0.125,
+          "south_american": 0.825,
+          "control": 0.05
+        }
+      },
+      "jpn": {
+        "share": {
+          "polynesian": 0.5735945556276311,
+          "south_american": 0.09202916966032372,
+          "control": 0.33437627471204523
+        },
+        "wins": {
+          "polynesian": 0.55,
+          "south_american": 0.05,
+          "control": 0.4
+        }
+      }
+    },
+    "accuracy": {
+      "rap": 0.9,
+      "mri": 0.8,
+      "tah": 0.875,
+      "haw": 0.975,
+      "rar": 0.925,
+      "smo": 0.95,
+      "ton": 0.85,
+      "quz": 0.025,
+      "quy": 0.15,
+      "ayr": 0.075,
+      "arn": 0.125,
+      "gug": 0.15,
+      "fin": 0.875,
+      "eus": 0.75,
+      "tur": 0.05,
+      "jpn": 0.4
+    },
+    "balanced_accuracy": [
+      0.5067261904761905,
+      0.3971398809523809,
+      0.6091830357142857
+    ]
+  },
+  "genre": {
+    "mri_chant": {
+      "share": {
+        "polynesian": 0.9289208037002756,
+        "south_american": 0.05438913856631873,
+        "control": 0.016690057733405633
+      },
+      "wins": {
+        "polynesian": 0.9,
+        "south_american": 0.075,
+        "control": 0.025
+      },
+      "right": true
+    },
+    "haw_chant": {
+      "share": {
+        "polynesian": 0.9560704323675434,
+        "south_american": 0.0363669323092274,
+        "control": 0.0075626353232291985
+      },
+      "wins": {
+        "polynesian": 0.975,
+        "south_american": 0.025,
+        "control": 0.0
+      },
+      "right": true
+    },
+    "quz_ritual": {
+      "share": {
+        "polynesian": 0.00830690313199958,
+        "south_american": 0.5760757612809847,
+        "control": 0.41561733558701575
+      },
+      "wins": {
+        "polynesian": 0.0,
+        "south_american": 0.775,
+        "control": 0.225
+      },
+      "right": true
+    },
+    "fin_chant": {
+      "share": {
+        "polynesian": 0.10837794363888839,
+        "south_american": 0.5012394693599911,
+        "control": 0.3903825870011205
+      },
+      "wins": {
+        "polynesian": 0.075,
+        "south_american": 0.6,
+        "control": 0.325
+      },
+      "right": false
+    }
+  },
+  "gate_passed": true,
+  "tablets": {
+    "raw": {
+      "share": {
+        "polynesian": 1.0,
+        "south_american": 0.0,
+        "control": 0.0
+      },
+      "wins": {
+        "polynesian": 1.0,
+        "south_american": 0.0,
+        "control": 0.0
+      }
+    },
+    "clean": {
+      "share": {
+        "polynesian": 1.0,
+        "south_american": 0.0,
+        "control": 0.0
+      },
+      "wins": {
+        "polynesian": 1.0,
+        "south_american": 0.0,
+        "control": 0.0
+      }
+    },
+    "simple": {
+      "share": {
+        "polynesian": 0.9975,
+        "south_american": 0.0,
+        "control": 0.0025000000000000005
+      },
+      "wins": {
+        "polynesian": 1.0,
+        "south_american": 0.0,
+        "control": 0.0
+      }
+    }
+  }
+}

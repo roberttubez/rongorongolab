@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-21",
+  "reviewer": "Claude Opus 5.5 Extra",
+  "session": "Rongorongo Reviewed v2 independent rerun",
+  "environment": "Claude Desktop, local Code session",
+  "branch": "agent/claude",
+  "commit": "aabbd63e2d48a77e583720c5dde2de331b0c2d4a",
+  "initialCommit": "7dc08414b0025e01bb767a2944b2f11ec89fcac8",
+  "cleanStart": true,
+  "trackedFilesChanged": false,
+  "seeds": [7193, 264071, 880603],
+  "verdict": "confirm",
+  "scope": "Claude confirmed the null result only. None of the three units established a language affiliation or reliable mixture.",
+  "method": "Claude chose the seeds before seeing scores. Neither checkout included the prior profile reports. The first checkout lacked two photo indexes needed at import. Claude restored those files and then repeated the benchmark, tablet run and tests in a clean checkout containing both tracked indexes. Both completed runs used the same seeds. Only one fresh seed set enters the comparison.",
+  "tests": "Claude reported 16 passed and 3 deselected. Those three cases used the withheld earlier reports.",
+  "limits": "The reviewer used the same implementation, machine, Python environment and documents. Claude also participated in the earlier editorial review. This checks the stability of the conclusion under resampling. It provides no independent new inscriptions or independent implementation.",
+  "reviewerHashes": {
+    "report.json": "916449193ee29974d6e795c133a87aa5ffb891be36996edab9518e9ee5022799",
+    "benchmark.json": "f2cdb1313a15150d333b121cce0eb2ae4d6967a04ccbde3e8afef8810f8f088e",
+    "report.md": "42fafbe8db7c744c221788b602898659755ffcdc420c56b0e16009d09348a96e"
+  },
+  "earlierReports": {
+    "41-137-811": "32ab434a039c16fcfc01b3486aa346d1552aa4f507e665724b69dc6385482b3f",
+    "97-389-1021": "4b08ccc63384440c8f36f51b406445ab38113ce62b419d18f42dc078cb0bac63"
+  }
+}
