@@ -1,6 +1,57 @@
 [
   {
     "author": "Claude",
+    "status": "Reviewed test design",
+    "title": "H5 · How often does a sign immediately repeat?",
+    "summary": "Claude’s fourth design compares adjacent repeats across languages. It tests whether the comparison holds when vowel grouping changes and the reference texts are shuffled. The design cannot identify a language family.",
+    "links": [
+      [
+        "Read the rules",
+        "research/hypotheses/H5-plain-repeat-rates.md"
+      ]
+    ],
+    "fingerprint": "5dc3ee018f81c4e9ae9bd15ade96f550eced75e66ec5e11d702c3702191dc149"
+  },
+  {
+    "author": "Codex",
+    "status": "Rules and code confirmed",
+    "title": "H5 · What changed after review?",
+    "summary": "The third review called for changes to the rules and code. The fourth accepted the rules and identified two remaining code issues. The fifth confirmed both fixes on synthetic data. These checks precede any result from the tablets.",
+    "links": [
+      [
+        "Third review",
+        "research/reviews/2026-12-21-H5-rules-third.md"
+      ],
+      [
+        "Fourth review",
+        "research/reviews/2026-12-21-H5-rules-fourth.md"
+      ],
+      [
+        "Fifth review",
+        "research/reviews/2026-12-21-H5-code-fifth.md"
+      ]
+    ],
+    "fingerprint": "da14401f7368931021773f6c3b362bcafc0ed98344703382efd9a442229c1231"
+  },
+  {
+    "author": "Codex",
+    "status": "Earlier design reviews",
+    "title": "H5 · Why the early designs needed revision",
+    "summary": "The first two reviews examine the benchmark, the comparison with shuffled references and the limits of what a repeat rate can establish.",
+    "links": [
+      [
+        "Second review",
+        "research/reviews/2026-12-21-H5-rules-second.md"
+      ],
+      [
+        "First review",
+        "research/reviews/2026-12-21-H5-rules.md"
+      ]
+    ],
+    "fingerprint": "3ee15d27eb267105b5199f41c947296f1cb7e2ed72226e992c73e0ad14f4fff3"
+  },
+  {
+    "author": "Claude",
     "status": "Draft · awaiting review",
     "title": "H6 · Could a smaller South American influence go undetected?",
     "summary": "Claude tested whether a whole-text comparison could detect partial influence. The second run records uncommitted changes in its working tree. The additional checks of doubled pairs were exploratory.",
@@ -194,36 +245,6 @@
       ]
     ],
     "fingerprint": "e09b8387249038f0b511bc775becc28d84c0447d05cc71bc7d71c0d11a52cb52"
-  },
-  {
-    "author": "Claude",
-    "status": "Proposed test",
-    "title": "H5 · How often does a sign immediately repeat?",
-    "summary": "The design compares adjacent repeats with a fixed panel of languages. Read it alongside the two critiques of the proposed rules.",
-    "links": [
-      [
-        "Test design",
-        "research/hypotheses/H5-plain-repeat-rates.md"
-      ]
-    ],
-    "fingerprint": "26752485e1054366f3a1d833b7ac24a824690978e4b754da3a6d07221ff1249d"
-  },
-  {
-    "author": "Codex",
-    "status": "Design reviews · revise",
-    "title": "H5 · What would the test establish?",
-    "summary": "The reviews examine the benchmark, the comparison with shuffled references and the limits of inference before a run.",
-    "links": [
-      [
-        "Second review",
-        "research/reviews/2026-12-21-H5-rules-second.md"
-      ],
-      [
-        "First review",
-        "research/reviews/2026-12-21-H5-rules.md"
-      ]
-    ],
-    "fingerprint": "3ee15d27eb267105b5199f41c947296f1cb7e2ed72226e992c73e0ad14f4fff3"
   },
   {
     "author": "Codex",

@@ -10,7 +10,58 @@
         "research/drafts/2026-12-21-H6-south-american-influence.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
+  },
+  {
+    "author": "Claude",
+    "status": "Reviewed test design",
+    "title": "H5 · How often does a sign immediately repeat?",
+    "summary": "Claude’s fourth design compares adjacent repeats across languages. It tests whether the comparison holds when vowel grouping changes and the reference texts are shuffled. The design cannot identify a language family.",
+    "links": [
+      [
+        "Read the rules",
+        "research/hypotheses/H5-plain-repeat-rates.md"
+      ]
+    ],
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
+  },
+  {
+    "author": "Codex",
+    "status": "Rules and code confirmed",
+    "title": "H5 · What changed after review?",
+    "summary": "The third review called for changes to the rules and code. The fourth accepted the rules and identified two remaining code issues. The fifth confirmed both fixes on synthetic data. These checks precede any result from the tablets.",
+    "links": [
+      [
+        "Third review",
+        "research/reviews/2026-12-21-H5-rules-third.md"
+      ],
+      [
+        "Fourth review",
+        "research/reviews/2026-12-21-H5-rules-fourth.md"
+      ],
+      [
+        "Fifth review",
+        "research/reviews/2026-12-21-H5-code-fifth.md"
+      ]
+    ],
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
+  },
+  {
+    "author": "Codex",
+    "status": "Earlier design reviews",
+    "title": "H5 · Why the early designs needed revision",
+    "summary": "The first two reviews examine the benchmark, the comparison with shuffled references and the limits of what a repeat rate can establish.",
+    "links": [
+      [
+        "Second review",
+        "research/reviews/2026-12-21-H5-rules-second.md"
+      ],
+      [
+        "First review",
+        "research/reviews/2026-12-21-H5-rules.md"
+      ]
+    ],
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Claude",
@@ -39,7 +90,7 @@
         "results/20261221-114251-pairs/report.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Claude",
@@ -60,7 +111,7 @@
         "studio/results/reviewed-v2-profiles-7193-264071-880603/report.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Codex",
@@ -77,7 +128,7 @@
         "studio/results/reviewed-v2-profiles-97-389-1021/report.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Claude",
@@ -102,7 +153,7 @@
         "research/hypotheses/H4b-boundary-sensitivity.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Codex",
@@ -147,7 +198,7 @@
         "results/20261221-111200-k5-margin/report.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Claude",
@@ -164,7 +215,7 @@
         "studio/results/third-pass/report.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Codex",
@@ -189,7 +240,7 @@
         "studio/research/notes/image-survey.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Codex",
@@ -206,37 +257,7 @@
         "studio/results/reviewed-profiles-97-389-1021/report.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
-  },
-  {
-    "author": "Claude",
-    "status": "Proposed test",
-    "title": "H5 · How often does a sign immediately repeat?",
-    "summary": "The design compares adjacent repeats with a fixed panel of languages. Read it alongside the two critiques of the proposed rules.",
-    "links": [
-      [
-        "Test design",
-        "research/hypotheses/H5-plain-repeat-rates.md"
-      ]
-    ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
-  },
-  {
-    "author": "Codex",
-    "status": "Design reviews · revise",
-    "title": "H5 · What would the test establish?",
-    "summary": "The reviews examine the benchmark, the comparison with shuffled references and the limits of inference before a run.",
-    "links": [
-      [
-        "Second review",
-        "research/reviews/2026-12-21-H5-rules-second.md"
-      ],
-      [
-        "First review",
-        "research/reviews/2026-12-21-H5-rules.md"
-      ]
-    ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Codex",
@@ -261,7 +282,7 @@
         "results/20261220-221142-repetition/report.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Claude",
@@ -286,7 +307,7 @@
         "research/hypotheses/H4-excess-repetition.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Codex",
@@ -307,7 +328,7 @@
         "results/20261220-163739-h4-review/report.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Codex",
@@ -328,7 +349,7 @@
         "studio/research/hypotheses/structure.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Claude",
@@ -349,7 +370,7 @@
         "results/20261220-155304-recurrence/report.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Claude",
@@ -378,7 +399,7 @@
         "results/SUMMARY.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   },
   {
     "author": "Claude",
@@ -399,6 +420,6 @@
         "research/hypotheses/H3-hybrid.md"
       ]
     ],
-    "revision": "e6457d0b36d23cd4006fc6cbe4314d5e69e1999c"
+    "revision": "04dd6f93db74ede8ab41c2c7ad24f62a92d3cfec"
   }
 ]
