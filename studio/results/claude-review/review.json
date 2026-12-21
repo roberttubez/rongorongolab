@@ -1,0 +1,180 @@
+{
+  "edition": "reviewed-v1",
+  "date": "2026-12-21",
+  "reviewer": "Claude Opus 5.5",
+  "session": "Rongorongo visual verification stage one",
+  "method": "In a new Claude Desktop session, the reviewer saw four unmarked strips before seeing local codes, CEIPP and Kohaumotu readings, and Barthel and Fischer outlines. The questions named landmarks. Claude reported that general project notes about repetition and calendar masking were loaded automatically. The initial counts were made without the proposed counts. Claude then checked C.csv, E.csv, K.csv and the Mamari tracing. This record paraphrases the three responses.",
+  "limits": "This is a second AI reading of selected passages. The two sets of outlines share editorial labels. Crops and historical reproductions may share a source. No museum inspection, expert certification or independent statistical replication is claimed.",
+  "records": [
+    {
+      "line": "Ca8",
+      "panel": "C",
+      "tablet": "Mamari",
+      "status": "Opening restored",
+      "initial": "Three opening crescents followed by a seated figure touching a crescent facing the opposite way. The close contours could be mistaken for a fourth opening crescent.",
+      "reason": "The photograph and both archival readings support the prefix. Claude checked the drawing and original CSV. Ca7 ends with two separate crescents and no final 390.41. Its ending remains unchanged. Only one photographic view was available.",
+      "edits": {
+        "raw": [
+          "378y-041h",
+          "40-40-40-390.41-378y-041h"
+        ],
+        "clean": [
+          "378-041",
+          "040-040-040-390-041-378-041"
+        ],
+        "simple": [
+          "378-041",
+          "041-041-041-280-041-378-041"
+        ]
+      }
+    },
+    {
+      "line": "Er4",
+      "panel": "D",
+      "tablet": "Keiti",
+      "status": "Duplicate removed",
+      "initial": "One beaked figure with a cross-shaped extension before the crescent.",
+      "reason": "Claude found one occurrence between the upright and crescent, in agreement with both editions. High confidence in the count. Whether the cross is separate remains open.",
+      "edits": {
+        "raw": [
+          "520fy.44-520fy.44",
+          "520fy.44"
+        ],
+        "clean": [
+          "520-044-520-044",
+          "520-044"
+        ],
+        "simple": [
+          "200-059-044-200-059-044",
+          "200-059-044"
+        ]
+      }
+    },
+    {
+      "line": "Er8",
+      "panel": "A",
+      "tablet": "Keiti",
+      "status": "Duplicate removed",
+      "initial": "Claude counted two visible forms between the fork and blade and considered one joined unit possible.",
+      "reason": "Claude revised the initial count after seeing the labels. Both drawings treat the joined head, curled leg and raised hand as one 206s. There is no second complete head and hand. Moderate to high confidence, dependent on the convention for compounds.",
+      "edits": {
+        "raw": [
+          "206s-206s",
+          "206s"
+        ],
+        "clean": [
+          "206-206",
+          "206"
+        ],
+        "simple": [
+          "200-006-006-200-006-006",
+          "200-006-006"
+        ]
+      }
+    },
+    {
+      "line": "Kr5",
+      "panel": "B",
+      "tablet": "Small London",
+      "status": "Group restored with a gap",
+      "initial": "Three visible curved groups before the raised-arms sign. A worn cluster separates the second and third.",
+      "reason": "Claude confirmed the omission only with an explicit gap. Kohaumotu supports the third 380.001.003. CEIPP agrees with the shorter original. The top edge is damaged. The intervening cluster and the number of parts in it remain unknown.",
+      "edits": {
+        "raw": [
+          "380.001.003-315",
+          "380.001.003-_._._-380.001.003-315"
+        ],
+        "clean": [
+          "380-001-003-315",
+          "380-001-003-000-380-001-003-315"
+        ],
+        "simple": [
+          "200-001-003-200-010",
+          "200-001-003-000-200-001-003-200-010"
+        ]
+      }
+    }
+  ],
+  "ca7Boundary": "378-041-670-008-078-711-040-040",
+  "inputs": {
+    "research/claude-review.json": "1219bef57771fe4df1c38761d378dc9f2195a90429dabc01d3a232eee94808bb",
+    "results/claude-review/inputs/observations.png": "14567fd41815421d591a8ecd042d464ec98630e041ded253c35012b4adad5cd2",
+    "results/claude-review/inputs/comparison.png": "766fa555587b53170541191b18bfae27940f6d3b3e4e3b267edaf414169c7f5b",
+    "archive/images/3590259.png": "cf4fa09c084bfa205a74dffe11a6408c25d0b1fa9ad0bbc033ec49fa188fda24",
+    "results/photo-review/review.json": "f2c14dc1aa277ac6127e68c4886510000508b1889f8b5eff53b3739d4bedf7f9"
+  },
+  "rawCSV": {
+    "C": "761f059911966b4b3fe32e47c15e123626108518fb2158b60d31ab835f66d164",
+    "E": "21f25bc12a91ffda5abd3c919f2597ef26178d7b06e2539cc00ee3130e19eb23",
+    "K": "635db66bc3db2cbd9801050b33cf732a0422af681fde0021d1bf72eecb596449"
+  },
+  "source": {
+    "raw": "92d1a2946e7325ad61345dc49706e74a0181dac6991b4c2a62e878c6f2cd098c",
+    "clean": "2c50b79d4c88e6e349a5efd6c0042c5309a40750dd8a13f75eeccd242408dd34",
+    "simple": "b4c9029978ef431993d58bd420f1794aa6a31cd4a216ef64fb81df5ffc2518b1"
+  },
+  "counts": {
+    "raw": {
+      "original": {
+        "readable": 8096,
+        "gaps": 854,
+        "adjacent": 7558,
+        "repeated": 232
+      },
+      "reviewed": {
+        "readable": 8099,
+        "gaps": 855,
+        "adjacent": 7560,
+        "repeated": 232
+      }
+    },
+    "clean": {
+      "original": {
+        "readable": 11666,
+        "gaps": 334,
+        "adjacent": 11314,
+        "repeated": 375
+      },
+      "reviewed": {
+        "readable": 11671,
+        "gaps": 335,
+        "adjacent": 11318,
+        "repeated": 376
+      }
+    },
+    "simple": {
+      "original": {
+        "readable": 14572,
+        "gaps": 334,
+        "adjacent": 14220,
+        "repeated": 657
+      },
+      "reviewed": {
+        "readable": 14574,
+        "gaps": 335,
+        "adjacent": 14221,
+        "repeated": 658
+      }
+    }
+  },
+  "output": {
+    "raw": "9acb3d4b6617da800dc916d6c3777644123d7d10f30c51a73d09f84900a48fc8",
+    "clean": "954099101be791f7a548c44dd835e2183c534f339588f43053a4a1413a1c3d15",
+    "simple": "21c3e56ec176759985095442713dc04ab8e60df3df663dac6ea45c6e8e5999d9"
+  },
+  "outputCSV": {
+    "A.csv": "45f1e7f16d185d808a0d221facf8eb441d29fd03b7b4c7a575cfc91449d23887",
+    "B.csv": "dc5b378560de4dbc69ea99aaada9d3abe9127934b545721d3936f2657032edea",
+    "C.csv": "668318d57aeaa2e77af24aebce7b6936eede72dcdb664f2fb15c7bf27e3ba4e3",
+    "D.csv": "3e6c0a0a6f1b74b3cccf91884887b5c3ee882dd1084db5d67d196fb96938036a",
+    "E.csv": "159e8c2283ebba2cc7b61edb97492fdc4a8b276d568b3aa64713d36c816879f4",
+    "G.csv": "90ce7af27b16c7ccd867b4dd948eff8d0e3c30aa9eb43baed1fd168846aa5912",
+    "H.csv": "a39f460ec669241bc6f3017d9ab83e28edd9704e25e2064055537a6ee042b36b",
+    "K.csv": "60122884dbf11bffb34d1deb3943d25474702c3fbe612a01aa80b3b76a10b5fd",
+    "N.csv": "0180d47614bcea61366ef74d3fc112e11880a1f07dd758e7dd79056741eefc15",
+    "P.csv": "665a8559c891d7228b0b1291936d7ae77055acec6b0dcd5c8b9edd16b55784bb",
+    "Q.csv": "f20337fefd2b62f3aea4723b6f9d257b635f95f296e5efcc467635c64fdc1c5b",
+    "R.csv": "6682ba6585674258db623c46f9f7abffeaa4f3fbe1b499313d6b9bd11fa167d0",
+    "S.csv": "8b623e0e48d24a4442c1e0633b36a04a5026e59699fdeee3fd536c75e01d527f"
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "date": "2026-12-21",
+  "reviewer": "Claude Opus 5.5 Extra · Claude Desktop",
+  "session": "Rongorongo visual review, round two",
+  "method": "A separate session first saw two sheets of photographs without counts, codes or tablet names. Questions identified visual landmarks. General project instructions and a hypothesis filename were visible. Claude then read the key and extracts. A final challenge supplied isolated paths, three additional prints, a drawing and the digital modifiers. These notes paraphrase the responses. This was an AI review of selected regions, with no physical inspection.",
+  "edition": "reviewed-v2",
+  "base": "reviewed-v1",
+  "inputs": {
+    "research/round-two.json": "ea57f4f01861b8303863900f2fd950ba52537bba1237cfca9c0e69bf4da71d98",
+    "results/third-pass/scan.json": "5760f4870037b2719483923937a21eedd1d1505b15bbab6a9b3a8635eeaaf7b8",
+    "results/third-pass/candidate-edits.csv": "c4f1305b018fbab916ce509e0473f946ff34f52f0630fc8f03e5a211b10deadc",
+    "results/third-pass/positions.csv": "ce8c70b8ab82ebce07d8cfed05cbd206cbcdddcb5271aa2eeeb69f80664a1dfe",
+    "results/third-pass/sources.csv": "f7f506bb83fd08b3ae6b5a54cbb99998f3231bd84d6ee6163ac8f06d968cb9c1",
+    "results/claude-review/review.json": "b2e608c5890413bf0240163082a0ad8d51248a6254991022aac9c1843381a773",
+    "results/photo-review/positions.csv": "e40e6a9d08f66e6affe46ce9c8b2310c860b73a8e1f0c9ff0084e872148a383c",
+    "results/photo-review/review.json": "f2c14dc1aa277ac6127e68c4886510000508b1889f8b5eff53b3739d4bedf7f9",
+    "archive/third/fig5.png": "37198e321878de9f81c7ce56006678a2afc449b2e3d84560bcac8b02678e51fe",
+    "results/third-pass/inputs/a.png": "ad7ca44256dcd309d4978ec3c7101562acf6c75a5eeaab579a4fe95ff7b08872",
+    "results/third-pass/inputs/b.png": "49d0d8e9c16c77047ecb71e6c125396bca8021f7a412e6147c338d0af84e142e",
+    "results/third-pass/inputs/digital.csv": "818d24acdc105a526a2c3acf79e853c3cddd4caa9ed648ed8ddf49b20c98b413",
+    "results/third-pass/inputs/extra.json": "b97c2e7869301d24ebd070823ad6788619ef8ed94616db46ba2f2980467725d5",
+    "results/third-pass/inputs/extra.png": "87c69e15a9aa62065c8ce1abbf4166de9033327b5c3ebb07e2d27f8288b92880",
+    "results/third-pass/inputs/key.png": "4738c4b7c5e966e087620f59081b8fc40ee1df5fc98b5fe78c5fe534752b4f2e",
+    "results/third-pass/inputs/paths.png": "ad49cc0d9d9fd0e36351ea843f3ba87c6e4bd4ea39103b0a021941ea1c3fda61",
+    "results/third-pass/inputs/plates.json": "1791a6af6b0f5122836769c1be8c857ee0705d88fbb8646d24eaadadd904fac4",
+    "results/third-pass/inputs/records.txt": "1ac058c4a107c3cc88ca4f95c3ee9b4853f5d66062be68f56d8cc9d992bb824c",
+    "results/third-pass/summary.json": "ecf8b0290a32407676767268149bf0f5ec9154c18c13182a5e43d4ece19adbb0"
+  },
+  "source": {
+    "raw": "92d1a2946e7325ad61345dc49706e74a0181dac6991b4c2a62e878c6f2cd098c",
+    "clean": "2c50b79d4c88e6e349a5efd6c0042c5309a40750dd8a13f75eeccd242408dd34",
+    "simple": "b4c9029978ef431993d58bd420f1794aa6a31cd4a216ef64fb81df5ffc2518b1"
+  },
+  "baseHashes": {
+    "raw": "9acb3d4b6617da800dc916d6c3777644123d7d10f30c51a73d09f84900a48fc8",
+    "clean": "954099101be791f7a548c44dd835e2183c534f339588f43053a4a1413a1c3d15",
+    "simple": "21c3e56ec176759985095442713dc04ab8e60df3df663dac6ea45c6e8e5999d9"
+  },
+  "records": [
+    {
+      "line": "Ra1",
+      "tablet": "Small Washington",
+      "title": "Three figures before the stacked circles",
+      "status": "Supported",
+      "reason": "Three broad figures follow a narrow fringed form. Claude first allowed a fourth. In the Thomson plate the narrow form is distinguishable as 049f. The fourth broad figure lies beyond the stacked circles and stays in place. High confidence in the count. The older CEIPP text has four.",
+      "edits": {
+        "raw": [
+          "200.200.200.200",
+          "200.200.200"
+        ],
+        "clean": [
+          "049-200-200-200-200-002",
+          "049-200-200-200-002"
+        ],
+        "simple": [
+          "045-200-200-200-200-002",
+          "045-200-200-200-002"
+        ]
+      },
+      "region": [
+        3520747,
+        610,
+        543,
+        640,
+        155
+      ]
+    },
+    {
+      "line": "Ca2",
+      "tablet": "Mamari",
+      "title": "A bar between two figures",
+      "status": "Supported",
+      "reason": "Two long parallel strokes stand between the raised arm and seated figure. Claude initially allowed two strokes or one rod. The isolated 001 outline supports one rod. The second print is too blurred to resolve it. Strong mark evidence, moderate confidence in the code. CEIPP omits the bar.",
+      "edits": {
+        "raw": [
+          "201-385.70",
+          "201-1-385.70"
+        ],
+        "clean": [
+          "022-201-385",
+          "022-201-001-385"
+        ],
+        "simple": [
+          "022-200-061-200-010",
+          "022-200-061-001-200-010"
+        ]
+      },
+      "region": [
+        3520651,
+        1510,
+        1149,
+        395,
+        156,
+        180
+      ]
+    },
+    {
+      "line": "Ev6",
+      "tablet": "Keiti",
+      "title": "One fork before the toothed pair",
+      "status": "Supported",
+      "reason": "Claude first counted two toothed stems. Those belong to the following 030a. The two arms immediately before it form one 004.004 fork. Neither print has space for a second fork. Both editions give one. High confidence in the count, though the two reproductions may share an exposure.",
+      "edits": {
+        "raw": [
+          "4.4-4.4",
+          "4.4"
+        ],
+        "clean": [
+          "324-004-004-004-004-030",
+          "324-004-004-030"
+        ],
+        "simple": [
+          "200-006-004-004-004-004-030",
+          "200-006-004-004-030"
+        ]
+      },
+      "region": [
+        3520834,
+        1050,
+        209,
+        310,
+        103,
+        180
+      ]
+    },
+    {
+      "line": "Gr5",
+      "tablet": "Small Santiago",
+      "title": "One crossed-leg figure in the run",
+      "status": "Supported",
+      "reason": "Claude counted one 521 before seeing the key. A second 521 and another bar would have to fit before the toothed shape. The enhanced image supports the shorter reading. The coarser view is consistent but weak. CEIPP agrees with the longer source text.",
+      "edits": {
+        "raw": [
+          "280-1-521-280-1-521-1-22.61",
+          "280-1-521-280-1-22.61"
+        ],
+        "clean": [
+          "280-001-521-280-001-521-001-022",
+          "280-001-521-280-001-022"
+        ],
+        "simple": [
+          "280-001-099-059-061-280-001-099-059-061-001-022",
+          "280-001-099-059-061-280-001-022"
+        ]
+      },
+      "region": [
+        3523924,
+        1310,
+        308,
+        552,
+        125
+      ]
+    },
+    {
+      "line": "Aa8",
+      "tablet": "Tahua",
+      "title": "Two probable additional positions",
+      "status": "Count only",
+      "reason": "A narrow pointed form and another round-bodied figure follow the first 280a. Claude identified three intervening forms before the key but was unsure of the right boundary. Both views crop one exposure. The teeth of 020f are unclear. Both added codes remain provisional and are masked in normalized candidates. Kohaumotu also questions the first 280a. Its existing local spelling stays intact.",
+      "edits": {
+        "raw": [
+          "050-280a-606.711",
+          "050-280a-020f?-280a?-606.711"
+        ],
+        "clean": [
+          "050-280-606-711",
+          "050-280-000-000-606-711"
+        ],
+        "simple": [
+          "050-280-400-006-700",
+          "050-280-000-000-400-006-700"
+        ]
+      },
+      "region": [
+        3520336,
+        1280,
+        14,
+        1100,
+        175,
+        180
+      ]
+    },
+    {
+      "line": "Pv1",
+      "tablet": "Great St. Petersburg",
+      "title": "Separate the damaged opening from 200",
+      "status": "Encoding",
+      "reason": "The local field joins a damage marker to 200. The raw reader loses the whole sign, while both normalized files lose the opening gap. CEIPP separates them. Use one unmeasured break before 200. The extent of damage is unknown.",
+      "edits": {
+        "raw": [
+          "??200",
+          "?-200"
+        ],
+        "clean": [
+          "200-600-007",
+          "000-200-600-007"
+        ],
+        "simple": [
+          "200-400-007",
+          "000-200-400-007"
+        ]
+      }
+    },
+    {
+      "line": "Ra6",
+      "tablet": "Small Washington",
+      "title": "Make the trailing gap explicit",
+      "status": "Encoding",
+      "reason": "The source ends with an empty field. CEIPP explicitly marks damage and both normalized files already have a final 000. This repair clarifies the notation without adding a readable sign.",
+      "edits": {
+        "raw": [
+          "80?-",
+          "80?-?"
+        ]
+      }
+    },
+    {
+      "line": "Pr4",
+      "tablet": "Great St. Petersburg",
+      "title": "Split the merged 438",
+      "status": "Encoding",
+      "reason": "Raw 43;8 has two components. Clean and simple join their digits. The proposed clean split follows local order. Kohaumotu reverses the pair. The photograph cannot settle that order. Raw is untouched.",
+      "edits": {
+        "clean": [
+          "009-438-600",
+          "009-043-008-600"
+        ],
+        "simple": [
+          "009-438-400",
+          "009-041-008-400"
+        ]
+      }
+    },
+    {
+      "line": "Pr5",
+      "tablet": "Great St. Petersburg",
+      "title": "Split the merged 615",
+      "status": "Encoding",
+      "reason": "The 8.6;15t field retains three numeric components. Both normalized versions join 6 and 15. Their grouping on the wood stays open. Preserve the source punctuation.",
+      "edits": {
+        "clean": [
+          "008-615-022",
+          "008-006-015-022"
+        ],
+        "simple": [
+          "008-615-022",
+          "008-006-015-022"
+        ]
+      }
+    },
+    {
+      "line": "Sa3",
+      "tablet": "Large Washington",
+      "title": "Keep the gap before 670 and separate 59 from 4",
+      "status": "Encoding",
+      "reason": "An empty field after 670 produces an extra gap. Missing punctuation also produces 594 in clean. Both archives separate 059 and 004. The earlier damage marker is retained. This is a record repair based on text.",
+      "edits": {
+        "raw": [
+          "670--200.59f4.64-745.1",
+          "670-200.59f-4.64-745.1"
+        ],
+        "clean": [
+          "670-000-200-594-064-745",
+          "670-200-059-004-064-745"
+        ],
+        "simple": [
+          "400-660-000-200-200-200-009-003-006-740",
+          "400-660-200-059-004-006-740"
+        ]
+      }
+    }
+  ],
+  "uncertain": {
+    "Aa8": {
+      "raw": [
+        {
+          "field": 70,
+          "reading": "020f?"
+        },
+        {
+          "field": 71,
+          "reading": "280a?"
+        }
+      ],
+      "clean": [
+        {
+          "field": 98,
+          "reading": "020f?"
+        },
+        {
+          "field": 99,
+          "reading": "280a?"
+        }
+      ],
+      "simple": [
+        {
+          "field": 124,
+          "reading": "020f?"
+        },
+        {
+          "field": 125,
+          "reading": "280a?"
+        }
+      ]
+    }
+  },
+  "counts": {
+    "raw": {
+      "v1": {
+        "readable": 8099,
+        "gaps": 855,
+        "adjacent": 7560,
+        "repeated": 232
+      },
+      "v2": {
+        "readable": 8099,
+        "gaps": 856,
+        "adjacent": 7560,
+        "repeated": 231
+      }
+    },
+    "clean": {
+      "v1": {
+        "readable": 11671,
+        "gaps": 335,
+        "adjacent": 11318,
+        "repeated": 376
+      },
+      "v2": {
+        "readable": 11670,
+        "gaps": 337,
+        "adjacent": 11317,
+        "repeated": 373
+      }
+    },
+    "simple": {
+      "v1": {
+        "readable": 14574,
+        "gaps": 335,
+        "adjacent": 14221,
+        "repeated": 658
+      },
+      "v2": {
+        "readable": 14568,
+        "gaps": 337,
+        "adjacent": 14215,
+        "repeated": 653
+      }
+    }
+  },
+  "changes": {
+    "raw": 8,
+    "clean": 9,
+    "simple": 9
+  },
+  "decisions": {
+    "Supported": 4,
+    "Count only": 1,
+    "Encoding": 5
+  },
+  "output": {
+    "raw": "47f069ddb8496d35548aa8ec1c194238a0efe396ac82e946cd8c6ce6fd3bbab0",
+    "clean": "65311fe5ecf19cfaf3029839cadd0a6f3567324e0693033160f57968e0f34280",
+    "simple": "72f5667aef667ff7c3f1696969354f2ed436c5312c17dd772671fc37bcfb9737"
+  },
+  "outputCSV": {
+    "A.csv": "d015a07bb0b408e7b907da061d118e6e91042a66e9cb328549b1e592d4f7aec5",
+    "B.csv": "dc5b378560de4dbc69ea99aaada9d3abe9127934b545721d3936f2657032edea",
+    "C.csv": "c1130a672e5060a5bebed08356a40d5104c25954fa351c155ec751eba974a44d",
+    "D.csv": "3e6c0a0a6f1b74b3cccf91884887b5c3ee882dd1084db5d67d196fb96938036a",
+    "E.csv": "7c4e411689d0f2291a1bfe934b60389500560bd1e2d24e0fbd514eb7cc50de1d",
+    "G.csv": "6d77a2447104a8a3fe0597c20d21603347a75729d2f5724a513f6ca5f20e2cd1",
+    "H.csv": "a39f460ec669241bc6f3017d9ab83e28edd9704e25e2064055537a6ee042b36b",
+    "K.csv": "60122884dbf11bffb34d1deb3943d25474702c3fbe612a01aa80b3b76a10b5fd",
+    "N.csv": "0180d47614bcea61366ef74d3fc112e11880a1f07dd758e7dd79056741eefc15",
+    "P.csv": "88a913f2807d8512a8db4d989674d82b08d022c16eef4729a7f6f6e54afc2598",
+    "Q.csv": "f20337fefd2b62f3aea4723b6f9d257b635f95f296e5efcc467635c64fdc1c5b",
+    "R.csv": "2b26301e08f0d0bb1b5d8b01ef71b0ed36418ca9c59bff9cf3d91470efebad74",
+    "S.csv": "6aa8d5473a4e321405567dc5e64926a0997cbcbd7ee8e40717b63d0702ce5718"
+  },
+  "exports": {
+    "edits.csv": "c4f1305b018fbab916ce509e0473f946ff34f52f0630fc8f03e5a211b10deadc",
+    "transcriptions.csv": "68e1d7d6b75303e0fa74f1cbdb20a806275defd8c469dd9f89272e1627d439c9"
+  }
+}
