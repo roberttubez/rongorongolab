@@ -1,6 +1,6 @@
 # H1: Rongorongo has the structure of a Polynesian-type syllabary
 
-**Status:** open, weakened by v0.1 (see `research/findings/2026-12-20-v0.1-first-results.md`)
+**Status:** open, weakened by v0.1 (see `research/drafts/2026-12-20-v0.1-first-results.md`)
 
 **Claim.** Written as a (partly logo-)syllabic script, the tablets' sign sequences are
 structurally closer to Polynesian languages than to South American languages or controls.

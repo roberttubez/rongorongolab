@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+module=rongostudio
+case "${1:-}" in
+    check_counts|metric_audit) module="rongostudio.$1"; shift ;;
+esac
+PYTHONPATH="$ROOT/studio${PYTHONPATH:+:$PYTHONPATH}" exec "$ROOT/.venv/bin/python" -P -m "$module" "$@"

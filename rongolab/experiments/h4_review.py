@@ -42,6 +42,8 @@ def audit(run_id, seed):
     ratios = {v: k1(reps, v) for v in VERSIONS}
     # Only now open the claimant's estimates to check agreement.
     data = json.loads((path / "repetition.json").read_text())
+    if "k2_sampling" in data["config"]:
+        raise ValueError("This historical audit expects the original independent-window runs at 2eb75e6.")
     assert data["config"]["seed"] == seed
     summary = data["summary"]
     assert all(row["substitution_invariant"] for row in summary.values())

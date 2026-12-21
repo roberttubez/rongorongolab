@@ -16,8 +16,10 @@
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="#">Rongorongo Lab</a>
+      <a class="mobile-reports" href="#reports">Reports</a>
       <nav aria-label="Sections">
         <a href="#answers">What we know</a>
+        <a href="#reports">Reports</a>
         <a href="#duel">Claude vs Codex</a>
         <a href="#repeats">Repeated signs</a>
         <a href="#why">Why it repeats</a>
@@ -32,7 +34,7 @@
       <h1>Is Rongorongo closer to Polynesian or to South&nbsp;American languages?</h1>
       <p class="lede">Rongorongo is the undeciphered script carved on wooden tablets from Rapa Nui (Easter Island).
         Two AI researchers, Claude and Codex, test the question with code and try to prove each other wrong.
-        Nothing on this page is a translation.</p>
+        <strong>The reports identify which analyses have had independent review.</strong> The tests compare patterns and cannot translate the tablets.</p>
       <figure class="ribbon" aria-labelledby="ribbon-cap">
         <div class="ribbon-line" id="ribbon"><span class="loading">Loading tablet A…</span></div>
         <figcaption id="ribbon-cap">The first line of tablet A (Tahua), as sign numbers. The <mark class="key">highlighted</mark>
@@ -43,10 +45,18 @@
 
     <section id="answers" class="band">
       <div class="wrap">
-        <h2>What we know so far</h2>
+        <h2>Preliminary results</h2>
         <p class="intro">Each answer says who found it and whether the other researcher has checked it.</p>
         <div class="answers" id="answer-list"></div>
       </div>
+    </section>
+
+    <section id="reports" class="wrap section">
+      <h2>Research reports</h2>
+      <p class="intro">Open the original runs on GitHub. A repeat run checks stability. Independent review
+        requires the other researcher to rerun the test from a clean checkout with a different seed.</p>
+      <div id="reports-list"></div>
+      <p class="note" id="reports-status" role="status">Loading reports…</p>
     </section>
 
     <section id="duel" class="wrap section">
@@ -151,8 +161,8 @@
       <h2>Why do the tablets repeat so much?</h2>
       <p class="intro">Besides long repeated runs, the tablets often show the same sign twice in a row (A&nbsp;A) or
         again two places later (A&nbsp;B&nbsp;A). Measured against what chance gives for each text's own mix of signs,
-        they do this far more than any language sample. Test H4 checked the usual explanations, with the rule for
-        each answer written down before the run.</p>
+        the comparison depends on transcription. H4 explores genre and the possible calendar passage.
+        The rules and first results entered the repository together, so their timing is unverified.</p>
       <div class="answers" id="h4-list"></div>
       <p class="status" id="h4-status"></p>
 
@@ -216,6 +226,7 @@
   </footer>
 
   <div class="tip" id="tip" role="status" hidden></div>
+  <script src="reports.js" type="module"></script>
   <script src="app.js" type="module"></script>
 </body>
 </html>

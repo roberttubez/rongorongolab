@@ -1,0 +1,963 @@
+{
+  "A": [
+    {
+      "title": "A-a Tahua center",
+      "kind": "photo",
+      "file": "Rongorongo_A-a_Tahua_center.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_A-a_Tahua_center.jpg",
+      "width": 3060,
+      "height": 1276,
+      "artist": "Photographs from the Trocadéro Museum (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "A-a Tahua left",
+      "kind": "photo",
+      "file": "Rongorongo_A-a_Tahua_left.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_A-a_Tahua_left.jpg",
+      "width": 3424,
+      "height": 1136,
+      "artist": "Photographs from the Trocadéro Museum (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "A-a Tahua right",
+      "kind": "photo",
+      "file": "Rongorongo_A-a_Tahua_right.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_A-a_Tahua_right.jpg",
+      "width": 3239,
+      "height": 1139,
+      "artist": "Photographs from the Trocadéro Museum (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "A-b Tahua center",
+      "kind": "photo",
+      "file": "Rongorongo_A-b_Tahua_center.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_A-b_Tahua_center.jpg",
+      "width": 3151,
+      "height": 1231,
+      "artist": "Photographs from the Trocadéro Museum (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "A-b Tahua left",
+      "kind": "photo",
+      "file": "Rongorongo_A-b_Tahua_left.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_A-b_Tahua_left.jpg",
+      "width": 3280,
+      "height": 1224,
+      "artist": "Photographs from the Trocadéro Museum (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "A-b Tahua right",
+      "kind": "photo",
+      "file": "Rongorongo_A-b_Tahua_right.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_A-b_Tahua_right.jpg",
+      "width": 3274,
+      "height": 1121,
+      "artist": "Photographs from the Trocadéro Museum (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "Barthel Aa",
+      "kind": "tracing",
+      "file": "Barthel_Aa.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Aa.png",
+      "width": 2466,
+      "height": 397,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Ab",
+      "kind": "tracing",
+      "file": "Barthel_Ab.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Ab.png",
+      "width": 2500,
+      "height": 400,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "B": [
+    {
+      "title": "B-r Aruku-Kurenga",
+      "kind": "photo",
+      "file": "Rongorongo_B-r_Aruku-Kurenga.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_B-r_Aruku-Kurenga.jpg",
+      "width": 3504,
+      "height": 1440,
+      "artist": "Photograph form the Trocadéro Museum (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "B-v Aruku-Kurenga",
+      "kind": "photo",
+      "file": "Rongorongo_B-v_Aruku-Kurenga.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_B-v_Aruku-Kurenga.jpg",
+      "width": 2403,
+      "height": 1128,
+      "artist": "Photograph form the Trocadéro Museum (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "B-v Aruku-Kurenga (color)",
+      "kind": "photo",
+      "file": "Rongorongo_B-v_Aruku-Kurenga_(color).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_B-v_Aruku-Kurenga_(color).jpg",
+      "width": 649,
+      "height": 270,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "B-v Aruku-Kurenga (color) edit1",
+      "kind": "photo",
+      "file": "Rongorongo_B-v_Aruku-Kurenga_(color)_edit1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_B-v_Aruku-Kurenga_(color)_edit1.jpg",
+      "width": 649,
+      "height": 270,
+      "artist": "Rongorongo_B-v_Aruku-Kurenga_(color).jpg : unknown derivative work: Mfield ( talk )",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "B-v Aruku-Kurenga (end)",
+      "kind": "photo",
+      "file": "Rongorongo_B-v_Aruku-Kurenga_(end).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_B-v_Aruku-Kurenga_(end).jpg",
+      "width": 1232,
+      "height": 1496,
+      "artist": "Photograph from the Trocadero Museum (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "Barthel Br",
+      "kind": "tracing",
+      "file": "Barthel_Br.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Br.png",
+      "width": 1247,
+      "height": 567,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Bv",
+      "kind": "tracing",
+      "file": "Barthel_Bv.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Bv.png",
+      "width": 1474,
+      "height": 680,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel rearranged Br1-1 seg",
+      "kind": "tracing",
+      "file": "Barthel_rearranged_Br1-1_seg.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_rearranged_Br1-1_seg.png",
+      "width": 3038,
+      "height": 1575,
+      "artist": "Mkim1963",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "C": [
+    {
+      "title": "C-a Mamari",
+      "kind": "photo",
+      "file": "Rongorongo_C-a_Mamari.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_C-a_Mamari.jpg",
+      "width": 2040,
+      "height": 1424,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "C-a Mamari calendar",
+      "kind": "photo",
+      "file": "Rongorongo_C-a_Mamari_calendar.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_C-a_Mamari_calendar.jpg",
+      "width": 612,
+      "height": 224,
+      "artist": "Kwamikagami",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "C-b Mamari",
+      "kind": "photo",
+      "file": "Rongorongo_C-b_Mamari.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_C-b_Mamari.jpg",
+      "width": 2504,
+      "height": 1720,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "C-b Mamari smooth",
+      "kind": "photo",
+      "file": "Rongorongo_C-b_Mamari_smooth.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_C-b_Mamari_smooth.jpg",
+      "width": 608,
+      "height": 416,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "herald",
+      "kind": "photo",
+      "file": "Rongorongo_herald.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_herald.png",
+      "width": 650,
+      "height": 74,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Ca",
+      "kind": "tracing",
+      "file": "Barthel_Ca.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Ca.png",
+      "width": 600,
+      "height": 482,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Cb",
+      "kind": "tracing",
+      "file": "Barthel_Cb.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Cb.png",
+      "width": 600,
+      "height": 460,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "D": [
+    {
+      "title": "D-a Échancrée",
+      "kind": "photo",
+      "file": "Rongorongo_D-a_Échancrée.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_D-a_%C3%89chancr%C3%A9e.jpg",
+      "width": 2180,
+      "height": 1212,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "D-a Échancrée (natural)",
+      "kind": "photo",
+      "file": "Rongorongo_D-a_Échancrée_(natural).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_D-a_%C3%89chancr%C3%A9e_(natural).jpg",
+      "width": 684,
+      "height": 385,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "D-b Échancrée",
+      "kind": "photo",
+      "file": "Rongorongo_D-b_Échancrée.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_D-b_%C3%89chancr%C3%A9e.jpg",
+      "width": 2152,
+      "height": 1136,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "D-b Échancrée (natural)",
+      "kind": "photo",
+      "file": "Rongorongo_D-b_Échancrée_(natural).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_D-b_%C3%89chancr%C3%A9e_(natural).jpg",
+      "width": 684,
+      "height": 381,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "tablet D cord",
+      "kind": "photo",
+      "file": "Rongorongo_tablet_D_cord.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_tablet_D_cord.jpg",
+      "width": 136,
+      "height": 1168,
+      "artist": "Chauvet (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "Barthel Da",
+      "kind": "tracing",
+      "file": "Barthel_Da.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Da.png",
+      "width": 510,
+      "height": 295,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Db",
+      "kind": "tracing",
+      "file": "Barthel_Db.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Db.png",
+      "width": 525,
+      "height": 221,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "E": [
+    {
+      "title": "E-r Keiti",
+      "kind": "photo",
+      "file": "Rongorongo_E-r_Keiti.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_E-r_Keiti.jpg",
+      "width": 2008,
+      "height": 688,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "E-r Keiti raw",
+      "kind": "photo",
+      "file": "Rongorongo_E-r_Keiti_raw.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_E-r_Keiti_raw.jpg",
+      "width": 688,
+      "height": 256,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "E-v Keiti",
+      "kind": "photo",
+      "file": "Rongorongo_E-v_Keiti.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_E-v_Keiti.jpg",
+      "width": 1988,
+      "height": 712,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "E-v Keiti raw",
+      "kind": "photo",
+      "file": "Rongorongo_E-v_Keiti_raw.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_E-v_Keiti_raw.jpg",
+      "width": 677,
+      "height": 256,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Er",
+      "kind": "tracing",
+      "file": "Barthel_Er.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Er.png",
+      "width": 985,
+      "height": 333,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Ev",
+      "kind": "tracing",
+      "file": "Barthel_Ev.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Ev.png",
+      "width": 936,
+      "height": 298,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "G": [
+    {
+      "title": "G-r (small color)",
+      "kind": "photo",
+      "file": "Rongorongo_G-r_(small_color).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_G-r_(small_color).jpg",
+      "width": 378,
+      "height": 152,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "G-r Small Santiago",
+      "kind": "photo",
+      "file": "Rongorongo_G-r_Small_Santiago.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_G-r_Small_Santiago.jpg",
+      "width": 1992,
+      "height": 816,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "G-r Small Santiago (color)",
+      "kind": "photo",
+      "file": "Rongorongo_G-r_Small_Santiago_(color).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_G-r_Small_Santiago_(color).jpg",
+      "width": 595,
+      "height": 320,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "G-v Small Santiago",
+      "kind": "photo",
+      "file": "Rongorongo_G-v_Small_Santiago.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_G-v_Small_Santiago.jpg",
+      "width": 1984,
+      "height": 824,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "Gr2-6",
+      "kind": "photo",
+      "file": "Rongorongo_Gr2-6.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_Gr2-6.jpg",
+      "width": 251,
+      "height": 167,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Gr4",
+      "kind": "photo",
+      "file": "Rongorongo_Gr4.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_Gr4.jpg",
+      "width": 251,
+      "height": 59,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Gv2-7",
+      "kind": "photo",
+      "file": "Rongorongo_Gv2-7.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_Gv2-7.jpg",
+      "width": 530,
+      "height": 384,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Gv4 (section)",
+      "kind": "photo",
+      "file": "Rongorongo_Gv4_(section).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_Gv4_(section).jpg",
+      "width": 456,
+      "height": 120,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Gv6 genealogy",
+      "kind": "photo",
+      "file": "Rongorongo_Gv6_genealogy.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_Gv6_genealogy.jpg",
+      "width": 530,
+      "height": 88,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Gr",
+      "kind": "tracing",
+      "file": "Barthel_Gr.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Gr.png",
+      "width": 553,
+      "height": 298,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Gv",
+      "kind": "tracing",
+      "file": "Barthel_Gv.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Gv.png",
+      "width": 560,
+      "height": 298,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "H": [
+    {
+      "title": "H-r Great Santiago",
+      "kind": "photo",
+      "file": "Rongorongo_H-r_Great_Santiago.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_H-r_Great_Santiago.jpg",
+      "width": 831,
+      "height": 256,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "H-v Great Santiago",
+      "kind": "photo",
+      "file": "Rongorongo_H-v_Great_Santiago.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_H-v_Great_Santiago.jpg",
+      "width": 816,
+      "height": 256,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "H-v Great Santiago (unretouched)",
+      "kind": "photo",
+      "file": "Rongorongo_H-v_Great_Santiago_(unretouched).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_H-v_Great_Santiago_(unretouched).jpg",
+      "width": 1414,
+      "height": 418,
+      "artist": "Unknown author Unknown author (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "ligatures",
+      "kind": "photo",
+      "file": "Rongorongo_ligatures.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_ligatures.png",
+      "width": 476,
+      "height": 74,
+      "artist": "Kwamikagami",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "parallel text",
+      "kind": "photo",
+      "file": "Rongorongo_parallel_text.gif",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_parallel_text.gif",
+      "width": 783,
+      "height": 172,
+      "artist": "en:User:JacquesGuy",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Hr",
+      "kind": "tracing",
+      "file": "Barthel_Hr.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Hr.png",
+      "width": 1410,
+      "height": 445,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Hv",
+      "kind": "tracing",
+      "file": "Barthel_Hv.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Hv.png",
+      "width": 1418,
+      "height": 445,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "K": [
+    {
+      "title": "K-r London",
+      "kind": "photo",
+      "file": "Rongorongo_K-r_London.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_K-r_London.jpg",
+      "width": 816,
+      "height": 304,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "K-r Small London",
+      "kind": "photo",
+      "file": "Rongorongo_K-r_Small_London.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_K-r_Small_London.jpg",
+      "width": 1008,
+      "height": 336,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "K-v London",
+      "kind": "photo",
+      "file": "Rongorongo_K-v_London.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_K-v_London.jpg",
+      "width": 816,
+      "height": 288,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "K-v Small London",
+      "kind": "photo",
+      "file": "Rongorongo_K-v_Small_London.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_K-v_Small_London.jpg",
+      "width": 1824,
+      "height": 648,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "Barthel Kr",
+      "kind": "tracing",
+      "file": "Barthel_Kr.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Kr.png",
+      "width": 546,
+      "height": 213,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Kv",
+      "kind": "tracing",
+      "file": "Barthel_Kv.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Kv.png",
+      "width": 510,
+      "height": 206,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "N": [
+    {
+      "title": "N-a Small Vienna",
+      "kind": "photo",
+      "file": "Rongorongo_N-a_Small_Vienna.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_N-a_Small_Vienna.png",
+      "width": 1200,
+      "height": 272,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "N-b Small Vienna",
+      "kind": "photo",
+      "file": "Rongorongo_N-b_Small_Vienna.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_N-b_Small_Vienna.jpg",
+      "width": 592,
+      "height": 160,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "N-b Small Vienna",
+      "kind": "photo",
+      "file": "Rongorongo_N-b_Small_Vienna.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_N-b_Small_Vienna.png",
+      "width": 1200,
+      "height": 272,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Na",
+      "kind": "tracing",
+      "file": "Barthel_Na.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Na.png",
+      "width": 553,
+      "height": 206,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Nb",
+      "kind": "tracing",
+      "file": "Barthel_Nb.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Nb.png",
+      "width": 553,
+      "height": 213,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "P": [
+    {
+      "title": "P-r Great St Petersburg",
+      "kind": "photo",
+      "file": "Rongorongo_P-r_Great_St_Petersburg.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_P-r_Great_St_Petersburg.jpg",
+      "width": 1744,
+      "height": 472,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "P-v Great St Petersburg",
+      "kind": "photo",
+      "file": "Rongorongo_P-v_Great_St_Petersburg.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_P-v_Great_St_Petersburg.jpg",
+      "width": 1760,
+      "height": 472,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "P-v Great St Petersburg (negative)",
+      "kind": "photo",
+      "file": "Rongorongo_P-v_Great_St_Petersburg_(negative).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_P-v_Great_St_Petersburg_(negative).jpg",
+      "width": 672,
+      "height": 176,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "ligatures",
+      "kind": "photo",
+      "file": "Rongorongo_ligatures.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_ligatures.png",
+      "width": 476,
+      "height": 74,
+      "artist": "Kwamikagami",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "parallel text",
+      "kind": "photo",
+      "file": "Rongorongo_parallel_text.gif",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_parallel_text.gif",
+      "width": 783,
+      "height": 172,
+      "artist": "en:User:JacquesGuy",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Pr",
+      "kind": "tracing",
+      "file": "Barthel_Pr.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Pr.png",
+      "width": 1595,
+      "height": 418,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Pv",
+      "kind": "tracing",
+      "file": "Barthel_Pv.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Pv.png",
+      "width": 1559,
+      "height": 408,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "Q": [
+    {
+      "title": "Q-v Small St Petersburg",
+      "kind": "photo",
+      "file": "Rongorongo_Q-v_Small_St_Petersburg.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_Q-v_Small_St_Petersburg.jpg",
+      "width": 1824,
+      "height": 568,
+      "artist": "Anonymous Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "parallel text",
+      "kind": "photo",
+      "file": "Rongorongo_parallel_text.gif",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_parallel_text.gif",
+      "width": 783,
+      "height": 172,
+      "artist": "en:User:JacquesGuy",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Qr",
+      "kind": "tracing",
+      "file": "Barthel_Qr.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Qr.png",
+      "width": 1106,
+      "height": 333,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Qv",
+      "kind": "tracing",
+      "file": "Barthel_Qv.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Qv.png",
+      "width": 1077,
+      "height": 333,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "R": [
+    {
+      "title": "R-a Atua-Mata-Riri",
+      "kind": "photo",
+      "file": "Rongorongo_R-a_Atua-Mata-Riri.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_R-a_Atua-Mata-Riri.jpg",
+      "width": 1931,
+      "height": 828,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "title": "R-b Atua-Mata-Riri",
+      "kind": "photo",
+      "file": "Rongorongo_R-b_Atua-Mata-Riri.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_R-b_Atua-Mata-Riri.jpg",
+      "width": 2050,
+      "height": 873,
+      "artist": "unknown (for GFDL, cite source above as old copyright holder)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "title": "Barthel Ra",
+      "kind": "tracing",
+      "file": "Barthel_Ra.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Ra.jpg",
+      "width": 505,
+      "height": 400,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Rb",
+      "kind": "tracing",
+      "file": "Barthel_Rb.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Rb.png",
+      "width": 556,
+      "height": 333,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "S": [
+    {
+      "title": "S-a (rubbing)",
+      "kind": "photo",
+      "file": "Rongorongo_S-a_(rubbing).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_S-a_(rubbing).jpg",
+      "width": 532,
+      "height": 271,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "S-a Great Washington",
+      "kind": "photo",
+      "file": "Rongorongo_S-a_Great_Washington.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_S-a_Great_Washington.jpg",
+      "width": 1014,
+      "height": 256,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "S-b Great Washington",
+      "kind": "photo",
+      "file": "Rongorongo_S-b_Great_Washington.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rongorongo_S-b_Great_Washington.jpg",
+      "width": 1048,
+      "height": 256,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Sa",
+      "kind": "tracing",
+      "file": "Barthel_Sa.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Sa.png",
+      "width": 1099,
+      "height": 301,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    },
+    {
+      "title": "Barthel Sb",
+      "kind": "tracing",
+      "file": "Barthel_Sb.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Barthel_Sb.png",
+      "width": 1092,
+      "height": 298,
+      "artist": "Unknown author Unknown author",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ]
+}

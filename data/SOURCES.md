@@ -7,7 +7,7 @@ Checksums of every raw file are in `data/raw/CHECKSUMS.sha256` (`rongolab verify
 ## Rongorongo
 
 `data/raw/rongopy/`: from [jgregoriods/rongopy](https://github.com/jgregoriods/rongopy) (Jonas Gregorio de Souza), **GPL-3.0** (see `LICENSE.md` there).
-If this repository is published, that licence applies to these files.
+The original [licence text](raw/rongopy/LICENSE.md) accompanies the files.
 
 | File | What it is | Tokens / types |
 |---|---|---|
@@ -28,7 +28,7 @@ None of the three transcriptions is treated as definitive: every experiment runs
 ## Comparison languages
 
 `data/raw/udhr/`: the Universal Declaration of Human Rights, from the NLTK `udhr2` corpus
-(<https://github.com/nltk/nltk_data>, originally from the Unicode UDHR project). One text per language.
+(<https://github.com/nltk/nltk_data>, originally from the Unicode UDHR project). One text per language. See the [NLTK package record](https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/udhr2.xml) for its public domain designation.
 
 | Group | Code | Language | Words |
 |---|---|---|---|
@@ -62,7 +62,7 @@ can be measured within a language (`rongolab/corpus/genre.py`, used by `rongolab
 | `quz_ritual` | `ore/` | Quechua texts of the *Rituale seu Manuale Peruanum* (1607), Oré database (Leiden Puquina Working Group 2009), <https://rituale.gitlab.io> | "freely used under the condition that this website is mentioned as the source"; see `ore/README.md` | 50 PDFs, 2.6 MB | 70 lines, 9,218 words, 29,218 syllables |
 | `fin_chant` | `kalevala/` | Elias Lönnrot, *Kalevala* (1849 edition, SKS 28th printing), Project Gutenberg #7000 (`pg7000.txt`) | public domain; Gutenberg licence text in the file | 658 KB | 50 lines (one per runo), 68,189 words, 189,581 syllables |
 
-How each is cleaned (all rules in `genre.py`, decided before any repetition statistic was computed):
+How each is cleaned (all rules in `genre.py`, the original design proposed blank-line boundaries, which these loaders do not use):
 
 * **Grey**: only OCR lines of at most 55 characters (verse; the prose notes are full justified
   lines) in which every word is a well-formed Māori word (open syllables, Māori letters) are kept.
@@ -95,7 +95,7 @@ therefore stanzas, songs, paragraphs or (Kalevala) whole runos.
 
 ### Known limitations (read before interpreting anything)
 
-* **Genre confound.** Rapa Nui is represented by chants; everything else by a modern legal text.
+* **Genre confound.** In the original benchmark Rapa Nui is represented by chants and the other languages by a modern legal text.
   The chants are much more repetitive. The other Polynesian languages give a same-genre comparison;
   Rapa Nui gives a genre that is closer to what the tablets may contain.
 * **Modern, translated text.** The UDHR is 20th-century translation with Spanish loanwords
