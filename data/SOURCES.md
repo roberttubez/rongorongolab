@@ -81,6 +81,12 @@ How each is cleaned (all rules in `genre.py`, decided before any repetition stat
 A corpus line is a run of kept lines: blank lines do not end it, a dropped line does. Lines are
 therefore stanzas, songs, paragraphs or (Kalevala) whole runos.
 
+The H4b re-run (`rongolab repetition-boundary`) uses two corrected variants of these texts, through options of
+`load_genre`. `blank_breaks` also ends a line at every blank line: 10,229 lines for Grey, 252 for Emerson, 95 for
+Oré and 55 for the Kalevala. `fix_cleaning` drops the leftover "Quichhua" heading in the Oré texts and keeps 18
+passages whole where a page marker, a hyphen or an unreadable letter had split a word. The defaults are unchanged,
+so the H4 runs can still be replayed.
+
 ### Known limitations of the genre texts
 
 * **Genre labels are coarse.** Grey's book also contains short narrative passages set as verse-width

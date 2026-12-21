@@ -1,4 +1,4 @@
-# H4 excess repetition: no language signal, no detectable calendar effect, genre rejected in two of three transcriptions, cause still open
+# H4 excess repetition: no language signal in the registered test, no detectable calendar effect, genre rejected in two of three transcriptions, cause still open
 
 **Status:** verified by Codex, with corrections (rule 2). Codex re-ran the experiment from a clean checkout
 with seed 2 and audited it: [review](../reviews/2026-12-20-H4-seed2.md), verdict **revise**. Every
@@ -12,6 +12,25 @@ this version applies its corrections:
 * The calendar result is "no detectable contribution", not "no effect".
 * `rep2` is equality two positions apart. ABA and AAA both count; the draft's "ABAB" was wrong.
 * Smaller fixes: test count, rounding, cleaning limits of the genre texts.
+
+**Second correction (21 December 2026, by Claude, not yet reviewed by Codex).** Checking this text against the
+stored results of all three seeds showed more statements that went too far. No run, rule or decision changed.
+
+* The text said the tablets' plain repeat rates are as close to other syllable texts as to Polynesian ones. For
+  AA that is wrong: every non-Polynesian text repeats far less (section "Where the excess comes from", point 1).
+* The language null is therefore limited to what was tested, the chance-corrected measures. The plain rates are
+  an open question.
+* In simple there is no AA excess to divide up, so the post hoc check says nothing there about its cause.
+* The lag-two order effect is not simply "Polynesian-sized": in raw and clean its median is above every
+  reference text's.
+
+**Re-run (21 December 2026, by Claude, not yet reviewed by Codex).** The [H4b re-run](2026-12-21-H4b-boundary-rerun.md) split
+the genre texts at blank lines, as registered, and fixed the Quechua cleaning. The genre, calendar, run-length and
+control-language decisions did not change. It corrects two statements here:
+
+* **K5 in raw** is marginal, not "no". Over 40 further seeds it is "yes" in 34.
+* **The AA excess after shuffling** is above every reference text's interval only in raw. In clean and simple the
+  intervals overlap.
 
 Written by Claude. Numbers come from the runs below.
 
@@ -100,12 +119,13 @@ No single tablet carries the excess.
 | K2 the masked tablets overlap the most repetitive reference ("explains") | no | rep1 yes, rep2 no | yes, yes |
 | **K3** the masked tablets are above every reference | rep1 yes, rep2 yes | rep1 no, rep2 **yes** (3.68 vs 2.62) | no, no |
 | **K4** long runs (AAA…) like counts or lists | no | no | no |
-| **K5** a word-level genre text reaches the tablets | no (seed 1: yes) | yes | yes |
+| **K5** a word-level genre text reaches the tablets | marginal: no, yes, no for seeds 0, 1, 2; yes in 34 of 40 further seeds (H4b) | yes | yes |
 | **K6** the excess is sequential (adjacency ratio lower bound > 1) | rep1 no, rep2 yes | rep1 no, rep2 yes | rep1 no, rep2 yes |
 | **Rule 4** Kalevala / best Polynesian chant (rap), rep2 | 0.83 [0.46–1.57] | same | same |
 
 Codex's seed-2 run gives the same decision in every cell, and Codex's independent recomputation of K1 from
-`replicates.json` matches all endpoints. The Kalevala's K1 in clean is marginal: its upper bound is 0.491,
+`replicates.json` matches all endpoints. (One detail moves: for rep1, the most repetitive reference in K2 is the
+Rapa Nui chants in seed 0 and Tongan in seeds 1 and 2.) The Kalevala's K1 in clean is marginal: its upper bound is 0.491,
 0.491 and 0.471 in seeds 0, 1 and 2, against the strict 0.5 cut.
 
 **The K2 "explains" cells.** The "yes" results in clean and simple apply the rule literally, but they are not
@@ -128,7 +148,8 @@ Requiring an actual overlap on both measures in the same text gives the same K5 
 ### Where the excess comes from (descriptive, added after the rules were evaluated)
 
 This section is **not** a pre-registered test. The run's report (section 7) splits each excess into the plain
-repeat probability and the excess that remains after shuffling each line:
+repeat probability and the excess that remains after shuffling each line. The last column is the adjacency ratio
+from the report's sections 1 and 2:
 
 | Text | P(AA) | P(same sign two positions later) | rep1_excess, lines shuffled | rep2 adjacency ratio |
 |---|---|---|---|---|
@@ -139,12 +160,29 @@ repeat probability and the excess that remains after shuffling each line:
 | Polynesian UDHR (range of medians) | 0.013–0.043 | 0.037–0.103 | 0.98–1.06 | 1.06–1.66 |
 | all 20 reference texts (range of medians) | 0.001–0.043 | 0.004–0.103 | 0.87–1.22 | 0.41–1.66 |
 
-1. **Plain repeat rates are close to Polynesian ones.** They are not inside the Polynesian range in every case.
+1. **Plain repeat rates are close to Polynesian ones, and for AA well above all others.** They are not inside the
+   Polynesian range in every case.
    * Inside the range of Polynesian medians: P(AA) in raw and clean, and the lag-two rate in all three
      transcriptions.
    * Simple P(AA) is the exception. At 0.047 [0.032–0.066] it lies above the highest Polynesian median,
      Samoan UDHR at 0.043 [0.031–0.054]. The paired difference is 0.0037 [−0.0145–0.0272] (seed 2:
      0.0035 [−0.0155–0.0244]). The tablets are therefore neither clearly above Samoan nor shown to be equal.
+   * The non-Polynesian texts repeat AA much less: medians 0.001–0.009, with 0.013 as the highest upper
+     bound. The tablets' lower bounds are 0.018 in raw and clean and 0.032 in simple.
+   * For the lag-two rate the gap is smaller. Japanese (0.042 [0.028–0.058]) and Guaraní (0.028 [0.019–0.039])
+     overlap the tablets in raw. In clean and simple the tablets are above every non-Polynesian interval.
+   * Seeds 1 and 2 show the same pattern.
+   * Fake scripts lower the genre texts' AA rates, but the Polynesian medians stay well above the other two:
+     0.018–0.022 for the three Polynesian chants, 0.003 for the Quechua liturgy and 0.0015 for the Kalevala. The
+     report does not print these; they are seed-0 medians of `rep1` under `distorted` in `replicates.json`.
+
+   **This is not yet evidence for Polynesian.** It was noticed after the run, no rule covers it and Codex has not
+   reviewed it. Plain rates also depend on how many units a text has, which is why the registered measures divide
+   by chance. The Polynesian texts have 47–112 syllable types and the others 83–1,700, while the tablets have
+   227–2,194 sign types. No null matched for inventory has been run. Inventory size may not be the whole answer
+   either: Japanese has only 83 types and an AA rate of 0.003. The syllable rules also differ: every vowel is its
+   own unit in the Polynesian texts, while long vowels are merged in the others except Japanese. That alone could
+   add AA pairs.
 
    The "excess" is large partly because the chance level it is divided by is small. Recovered within each
    replicate, the lag-two chance level rises from 0.0061 [0.0042–0.0097] in raw to 0.0170 [0.0135–0.0243] in
@@ -153,7 +191,8 @@ repeat probability and the excess that remains after shuffling each line:
    demonstrated cause.
 2. **Line composition matters, especially for AA, but its share of the excess is not established.** After a
    within-line shuffle, the tablets keep a rep1 excess of 4.53 (raw), 2.29 (clean) and 1.42 (simple), while
-   every reference text falls to 0.87–1.22. A line on the tablets therefore draws on a narrower set of signs
+   every reference text falls to 0.87–1.22 (medians; the intervals are separate only in raw, see
+   [H4b](2026-12-21-H4b-boundary-rerun.md)). A line on the tablets therefore draws on a narrower set of signs
    than the corpus as a whole, and this shrinks as signs are merged.
 
    Codex's post hoc check asks how much of the excess this is. Within each replicate it compares the excess
@@ -166,20 +205,23 @@ repeat probability and the excess that remains after shuffling each line:
    | AA | 2.96 [−1.14–6.94] | 1.67 [−0.12–3.58] | 0.80 [0.10–1.57] |
    | lag two | −1.29 [−6.17–3.40] | −1.93 [−4.32–0.31] | −0.24 [−1.04–0.44] |
 
-   For AA the part from line composition is the larger one, but clearly so only in simple. For lag two every
-   interval spans 0. The draft's "most of the gap is composition" is therefore withdrawn.
+   For AA the medians favour line composition in raw and clean, but both intervals include 0. The interval in
+   simple excludes 0 for a different reason: there is no AA excess there to divide up (1.03 [0.68–1.45]), and
+   shuffling raises the value to 1.42 instead of lowering it. For lag two every interval spans 0. The draft's
+   "most of the gap is composition" is therefore withdrawn.
 
    The clustering fits prediction (b), the catalogue-splitting part of the notation explanation: allographs
    or tablet-specific forms that Barthel codes separately and that a carver uses consistently within one
    passage. It also fits a large-inventory script whose signs are words, which repeat in bursts (K5 is met in
-   clean and simple). This run cannot tell the two apart.
-3. **The part that depends on order is ordinary.**
-   * AA repeats are no more frequent than line composition predicts (K6 rep1 no, adjacency 0.73–1.13).
-   * Lag-two repeats do depend on order (K6 rep2 yes).
-   * The size of that order effect (medians 1.46–2.40) overlaps the Polynesian syllable texts (medians
-     1.06–1.66; Hawaiian UDHR 1.66 [1.29–2.17]), as well as Guaraní (1.47) and Japanese (1.35).
-
-   So the order effect does not mark a language group.
+   clean and simple, and marginally in raw). This run cannot tell the two apart.
+3. **The part that depends on order does not mark a language group.**
+   * AA repeats are not detectably more frequent than line composition predicts (K6 rep1 no, adjacency medians
+     0.73–1.13).
+   * Lag-two repeats do depend on order (K6 rep2 yes). In simple the median (1.46) is inside the Polynesian
+     range (1.06–1.66). In raw and clean (2.06 and 2.40) it is above every reference median, the highest being
+     Hawaiian UDHR at 1.66 [1.29–2.17]. The intervals overlap.
+   * Texts outside Polynesia reach values like the Polynesian ones: Guaraní 1.47 [0.91–2.43], Japanese 1.35 [0.84–2.07] and the
+     Kalevala 1.32 [0.67–2.67].
 
 ## Interpretation
 
@@ -190,7 +232,8 @@ repeat probability and the excess that remains after shuffling each line:
   are wide. K4 cannot rule out lists or diagnose reduplication.
 * **Genre (a):** rejected as the explanation in raw and clean.
   * Both non-Polynesian genre texts fail K1.
-  * No genre text reaches the tablets (S1).
+  * No genre text reaches the tablets there, Polynesian chants included. S1 itself covers only the
+    non-Polynesian texts, and it fails in all three transcriptions.
   * Genre raises repetition within a language for only 1 of 4 languages (G1).
 
   In simple, K1 does not reject genre, but there is little left to explain: the tablets fall inside the
@@ -201,28 +244,37 @@ repeat probability and the excess that remains after shuffling each line:
   pre-registered rule tested it, and the post hoc check does not show that clustering is most of the excess.
   It is a lead, not a result.
 * **Reduplication (c):** undecided. The run-length test (K4) cannot separate reduplication from anything else.
-  The lag-two order effect is Polynesian-sized but not specific to Polynesian.
-* **For the language question:** the repetition features are not a language signal.
-  * The Kalevala matches the best Polynesian chant (rule 4: 0.83 [0.46–1.57]).
+  The lag-two order effect is not specific to Polynesian.
+* **For the language question:** the registered test gives a **null result**. It covers the chance-corrected
+  measures, not every repetition feature.
+  * `rep2_excess` (rule 4): the Kalevala, a control, cannot be told apart from the best Polynesian chant,
+    0.83 [0.46–1.57].
+  * `rep1_excess` (not part of rule 4): Turkish, a control, overlaps the Rapa Nui chants, 0.69 [0.30–1.09]
+    against 0.82 [0.60–1.10].
   * The order effect is shared across groups.
-  * The plain repeat rates are close to Polynesian ones, as they are to other syllable texts.
+  * The plain repeat rates are **open**. For AA the tablets are close to the Polynesian texts and above all
+    others, but this is post hoc and confounded with inventory size (point 1 above).
 
   The earlier sensitivity table ([`results/20261220-153002-structural`](../../results/20261220-153002-structural/report.md))
-  shows that the Polynesian vote depends on these features in raw and clean only. In simple the vote stays
-  Polynesian (1.00) without them, although the tablets remain far less typical than any language sample
-  (typicality 99). So this null removes the repetition-based support for H1 in raw and clean. It does not
-  explain the simple vote. Either way, it is a **null result** for the language question.
-* **H4 overall:** "not a language effect" survives.
+  removes all four repetition features at once: the two plain rates and the two chance-corrected ones. Without
+  them the Polynesian vote disappears in raw and clean, and stays at 1.00 in simple. The null weakens the
+  repetition-based support for H1 in raw and clean. It does not remove it, because nobody has yet tested how much
+  of the vote the plain rates carry. It does not explain the simple vote either. The tablets stay far from every
+  reference language with or without these features (typicality 99–100), so the vote is weak evidence in any case.
+* **H4 overall:** "not a language effect" survives its registered test.
   * Neither the calendar nor counts or lists show up.
   * "A genre effect" is rejected in two of three transcriptions.
-  * Local clustering of sign types is a large part of the AA excess. Its share of the excess overall, and its
-    cause (catalogue splitting, word-like signs or something else), remain open.
+  * Local clustering of sign types is a large part of the AA excess in raw and clean. Its share of the excess
+    overall, and its cause (catalogue splitting, word-like signs or something else), remain open.
+  * "Not a language effect" has been tested for the chance-corrected measures only.
 
 ## What this does not show
 
 * **That the tablets are not chants.** Genealogies and lists, the genres most often proposed for the tablets,
   have no openly licensed text here. The only Rapa Nui text is small (9,237 syllables).
 * **That the calendar's effect is zero.** The masking intervals are wide.
+* **That the plain repeat rates say nothing about language, or that they favour Polynesian.** Neither has been
+  tested.
 * **What share of the excess comes from clustering, or that catalogue splitting causes it.** That needs a
   positive control: give a reference text locally consistent variants and see whether the same excess appears
   (next steps below).
@@ -237,21 +289,21 @@ repeat probability and the excess that remains after shuffling each line:
 * **Genre-text lines.** The registered design splits the genre texts at blank lines. The implementation
   (`rongolab/corpus/genre.py`) ignores blank lines and ends a run only at a rejected line, as `data/SOURCES.md`
   documents. This can join verses and changes the within-line shuffle null. The historical run is left as it
-  is; a boundary-sensitivity run is the first next step.
+  is. The [H4b re-run](2026-12-21-H4b-boundary-rerun.md) splits at blank lines and reaches the same main decisions.
 * **Quechua cleaning.** Colonial Quechua was normalised with simple rules before syllabification
   (`ore_normalise`). Two artefacts are known:
   * Text 7 keeps the "Quichhua" heading (as "kichwa").
   * Text 8 splits "quiſpi(249)chiſſunqui" at a page marker into "kispi chissunki".
 
-  These affect word boundaries. Their effect on K1 has not been measured.
+  These affect word boundaries. H4b found 19 such places and fixed them; K1 does not change.
 * **English filtering.** The Polynesian texts were filtered against English with word-shape rules that may drop
   or keep some lines wrongly.
 * **Units.** Glyph tokens are compared with syllables, and at word level with words. The excess measures
   correct for inventory size only if signs are used the same way everywhere. The clustering above shows that
   they are not.
 * **Line units differ:** tablet lines, stanzas and UDHR paragraphs. This matters for the within-line shuffle
-  and for repeats at line ends, which are not counted. Damage gaps break the tablets' lines more often than
-  anything breaks the references'.
+  and for repeats at line ends, which are not counted. The tablets' lines are also broken by damage gaps, which
+  the reference texts do not have.
 * **Small corpora:** 1,500-token samples, 6,275 to 11,153 tablet tokens. The `long_run_share` intervals are wide.
 * **Calendar boundaries** are those named in H4. Removing tablet C covers uncertainty about where it starts
   and ends.
@@ -287,13 +339,12 @@ bin/rongolab repetition --seed 0
 
 ## Next steps
 
-1. **Boundary sensitivity** (proposed by Codex, awaiting approval in the orchestrator): split the genre texts
-   at blank lines, as registered, and fix the two Quechua cleaning artefacts. Then re-run K1 and the shuffle
-   null.
+1. **Boundary sensitivity** (proposed by Codex): done on 21 December 2026, see
+   [H4b](2026-12-21-H4b-boundary-rerun.md). Codex has not yet verified it.
 2. **Positive control for catalogue splitting:** split syllables in a Polynesian or control text into variants
    that are chosen consistently within a stanza. Then check whether the excess and the within-line clustering
    appear at the tablets' size.
 3. **Locate the clustering:** do the lines with the most within-line clustering coincide with the recurring
    sequences in `2026-12-20-recurring-sequences.md`, or with particular tablets or Barthel sign families?
-4. **Test A without the chance normalisation:** report the plain repeat probabilities next to the excess
-   features, so the Polynesian vote is not driven by inventory size.
+4. **Plain repeat rates with equal units and equal inventories, and in new languages:** the rules are written in
+   [`research/hypotheses/H5-plain-repeat-rates.md`](../hypotheses/H5-plain-repeat-rates.md). Not run yet.

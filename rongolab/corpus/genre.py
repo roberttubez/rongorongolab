@@ -20,6 +20,10 @@ genre effect can be measured within a language. Every source needs its own extra
 Lines: a corpus line is a maximal run of kept text lines. Blank lines do not end it (OCR and the
 editions space verses inconsistently); a dropped line (heading, page header, translation, rubric)
 does. Lines are therefore stanzas, songs or paragraphs, like the UDHR paragraphs.
+
+H4 registered blank lines as line ends, and Codex's review found that this module ignores them and
+that two kinds of slips remain in the Quechua. The defaults keep the text the H4 runs used;
+``blank_breaks`` and ``fix_cleaning`` give the corrected versions that H4b compares with it.
 """
 
 from __future__ import annotations
@@ -55,12 +59,12 @@ GENRES: dict[str, GenreSpec] = {
 PAIRS = {"mri_chant": "mri", "haw_chant": "haw", "quz_ritual": "quz", "fin_chant": "fin"}
 
 
-def _runs(items: list[str | None]) -> list[str]:
+def _runs(items: list[str | None], blank_breaks: bool = False) -> list[str]:
     """Join kept lines into corpus lines; ``None`` marks a dropped line (ends a run), ``""`` a
-    blank line (ignored)."""
+    blank line (ignored, unless ``blank_breaks``)."""
     out, cur = [], []
     for it in items:
-        if it is None:
+        if it is None or (blank_breaks and not it.strip()):
             if cur:
                 out.append(" ".join(cur))
             cur = []
@@ -105,7 +109,7 @@ def _is_polynesian_line(line: str, word_re: re.Pattern, keep_apostrophe: bool) -
 GREY_VERSE_MAX = 55
 
 
-def grey_lines(text: str) -> list[str]:
+def grey_lines(text: str, blank_breaks: bool = False) -> list[str]:
     items: list[str | None] = []
     for line in text.splitlines():
         if not line.strip():
@@ -119,14 +123,14 @@ def grey_lines(text: str) -> list[str]:
         verse = len(line.strip()) <= GREY_VERSE_MAX  # longer lines are the prose notes
         items.append(line if verse and _is_polynesian_line(line, _MRI_WORD, keep_apostrophe=False)
                      else None)
-    return _runs(items)
+    return _runs(items, blank_breaks)
 
 
 # ------------------------------------------------------------------------------------------
 # Hawaiian (Emerson 1909)
 # ------------------------------------------------------------------------------------------
 
-def emerson_lines(text: str) -> list[str]:
+def emerson_lines(text: str, blank_breaks: bool = False) -> list[str]:
     items: list[str | None] = []
     for line in _gutenberg_body(text):
         line = re.sub(r"\[Page \d+\]|\[\d+\]|\[[A-Z]\]", " ", line)
@@ -138,14 +142,14 @@ def emerson_lines(text: str) -> list[str]:
             items.append(None)
             continue
         items.append(line if _is_polynesian_line(line, _HAW_WORD, keep_apostrophe=True) else None)
-    return _runs(items)
+    return _runs(items, blank_breaks)
 
 
 # ------------------------------------------------------------------------------------------
 # Finnish (Kalevala 1849)
 # ------------------------------------------------------------------------------------------
 
-def kalevala_lines(text: str) -> list[str]:
+def kalevala_lines(text: str, blank_breaks: bool = False) -> list[str]:
     body = _gutenberg_body(text)
     first = next(i for i, l in enumerate(body) if re.match(r"^\s*Ensimmäinen runo\s*$", l))
     items: list[str | None] = []
@@ -156,7 +160,7 @@ def kalevala_lines(text: str) -> list[str]:
             items.append(None)
         else:
             items.append(line)
-    return _runs(items)
+    return _runs(items, blank_breaks)
 
 
 # ------------------------------------------------------------------------------------------
@@ -194,16 +198,34 @@ def ore_normalise(word: str) -> str:
     return w.replace("\x01", "ch")
 
 
-def ore_lines(texts: list[str]) -> list[str]:
-    """``texts``: the extracted Quechua texts, one string per Oré text."""
+_LANGUAGE_HEADING = re.compile(r"^\W*(?:en la lengua\s+(?:general\s+)?)?quichhua\W*$", re.IGNORECASE)
+_LETTER = r"[^\W\d_]"
+_INTERRUPTION = re.compile(
+    rf"(?<={_LETTER})(?:"
+    r"\(\s*\d+\s*\)"  # page marker: quiſpi(249)chiſſunqui
+    r"|-(?:\s*\(\s*\d+\s*\)\s*|\s*\n\s*)?"  # hyphen, also at a page or line end
+    r"|\?"  # letter the PDF font could not decode: ſ?yacuy
+    rf")(?={_LETTER})")
+_JOIN = "\x02"  # holds the place of an interruption until the Spanish filter has counted the words
+
+
+def ore_lines(texts: list[str], blank_breaks: bool = False, fix_cleaning: bool = False) -> list[str]:
+    """``texts``: the extracted Quechua texts, one string per Oré text. ``fix_cleaning`` keeps
+    words whole that a page marker, a hyphen or an unreadable letter interrupts (the letter is left
+    out, not guessed), and drops lines that only name the language."""
     out: list[str] = []
     for text in texts:
+        if fix_cleaning:
+            text = _INTERRUPTION.sub(_JOIN, text)
         lines = text.splitlines()
         head = next((i for i, l in enumerate(lines) if "(Q)" in l), 0)
         items: list[str | None] = []
         for line in lines[head + 1:]:
             if _CHUNK_LABEL.match(line):
                 break  # the second, chunked copy of the same text starts here
+            if fix_cleaning and _LANGUAGE_HEADING.match(line):
+                items.append(None)
+                continue
             line = re.sub(r"\(\s*\d+\s*\)|\?", " ", line)
             line = re.sub(r"^\s*\d+\s+|(?<![\w])[PR]\s*\.", " ", line)  # numbering, P./R. labels
             if not line.strip():
@@ -214,8 +236,9 @@ def ore_lines(texts: list[str]) -> list[str]:
             if re.search(r"\d", line) or (words and spanish >= max(1, 0.2 * len(words))):
                 items.append(None)
             else:
+                line = line.replace(_JOIN, "")
                 items.append(" ".join(ore_normalise(w) for w in re.findall(r"[^\W\d_]+", line)))
-        out.extend(_runs(items))
+        out.extend(_runs(items, blank_breaks))
     return out
 
 
@@ -224,27 +247,32 @@ def ore_lines(texts: list[str]) -> list[str]:
 # ------------------------------------------------------------------------------------------
 
 @lru_cache(maxsize=None)
-def genre_raw_lines(code: str) -> tuple[str, ...]:
+def genre_raw_lines(code: str, blank_breaks: bool = False, fix_cleaning: bool = False) -> tuple[str, ...]:
     if code == "mri_chant":
-        lines = grey_lines((GREY / "kongamoteateamen00grey_djvu.txt").read_text(encoding="utf-8"))
+        lines = grey_lines((GREY / "kongamoteateamen00grey_djvu.txt").read_text(encoding="utf-8"),
+                 blank_breaks)
     elif code == "haw_chant":
-        lines = emerson_lines((EMERSON / "pg20299.txt").read_text(encoding="utf-8"))
+        lines = emerson_lines((EMERSON / "pg20299.txt").read_text(encoding="utf-8"),
+                 blank_breaks)
     elif code == "fin_chant":
-        lines = kalevala_lines((KALEVALA / "pg7000.txt").read_text(encoding="utf-8"))
+        lines = kalevala_lines((KALEVALA / "pg7000.txt").read_text(encoding="utf-8"),
+                 blank_breaks)
     elif code == "quz_ritual":
         files = sorted((ORE / "txt").glob("text-*-Quechua_Ore.txt"))
-        lines = ore_lines([f.read_text(encoding="utf-8") for f in files])
+        lines = ore_lines([f.read_text(encoding="utf-8") for f in files], blank_breaks, fix_cleaning)
     else:
         raise KeyError(code)
     return tuple(lines)
 
 
-def load_genre(code: str, unit: str = "syllable") -> Corpus:
-    """Load a genre-matched text as lines of words of units ("syllable" or "phoneme")."""
+def load_genre(code: str, unit: str = "syllable", blank_breaks: bool = False,
+               fix_cleaning: bool = False) -> Corpus:
+    """Load a genre-matched text as lines of words of units ("syllable" or "phoneme").
+    ``fix_cleaning`` only affects the Quechua text."""
     g = GENRES[code]
     spec = LANGUAGES[g.base]
     # quotation marks enclose dialogue here, not loanwords: drop the marks, keep the words
-    raws = (re.sub(r"[\"“”«»„]", " ", raw) for raw in genre_raw_lines(code))
+    raws = (re.sub(r"[\"“”«»„]", " ", raw) for raw in genre_raw_lines(code, blank_breaks, fix_cleaning))
     lines = [w for w in (line_words(raw, spec, unit) for raw in raws) if w]
     return Corpus(name=code, group=spec.group, lines=lines,
                   meta={"language": g.name, "unit": unit, "source": code, "base": g.base,

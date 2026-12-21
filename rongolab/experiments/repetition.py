@@ -173,6 +173,10 @@ class Job:
     n_boot: int
     distort: bool
     seed: int
+    # H4b variants of the genre texts (corpus/genre.py). Not part of the key: every variant uses the
+    # same random stream, so texts without a variant give identical replicates.
+    blank_breaks: bool = False
+    fix_cleaning: bool = False
 
     @property
     def key(self) -> str:
@@ -193,15 +197,18 @@ def tablet_corpus(version: str, condition: str) -> Corpus:
 
 
 @lru_cache(maxsize=None)
-def job_corpus(kind: str, name: str, condition: str) -> Corpus:
-    if kind == "tablets":
-        return tablet_corpus(name, condition)
-    c = load_genre(name) if name in GENRES else load_language(name)
-    return word_level(c) if condition == "word" else c
+def job_corpus(job: Job) -> Corpus:
+    if job.kind == "tablets":
+        return tablet_corpus(job.name, job.condition)
+    if job.name in GENRES:
+        c = load_genre(job.name, blank_breaks=job.blank_breaks, fix_cleaning=job.fix_cleaning)
+    else:
+        c = load_language(job.name)
+    return word_level(c) if job.condition == "word" else c
 
 
 def run_job(job: Job, n_tokens: int, n_chunks: int) -> dict:
-    corpus = job_corpus(job.kind, job.name, job.condition)
+    corpus = job_corpus(job)
     sampler = Sampler(corpus)
     rng = random.Random(f"repetition:{job.seed}:{job.key}")
     real = {k: [] for k in KEYS}

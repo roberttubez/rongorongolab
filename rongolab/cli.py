@@ -93,6 +93,17 @@ def cmd_repetition(args) -> None:
     print(open(f"{run}/report.md").read())
 
 
+def cmd_boundary(args) -> None:
+    from .experiments.boundary import run_boundary, run_k5_margin
+
+    if args.k5_margin:
+        run = run_k5_margin(tuple(args.seeds), n_boot=args.n_boot)
+    else:
+        run = run_boundary(seeds=tuple(args.seeds), n_boot=args.n_boot, quick=args.quick)
+    print(run)
+    print(open(f"{run}/report.md").read())
+
+
 def cmd_report(_args) -> None:
     from .report import write_summary
 
@@ -136,6 +147,14 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--n-boot", type=int, default=1000)
     r.add_argument("--quick", action="store_true", help="small, fast run for smoke tests")
     r.set_defaults(fn=cmd_repetition)
+    r = sub.add_parser("repetition-boundary",
+                       help="H4b: H4 with the registered blank-line boundaries and fixed Quechua cleaning")
+    r.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    r.add_argument("--n-boot", type=int, default=1000)
+    r.add_argument("--quick", action="store_true", help="small, fast run for smoke tests")
+    r.add_argument("--k5-margin", action="store_true",
+                   help="post hoc check only: K5 in raw over many seeds")
+    r.set_defaults(fn=cmd_boundary)
     sub.add_parser("report").set_defaults(fn=cmd_report)
     r = sub.add_parser("recurrence", help="recurring glyph sequences, horizontal and vertical")
     r.add_argument("--seed", type=int, default=0)

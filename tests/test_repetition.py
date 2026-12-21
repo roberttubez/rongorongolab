@@ -194,3 +194,150 @@ def test_genre_corpora_load_and_are_large_enough():
         assert c.n_tokens() > 15000, code
         assert c.group == {"mri_chant": "polynesian", "haw_chant": "polynesian",
                            "quz_ritual": "south_american", "fin_chant": "control"}[code]
+
+
+# --- H4b: registered blank-line boundaries and Quechua cleaning ------------------------------
+
+def test_blank_lines_end_a_line_only_when_asked():
+    grey = "Ko  te  rangi  e\n\nKo  te  ata  e\nE  tu  ra  e\n"
+    assert grey_lines(grey) == ["Ko  te  rangi  e Ko  te  ata  e E  tu  ra  e"]
+    assert grey_lines(grey, blank_breaks=True) == ["Ko  te  rangi  e", "Ko  te  ata  e E  tu  ra  e"]
+    body = "*** START OF X ***\n  E ulu, e ulu\n\n  Ulu Kane me Kanaloa!\n*** END OF X ***\n"
+    assert emerson_lines(body, blank_breaks=True) == ["E ulu, e ulu", "Ulu Kane me Kanaloa!"]
+    kal = ("*** START OF X ***\n  Ensimmäinen runo\n\n  Mieleni minun tekevi,\n\n"
+           "  aivoni ajattelevi\n*** END OF X ***\n")
+    assert kalevala_lines(kal, blank_breaks=True) == ["Mieleni minun tekevi,", "aivoni ajattelevi"]
+    ore = "text 9\nTitulo 10 (Q)\nYayaicu cac\n \nmuchaſqa cachun\n"
+    assert ore_lines([ore]) == ["yayaiku kak muchasqa kachun"]
+    assert ore_lines([ore], blank_breaks=True) == ["yayaiku kak", "muchasqa kachun"]
+
+
+@pytest.mark.parametrize("raw, fixed", [
+    ("quiſpi(249)chiſſunqui cachun", "kispichissunki kachun"),          # page marker inside a word
+    ("chaſquiſcan- (56) mantaca cachun", "chaskiskanmantaka kachun"),    # hyphen + page marker
+    ("gracia-\n(58) huan tac", "grasiawan tak"),                         # hyphen at a page break
+    ("fiesta-kuna cachun", "fiestakuna kachun"),                         # hyphen inside a word
+    ("paymi ſ?yacuy cachun", "paymi syakuy kachun"),                     # unreadable letter
+    ("mana (134) cachun", "mana kachun"),                                # marker between words stays a break
+    ("canqui? Manam", "kanki manam"),                                    # a real question mark too
+])
+def test_fixed_quechua_cleaning_keeps_interrupted_words_whole(raw, fixed):
+    assert ore_lines([f"text 9\nTitulo 10 (Q)\n{raw}\n"], fix_cleaning=True) == [fixed]
+
+
+@pytest.mark.parametrize("heading", ["Quichhua ", "En la lengua Quichhua", "En la lengua general Quichhua."])
+def test_fixed_quechua_cleaning_drops_language_headings(heading):
+    text = f"text 9\nTitulo 10 (Q)\n{heading}\nYayaicu cac\n"
+    assert ore_lines([text], fix_cleaning=True) == ["yayaiku kak"]
+
+
+def test_fixed_quechua_cleaning_does_not_change_which_lines_count_as_spanish():
+    """Text L3: 3 Spanish words of 16 are kept; joining the Quechua words must not make it 3 of 10."""
+    text = ("text L3\nTercero 150 (Q)\ndomingo kuna-pi, fiesta-kuna-pi-pas llamca-q-chu canqii? "
+            "(en los llanos del arcobispado)\n")
+    assert ore_lines([text]) == [
+        "domingo kuna pi fiesta kuna pi pas llamka q chu kanqii en los llanos del arkobispado"]
+    assert ore_lines([text], fix_cleaning=True) == [
+        "domingo kunapi fiestakunapipas llamkaqchu kanqii en los llanos del arkobispado"]
+
+
+def test_genre_variants_change_only_what_they_should():
+    def words(c):
+        return [w for l in c.lines for w in l]
+
+    for code in GENRES:
+        old, blank = load_genre(code), load_genre(code, blank_breaks=True)
+        assert words(blank) == words(old), code  # the same text, only cut into more lines
+        assert len(blank.lines) > len(old.lines), code
+        fixed = load_genre(code, fix_cleaning=True)
+        assert (fixed.lines == old.lines) == (code != "quz_ritual"), code
+
+
+# --- H4b: the boundary re-run ------------------------------------------------------------------
+
+def test_job_variant_changes_the_text_but_not_the_random_stream():
+    from rongolab.experiments.repetition import Job, job_corpus, run_job
+    old = Job("ref", "quz_ritual", "syllable", 3, False, 0)
+    new = Job("ref", "quz_ritual", "syllable", 3, False, 0, blank_breaks=True, fix_cleaning=True)
+    assert old.key == new.key
+    assert len(job_corpus(new).lines) > len(job_corpus(old).lines)
+    # texts without a variant give the same replicates in every arm
+    a = Job("ref", "mri", "syllable", 3, False, 0)
+    b = Job("ref", "mri", "syllable", 3, False, 0, blank_breaks=True, fix_cleaning=True)
+    assert run_job(a, 300, 3) == run_job(b, 300, 3)
+
+
+def test_changed_flags_need_two_of_three_seeds():
+    from rongolab.experiments.boundary import changed_flags
+    base = [{"raw": {"K1": True, "K4": False, "x": 1.5}}] * 3
+    arm = [{"raw": {"K1": False, "K4": True, "x": 9.0}}, {"raw": {"K1": False, "K4": False, "x": 9.0}},
+           {"raw": {"K1": True, "K4": False, "x": 9.0}}]
+    out = changed_flags(base, arm)
+    assert out["changed"] == {"raw/K1": {"from": [True] * 3, "to": [False, False, True]}}
+    assert out["seed_dependent"] == {"raw/K4": {"from": [False] * 3, "to": [True, False, False]}}
+    assert out["compared"] == 2  # numbers are not yes/no results
+
+
+def _arm_decisions(hi_sa, hi_c=0.3):
+    return {v: {"K1": {"R_SA_rep2": {"median": 0.1, "lo": 0.05, "hi": hi_sa},
+                       "R_C_rep2": {"median": 0.1, "lo": 0.05, "hi": hi_c}}}
+            for v in ("raw", "clean", "simple")}
+
+
+def test_b1_withdraws_the_verdict_only_with_two_of_three_seeds():
+    from rongolab.experiments.boundary import k1_verdicts
+    base = [_arm_decisions(0.2)] * 3
+    two = k1_verdicts(base, [_arm_decisions(0.6), _arm_decisions(0.5), _arm_decisions(0.2)], "R_SA_rep2")
+    assert two["clean"]["upper_bounds"] == [0.6, 0.5, 0.2]
+    assert two["clean"]["original_rejected"] and two["clean"]["withdrawn"]
+    one = k1_verdicts(base, [_arm_decisions(0.6), _arm_decisions(0.4), _arm_decisions(0.2)], "R_SA_rep2")
+    assert not one["clean"]["withdrawn"]
+    # the other direction: "not rejected" is withdrawn when the bound falls below 0.5
+    up = k1_verdicts([_arm_decisions(0.6)] * 3, [_arm_decisions(0.3)] * 3, "R_SA_rep2")
+    assert not up["simple"]["original_rejected"] and up["simple"]["withdrawn"]
+
+
+def test_b5_shuffle_claim_compares_bounds():
+    from rongolab.experiments.boundary import shuffle_claim
+    def summ(tab_lo, ref_hi):
+        s = {f"tablets/{v}/unmasked": {"rep1_excess_shuffled": {"median": 9, "lo": tab_lo, "hi": 10}}
+             for v in ("raw", "clean", "simple")}
+        s["ref/a/syllable"] = {"rep1_excess_shuffled": {"median": 1, "lo": 0.5, "hi": 1.1}}
+        s["ref/b/syllable"] = {"rep1_excess_shuffled": {"median": 1, "lo": 0.5, "hi": ref_hi}}
+        s["ref/b/word"] = {"rep1_excess_shuffled": {"median": 1, "lo": 0.5, "hi": 99.0}}  # not used
+        return s
+    out = shuffle_claim([summ(2.0, 1.5), summ(2.0, 1.5), summ(2.0, 2.5)])
+    assert out["raw"]["stands"] and out["raw"]["per_seed"] == [True, True, False]
+    assert out["raw"]["top_ref"] == ["b", "b", "b"]
+    assert not shuffle_claim([summ(2.0, 2.5)] * 3)["raw"]["stands"]
+
+
+def test_replay_check_finds_a_changed_text():
+    from rongolab.experiments.boundary import replay_differences
+    r = {"real": {"rep1": [1.0, math.nan]}, "shuffled": {"rep1": [2.0]}, "distorted": None}
+    same = {"real": {"rep1": [1.0, None]}, "shuffled": {"rep1": [2.0]}, "distorted": None}
+    other = {**same, "shuffled": {"rep1": [2.1]}}
+    assert replay_differences({"a": r, "b": r}, {"a": same, "b": other}) == ["b"]
+    assert replay_differences({"a": r}, {}) == ["a"]
+
+
+def test_variant_jobs_touch_only_texts_that_differ():
+    from rongolab.experiments.boundary import variant_jobs
+    from rongolab.experiments.repetition import make_jobs
+    jobs = make_jobs(0, 5, 1)
+    assert {j.name for j in variant_jobs(jobs, "cleaning")} == {"quz_ritual"}
+    assert {j.name for j in variant_jobs(jobs, "both")} == set(GENRES)
+    assert len(variant_jobs(jobs, "both")) == 2 * len(GENRES)  # syllable and word level
+
+
+def test_k5_margin_counts_seeds_and_pools_replicates():
+    from rongolab.experiments.boundary import k5_margin
+    tab = [{"rep1_excess": [4.0, 5.0], "rep2_excess": [4.0, 5.0]}] * 2
+    near = {"rep1_excess": [1.0, 4.5], "rep2_excess": [1.0, 4.5]}  # overlaps the tablets on both
+    far = {"rep1_excess": [1.0, 2.0], "rep2_excess": [1.0, 4.5]}  # rep1 stays below
+    out = k5_margin(tab, [near, far])
+    assert out["per_seed"] == [True, False] and out["share"] == 0.5
+    assert out["pooled"]["rep1_excess"]["ref_hi"] == pytest.approx(np.percentile([1, 4.5, 1, 2], 97.5))
+    assert out["pooled"]["rep1_excess"]["tablets_lo"] == pytest.approx(np.percentile([4, 5, 4, 5], 2.5))
+    assert out["pooled_yes"] == (out["pooled"]["rep1_excess"]["ref_hi"] >= out["pooled"]["rep1_excess"]["tablets_lo"]
+                                 and out["pooled"]["rep2_excess"]["ref_hi"] >= out["pooled"]["rep2_excess"]["tablets_lo"])

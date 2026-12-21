@@ -1,8 +1,9 @@
 # H4: the tablets' excess repetition is a genre or notation effect, not a language effect
 
-**Status:** tested 2026-12-20, draft, **not yet verified** (rule 2). "Genre" is rejected in raw and
-clean, "calendar" and "counts/lists" are rejected, and "notation" survives only as catalogue granularity or
-local sign clustering (descriptive). See "Outcome" at the end. The test was designed and pre-registered on
+**Status:** tested 2026-12-20. Codex verified the decisions with seed 2 and asked for the reading to be toned
+down (rule 2). "Genre" is rejected in raw and clean but not in simple. The calendar has no detectable
+contribution, and there is no sign of counts or lists. Catalogue granularity or local sign clustering is a lead,
+not a result. See "Outcome" at the end. The test was designed and pre-registered on
 2026-12-20 (section "Pre-registered test" below), **before** any genre-matched text was read
 and before any masked statistic was computed.
 
@@ -119,7 +120,7 @@ boundaries are those named in H4; tablet-C removal covers boundary uncertainty.
 ## Outcome (added 2026-12-20, after the run; the rules above are unchanged)
 
 Runs: `results/20261220-160630-repetition` (seed 0), `results/20261220-160640-repetition` (seed 1, same
-author). Draft finding: [`research/findings/2026-12-20-H4-repetition.md`](../findings/2026-12-20-H4-repetition.md).
+author). Finding: [`research/findings/2026-12-20-H4-repetition.md`](../findings/2026-12-20-H4-repetition.md).
 Verified by Codex with seed 2 ([review](../reviews/2026-12-20-H4-seed2.md), run
 `results/20261220-163559-repetition`): every decision below reproduces. Codex asked for the reading to be
 revised; the corrections are marked below and applied in the finding.
@@ -144,8 +145,9 @@ Reading:
   are already inside the reference range (K3 no). Genre-dependent repetition is therefore
   **transcription-dependent**, and nowhere sufficient (S1).
 * **(b) notation, calendar part**: no detectable contribution. The drop from masking Ca6–Ca9 has an interval
-  that includes 0 in every transcription (the intervals are wide, so this is not a zero effect); the literal K2 "explains" results in clean and simple occur because the unmasked tablets
-  already overlap the Rapa Nui chants. Removing tablet C and leaving out single tablets show no detectable change.
+  that includes 0 in every transcription (the intervals are wide, so this is not a zero effect). The literal K2
+  "explains" results in clean and simple occur because the unmasked tablets already overlap the Rapa Nui chants.
+  Removing tablet C and leaving out single tablets show no detectable change.
   **Count/list part**: no long-run signature (K4).
 * **(b) notation, catalogue part** (prediction, not a decision rule): consistent. The excess shrinks with the
   catalogue's granularity, and a descriptive split (report section 7) shows that the plain repeat
@@ -154,9 +156,17 @@ Reading:
   large part of the AA excess (rep1_excess after a within-line shuffle: 4.53 raw, 2.29 clean, 1.42 simple;
   references 0.87–1.22). The earlier reading "most of the excess" is withdrawn: Codex's post hoc check finds
   no clear majority for the lag-two measure. This still needs a direct test.
-* **(c) reduplication**: undecided. The lag-two order effect is Polynesian-sized but not group-specific.
-* **For the language question**: repetition does not separate Polynesian from the control (rule 4), so the
-  v0.1 Polynesian vote that rested on these features is a null result.
+* **(c) reduplication**: undecided. The lag-two order effect is not group-specific.
+* **For the language question**: a null result for the measure rule 4 tests. `rep2_excess` does not separate the
+  Polynesian chants from the control. This weakens the v0.1 Polynesian vote in raw and clean, where it depended
+  on the repetition features; in simple the vote never did. The plain repeat rates are not covered: for AA the
+  tablets are close to the Polynesian texts and above all others. That was seen after the run, is confounded with
+  inventory size and has not been tested (added 2026-12-21, not reviewed by Codex; details in the finding).
+
+Re-run with the registered blank-line boundaries and fixed Quechua cleaning (added 2026-12-21, not reviewed by
+Codex; [design](H4b-boundary-sensitivity.md), [finding](../findings/2026-12-21-H4b-boundary-rerun.md)): every
+decision above stands except K5 in raw. That one sits at its cut: "yes" in 34 of 40 further seeds, with the original
+texts too.
 
 Note on wording (added after Codex's review): `rep2` counts the same sign two positions later, so ABA
 and AAA both qualify. "ABAB" in the observation above is loose wording for that measure; the rules are
