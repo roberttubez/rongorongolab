@@ -237,6 +237,9 @@ def report(structural: dict | None, decipher: dict | None) -> str:
 
 
 def run_benchmark(engines: str = "all", seed: int = 0, quick: bool = False) -> str:
+    if engines == "plain-rates":  # H5's gate has its own rules, report and run folder
+        from .plain_rates import benchmark_engine
+        return benchmark_engine(seed=seed, quick=quick)
     cfg = {"engines": engines, "seed": seed, "quick": quick}
     run = new_run("benchmark", cfg)
     st = dc = None
