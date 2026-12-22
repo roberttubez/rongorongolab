@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "agent/codex-safeguards": false
+    }
+  },
   "framework": null,
   "buildCommand": "node catalog.mjs",
   "outputDirectory": "public",
